@@ -4,7 +4,7 @@ import { useRef, useEffect, useState, type CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import { EMAIL } from "@/lib/content";
 import { Arrow } from "./icons";
-const links = [{ href: "/", label: "Home" }, { href: "/work", label: "Work" }, { href: "/services", label: "Services" }, { href: "/about", label: "Studio" }, { href: "/team", label: "Team" }, { href: "/blog", label: "Insights" }];
+const links = [{ href: "/", label: "Home" }, { href: "/work", label: "Work" }, { href: "/products", label: "Products" }, { href: "/services", label: "Services" }, { href: "/about", label: "Studio" }, { href: "/team", label: "Team" }, { href: "/blog", label: "Insights" }];
 export function Logo({ footer = false }: { footer?: boolean }) {
   return <Link prefetch={false} className={`brand ${footer ? "brand-footer" : ""}`} href="/" aria-label="Tierop Digital home"><img src="/assets/tierop-logo-384.webp" width="384" height="384" alt="TIEROP DIGITAL" decoding="async" /></Link>;
 }
@@ -25,7 +25,7 @@ export function Header() {
     <header ref={header} className="site-header"><div className="header-inner shell">
       <Logo />
       <nav className="desktop-nav" aria-label="Main navigation">{links.map(link => <Link prefetch={false} key={link.href} href={link.href} aria-current={(link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)) ? "page" : undefined}>{link.label}<span className="nav-dot" /></Link>)}</nav>
-      <Link prefetch={false} className="offers-button" href="/offers"><span aria-hidden="true">✦</span> Offers <span className="offers-count" aria-hidden="true">05</span></Link>
+      <Link prefetch={false} className="offers-button" href="/offers"><span aria-hidden="true">✦</span> Offers <span className="offers-count" aria-hidden="true">06</span></Link>
       <Link prefetch={false} className="header-cta" href="/contact">Let’s talk <Arrow /></Link>
       <button className="menu-button" aria-label="Open navigation" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => { setOpen(true); dialog.current?.showModal(); }}><span /><span /></button>
     </div></header>

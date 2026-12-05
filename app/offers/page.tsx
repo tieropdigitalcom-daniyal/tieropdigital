@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { WHATSAPP_URL } from "@/lib/content";
 import { offers } from "@/lib/offers";
 
-export const metadata = pageMetadata("Offers", "Tierop Digital offers: PC games for PKR 300, social media likes for PKR 100, followers for PKR 1,000, ChatGPT for PKR 1,000 and Gemini for PKR 900.", "/offers");
+export const metadata = pageMetadata("Offers", "Tierop Digital offers: NO-FLY fruit fly spray for PKR 7,000, PC games for PKR 300, social media likes for PKR 100, followers for PKR 1,000, ChatGPT for PKR 1,000 and Gemini for PKR 900.", "/offers");
 
 export default function OffersPage() {
   return <main id="main">
@@ -19,9 +19,9 @@ export default function OffersPage() {
         <span className="offer-tag">{offer.tag}</span>
         <h3>{offer.name}</h3>
         <p>{offer.description}</p>
-        <div className="offer-price"><span>PKR</span><strong>{offer.price.toLocaleString("en-PK")}</strong></div>
+        <div className="offer-price"><span>PKR</span><strong>{offer.price.toLocaleString("en-PK")}</strong>{offer.regularPrice && <s className="offer-was">{offer.regularPrice.toLocaleString("en-PK")}</s>}</div>
         <span className="offer-unit">{offer.unit}</span>
-        <a className="button button-outline" href={`${WHATSAPP_URL}?text=${encodeURIComponent(offer.message)}`} target="_blank" rel="noopener noreferrer">Get this offer <Arrow /><span className="sr-only"> on WhatsApp (opens in a new tab)</span></a>
+        {offer.href ? <Link prefetch={false} className="button button-outline" href={offer.href}>View product <Arrow /></Link> : <a className="button button-outline" href={`${WHATSAPP_URL}?text=${encodeURIComponent(offer.message)}`} target="_blank" rel="noopener noreferrer">Get this offer <Arrow /><span className="sr-only"> on WhatsApp (opens in a new tab)</span></a>}
       </article>)}
     </section>
     <p className="offers-note shell">Prices are in Pakistani rupees. Availability and package details are confirmed on WhatsApp before you pay. Looking for a website, store or app instead? <Link prefetch={false} href="/contact" className="cyan">Start a project.</Link></p>
