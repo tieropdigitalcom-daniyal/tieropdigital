@@ -139,21 +139,21 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "chatgpt-gemini-services", title: "ChatGPT & Gemini access", category: "AI & automation", icon: "spark",
-    description: "ChatGPT single-user access for PKR 1,000 for one month. Gemini for PKR 900 for 18 months. Both on your own email; contact Tierop Digital for activation details.",
-    headline: "Your AI tools. On your own email.",
-    introduction: "Get in touch with Tierop Digital for ChatGPT and Gemini access packages on your own email. Choose the package that suits your work, confirm the included plan and availability with our team, and receive guidance on the activation process. The prices and durations are shown on this page.",
-    keywords: ["ChatGPT Pakistan price", "ChatGPT monthly access", "Gemini 18 month package", "Gemini own email Pakistan"],
+    description: "ChatGPT single-user access for PKR 1,000 for one month. Gemini for PKR 900 for 18 months. Contact Tierop Digital for activation details.",
+    headline: "Premium AI tools. Simple prices.",
+    introduction: "Get in touch with Tierop Digital for ChatGPT and Gemini access packages. Choose the package that suits your work, confirm the included plan and availability with our team, and receive guidance on the activation process. The prices and durations are shown on this page.",
+    keywords: ["ChatGPT Pakistan price", "ChatGPT monthly access", "Gemini 18 month package", "Gemini price Pakistan"],
     deliverables: [
       { title: "ChatGPT · single user · one month", description: "Personal access for one user. PKR 1,000 for one month. Contact us to confirm the included ChatGPT plan, features and activation arrangements before placing your order." },
-      { title: "Gemini · 18 months", description: "PKR 900 for 18 months on your own email. Our team will confirm the available Gemini plan and activation requirements for your email." },
-      { title: "Your email, clearly agreed", description: "We confirm the email to be used, the selected package and its duration before activation. Keep your package confirmation for any follow-up support." },
+      { title: "Gemini · 18 months", description: "PKR 900 for 18 months. Our team will confirm the available Gemini plan and activation requirements." },
+      { title: "Clearly agreed details", description: "We confirm the selected package and its duration before activation. Keep your package confirmation for any follow-up support." },
       { title: "A person to contact", description: "Ask our team about your package through WhatsApp or email. If your business needs a custom assistant or an automated workflow, we can scope that as a separate development project." },
     ],
     useCases: ["Everyday AI assistance for your work", "Writing, brainstorming and learning workflows", "Choosing between the available access packages", "Getting help with package activation"],
-    approach: "Select ChatGPT or Gemini, contact our team and confirm the included plan, eligibility, activation method and package terms. ChatGPT is offered for one month at PKR 1,000; Gemini is offered for 18 months at PKR 900. Access is arranged on your own email.",
+    approach: "Select ChatGPT or Gemini, contact our team and confirm the included plan, eligibility, activation method and package terms. ChatGPT is offered for one month at PKR 1,000; Gemini is offered for 18 months at PKR 900. ",
     faqs: [
       { question: "What is the ChatGPT price and duration?", answer: "The Tierop Digital ChatGPT package is PKR 1,000 for one month. Contact us to confirm the included plan and current availability." },
-      { question: "What is the Gemini price and duration?", answer: "The Tierop Digital Gemini package is PKR 900 for 18 months on your own email. Confirm plan details and activation requirements with our team before ordering." },
+      { question: "What is the Gemini price and duration?", answer: "The Tierop Digital Gemini package is PKR 900 for 18 months. Confirm plan details and activation requirements with our team before ordering." },
       { question: "Which features are included?", answer: "The included plan, features, eligibility and activation details are confirmed by Tierop Digital before an order. Ask our team about the usage limits and features included with your selected package." },
       { question: "Is this a custom chatbot development package?", answer: "These are access packages. A website chatbot, API integration or custom business automation has its own agreed project scope and quotation." },
     ], related: ["ai-chatbot-development", "ai-automation", "llm-rag-development"],
@@ -222,7 +222,7 @@ export const servicePages: ServicePage[] = [
 
 export const aiAccessPackages = [
   { name: "ChatGPT", price: 1000, months: 1, duration: "1 month", label: "PERSONAL AI / SINGLE USER" },
-  { name: "Gemini", price: 900, months: 18, duration: "18 months", label: "More possibilities, on your email" },
+  { name: "Gemini", price: 900, months: 18, duration: "18 months", label: "MORE POSSIBILITIES / 18 MONTHS" },
 ] as const;
 
 export function getService(slug: string) { return servicePages.find(service => service.slug === slug); }

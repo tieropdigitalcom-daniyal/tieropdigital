@@ -1,0 +1,10 @@
+/** Current Tierop Digital offers. Prices are in Pakistani rupees. */
+export type Offer = { id: string; name: string; tag: string; description: string; price: number; unit: string; accent: string; hot?: boolean; message: string };
+
+export const offers: Offer[] = [
+  { id: "pc-games", name: "PC Games", tag: "New offer", description: "Popular PC games, set up and ready to play. Message us for the current game list.", price: 300, unit: "per game", accent: "#7cf0a8", hot: true, message: "Hello Tierop Digital, I am interested in the PC Games offer (PKR 300 per game). Please share the game list." },
+  { id: "social-likes", name: "Social Media Likes", tag: "Instagram · TikTok · Facebook", description: "Give your posts a stronger start with a likes package for your social media.", price: 100, unit: "per package", accent: "#ff5c8a", message: "Hello Tierop Digital, I am interested in the Social Media Likes offer (PKR 100). Please share the details." },
+  { id: "social-followers", name: "Social Media Followers", tag: "Grow your profile", description: "Build your audience with a followers package for your social media account.", price: 1000, unit: "per package", accent: "#b392ff", hot: true, message: "Hello Tierop Digital, I am interested in the Social Media Followers offer (PKR 1,000). Please share the details." },
+  { id: "chatgpt", name: "ChatGPT", tag: "Personal AI · Single user", description: "Single-user ChatGPT access for one month. We confirm the plan and activation with you before ordering.", price: 1000, unit: "for 1 month", accent: "#00e5d0", message: "Hello Tierop Digital, I am interested in the ChatGPT single-user package: PKR 1,000 for 1 month. Please confirm plan details and activation." },
+  { id: "gemini", name: "Gemini", tag: "Long-term access", description: "Gemini access for 18 months. We confirm the plan and activation with you before ordering.", price: 900, unit: "for 18 months", accent: "#8fb8ff", message: "Hello Tierop Digital, I am interested in the Gemini package: PKR 900 for 18 months. Please confirm plan details and activation." },
+];

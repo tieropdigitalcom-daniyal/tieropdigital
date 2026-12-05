@@ -1,0 +1,29 @@
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { Arrow } from "@/components/icons";
+import { pageMetadata } from "@/lib/page-metadata";
+import { WHATSAPP_URL } from "@/lib/content";
+import { offers } from "@/lib/offers";
+
+export const metadata = pageMetadata("Offers", "Tierop Digital offers: PC games for PKR 300, social media likes for PKR 100, followers for PKR 1,000, ChatGPT for PKR 1,000 and Gemini for PKR 900.", "/offers");
+
+export default function OffersPage() {
+  return <main id="main">
+    <header className="offers-hero shell">
+      <span className="eyebrow">TIEROP DIGITAL / OFFERS</span>
+      <h1>Good things,<br /><em>small prices.</em></h1>
+      <p>Games, social growth and premium AI — all in one place. Pick an offer and message us on WhatsApp; we reply with the details.</p>
+    </header>
+    <section className="offers-grid shell" id="packages" aria-label="Current offers">
+      {offers.map(offer => <article key={offer.id} className={`offer-card ${offer.hot ? "offer-card--hot" : ""}`} style={{ "--offer-accent": offer.accent } as CSSProperties}>
+        <span className="offer-tag">{offer.tag}</span>
+        <h3>{offer.name}</h3>
+        <p>{offer.description}</p>
+        <div className="offer-price"><span>PKR</span><strong>{offer.price.toLocaleString("en-PK")}</strong></div>
+        <span className="offer-unit">{offer.unit}</span>
+        <a className="button button-outline" href={`${WHATSAPP_URL}?text=${encodeURIComponent(offer.message)}`} target="_blank" rel="noopener noreferrer">Get this offer <Arrow /><span className="sr-only"> on WhatsApp (opens in a new tab)</span></a>
+      </article>)}
+    </section>
+    <p className="offers-note shell">Prices are in Pakistani rupees. Availability and package details are confirmed on WhatsApp before you pay. Looking for a website, store or app instead? <Link prefetch={false} href="/contact" className="cyan">Start a project.</Link></p>
+  </main>;
+}
