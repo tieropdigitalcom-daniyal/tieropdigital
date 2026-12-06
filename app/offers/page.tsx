@@ -5,14 +5,14 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { WHATSAPP_URL } from "@/lib/content";
 import { offers } from "@/lib/offers";
 
-export const metadata = pageMetadata("Offers", "Tierop Digital offers: NO-FLY fruit fly spray for PKR 7,000, PC games for PKR 300, social media likes for PKR 100, followers for PKR 1,000, ChatGPT for PKR 1,000 and Gemini for PKR 900.", "/offers");
+export const metadata = pageMetadata("Offers", "Tierop Digital offers in PKR: HeyGen, Google Veo 3 Ultra, StealthWriter, Canva Pro, CapCut Pro, Adobe Creative Cloud, YouTube Premium, Udemy, Coursera, ChatGPT, Gemini, PC games, social growth and NO-FLY spray.", "/offers");
 
 export default function OffersPage() {
   return <main id="main">
     <header className="offers-hero shell">
       <span className="eyebrow">TIEROP DIGITAL / OFFERS</span>
       <h1>Good things,<br /><em>small prices.</em></h1>
-      <p>Games, social growth and premium AI — all in one place. Pick an offer and message us on WhatsApp; we reply with the details.</p>
+      <p>Premium AI, design and video tools, courses, games and social growth — all in one place. Pick an offer and message us on WhatsApp; we reply with the details.</p>
     </header>
     <section className="offers-grid shell" id="packages" aria-label="Current offers">
       {offers.map(offer => <article key={offer.id} className={`offer-card ${offer.hot ? "offer-card--hot" : ""}`} style={{ "--offer-accent": offer.accent } as CSSProperties}>
