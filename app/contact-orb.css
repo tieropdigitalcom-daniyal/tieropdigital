@@ -1,0 +1,62 @@
+/* Floating contact orb — bottom-right on every page */
+.contact-orb { position: fixed; right: clamp(16px, 2.4vw, 34px); bottom: clamp(16px, 2.4vw, 34px); z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; pointer-events: none; }
+.contact-orb > * { pointer-events: auto; }
+
+.orb-core { position: relative; display: grid; place-items: center; width: 92px; height: 92px; padding: 0; border-radius: 50%; color: #fff; isolation: isolate; transition: transform .45s cubic-bezier(.2, .9, .2, 1.2); }
+.orb-core:hover { transform: scale(1.06); }
+.orb-core:focus-visible { outline-offset: 4px; border-radius: 50%; }
+/* glowing conic border */
+.orb-core::before { content: ""; position: absolute; inset: 14px; z-index: -1; border-radius: 50%; padding: 2px; background: conic-gradient(from var(--orb-a, 0deg), #00e5d0, #25d366, #b392ff, #ff5c8a, #00e5d0); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: orb-hue 6s linear infinite; }
+/* glass center */
+.orb-core::after { content: ""; position: absolute; inset: 16px; z-index: -2; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #1f3a40, #0b1316 70%); box-shadow: 0 0 0 1px #ffffff14, 0 14px 40px -10px #00e5d088, 0 0 50px -8px #25d36655; }
+
+.orb-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: orb-spin 16s linear infinite; }
+.orb-ring text { font: 700 9.6px/1 Arial, Helvetica, sans-serif; letter-spacing: .21em; fill: #d9f7f3; }
+.is-open .orb-ring { animation-duration: 5s; }
+
+.orb-heart { position: relative; display: grid; place-items: center; width: 60px; height: 60px; }
+.orb-heart svg { position: absolute; transition: transform .45s cubic-bezier(.2, .9, .2, 1.2), opacity .3s; }
+.orb-chat { color: #00e5d0; animation: orb-bob 2.8s ease-in-out infinite; }
+.orb-x { opacity: 0; transform: rotate(-90deg) scale(.4); }
+.is-open .orb-chat { opacity: 0; transform: rotate(90deg) scale(.4); }
+.is-open .orb-x { opacity: 1; transform: none; }
+
+.orb-live { position: absolute; right: 19px; top: 19px; width: 11px; height: 11px; border-radius: 50%; background: #25d366; border: 2px solid #0b1316; }
+.orb-live::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #25d366; animation: orb-ping 2s ease-out infinite; }
+.is-open .orb-live { opacity: 0; }
+
+/* satellites */
+.orb-satellites { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; margin-right: 16px; }
+.orb-sat { display: flex; align-items: center; gap: 12px; opacity: 0; visibility: hidden; transform: translate(26px, 40px) scale(.5); transform-origin: 100% 100%; transition: opacity .3s, transform .5s cubic-bezier(.2, .9, .25, 1.3), visibility 0s .5s; }
+.is-open .orb-sat { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .5s cubic-bezier(.2, .9, .25, 1.3), visibility 0s; }
+.is-open .orb-sat--mail { transition-delay: .06s; }
+.is-open .orb-sat--wa { transition-delay: .12s; }
+.orb-sat-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; transform: rotate(-8deg); transition: transform .3s, border-radius .3s; box-shadow: 0 12px 30px -8px var(--orb-glow); }
+.orb-sat-icon svg { width: 27px; height: 27px; }
+.orb-sat:hover .orb-sat-icon, .orb-sat:focus-visible .orb-sat-icon { transform: rotate(0) scale(1.08); border-radius: 50%; }
+.orb-sat--wa { --orb-glow: #25d366aa; }
+.orb-sat--wa .orb-sat-icon { background: linear-gradient(140deg, #4cf08a, #13a84a); color: #04240f; }
+.orb-sat--mail { --orb-glow: #00e5d0aa; }
+.orb-sat--mail .orb-sat-icon { background: linear-gradient(140deg, #6ff7ea, #00a99a); color: #032420; }
+.orb-sat-label { display: grid; gap: 2px; padding: 10px 16px; border-radius: 14px 14px 4px 14px; background: #0f1a1fee; border: 1px solid #ffffff1c; backdrop-filter: blur(10px); font-size: 14px; font-weight: 600; color: #fff; text-align: right; }
+.orb-sat-label small { font-size: 11px; font-weight: 400; color: #9fb4ba; }
+.orb-sat:focus-visible { outline: none; }
+.orb-sat:focus-visible .orb-sat-label { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+@property --orb-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes orb-hue { to { --orb-a: 360deg; } }
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+@keyframes orb-bob { 50% { transform: translateY(-3px) rotate(-6deg); } }
+@keyframes orb-ping { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+
+@media (max-width: 760px) {
+  .orb-core { width: 80px; height: 80px; }
+  .orb-heart { width: 52px; height: 52px; }
+  .orb-live { right: 16px; top: 16px; }
+  /* sit above the product page quick-order bar */
+  body:has(.pd-sticky) .contact-orb { bottom: 86px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-ring, .orb-chat, .orb-live::after, .orb-core::before { animation: none; }
+}
+@media print { .contact-orb { display: none; } }
