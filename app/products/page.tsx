@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/page-metadata";
 import { formatPKR, products } from "@/lib/products";
 
-export const metadata = pageMetadata("Products — NO-FLY Fruit Fly Spray", "Shop Tierop Digital products: NO-FLY, the imported sticky glue spray that traps fruit fly and melon fly. One bottle covers one acre. Offer Rs 7,000.", "/products", ["fruit fly trap Pakistan", "NO-FLY spray", "fruit fly spray price"]);
+export const metadata = pageMetadata("Products — NO-FLY Fruit Fly Spray", "Shop Tierop Digital products: NO-FLY, the imported sticky glue spray that traps fruit fly and melon fly. One bottle covers one acre. Offer Rs 6,000.", "/products", ["fruit fly trap Pakistan", "NO-FLY spray", "fruit fly spray price"]);
 
 export default function ProductsPage() {
   return <main id="main" className="pd-page">
