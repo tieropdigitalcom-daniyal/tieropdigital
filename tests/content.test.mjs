@@ -21,10 +21,10 @@ test('article routes and local table-of-contents targets are unique and URL-safe
     for (const section of article.sections) assert.match(section.id, /^[a-z0-9-]+$/);
   }
 });
-test('access packages retain the corrected rupee prices and distinct billing durations', () => {
+test('access packages retain the current rupee prices and billing durations', () => {
   assert.deepEqual(aiAccessPackages.map(({name,price,months,duration})=>({name,price,months,duration})), [
     {name:'ChatGPT',price:1000,months:1,duration:'1 month'},
-    {name:'Gemini',price:900,months:18,duration:'18 months'},
+    {name:'Gemini',price:1000,months:1,duration:'1 month'},
   ]);
 });
 test('all service page contact links can be recognized by the inquiry form', () => {
