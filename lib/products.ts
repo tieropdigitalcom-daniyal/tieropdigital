@@ -43,7 +43,7 @@ export const products: Product[] = [
     regularPrice: 8000,
     sku: "META-NOFLY",
     images: [
-      { src: `${dir}/no-fly-hd.webp`, alt: "NO-FLY fruit fly sticky glue spray can by Meta Crop Sciences", width: 1600, height: 2000 },
+      { src: `${dir}/no-fly-hd-v2.webp`, alt: "NO-FLY fruit fly sticky glue spray can by Meta Crop Sciences", width: 1600, height: 2000 },
       { src: `${dir}/no-fly-poster.webp`, alt: "NO-FLY spray surrounded by mango, guava, citrus and cucumber", width: 1000, height: 1243 },
       { src: `${dir}/result-trap-1.webp`, alt: "Bottle trap coated with NO-FLY covered in trapped fruit flies", width: 1000, height: 1333 },
     ],
@@ -56,7 +56,7 @@ export const products: Product[] = [
       { src: `${dir}/no-fly-ad-results.webp`, alt: "NO-FLY real results: thousands of flies caught on one trap", width: 1080, height: 1350 },
       { src: `${dir}/no-fly-ad-shop.webp`, alt: "NO-FLY in stock in Toba Tek Singh with Easypaisa payment QR", width: 1080, height: 1350 },
     ],
-    ogImage: `${dir}/no-fly-og.jpg`,
+    ogImage: `${dir}/no-fly-og-v2.jpg`,
     keyPoints: ["One bottle covers a full acre", "Traps fruit fly & melon fly", "No pesticide sprayed on your fruit", "For mango, guava, citrus, melons & vegetables", "Imported from Taiwan"],
     benefits: [
       { title: "No spray on your crop", text: "The glue goes on the trap, not on the fruit. Your harvest stays clean, residue-free and market-ready." },
