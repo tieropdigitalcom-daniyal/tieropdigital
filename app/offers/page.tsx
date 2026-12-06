@@ -4,6 +4,7 @@ import { Arrow } from "@/components/icons";
 import { pageMetadata } from "@/lib/page-metadata";
 import { WHATSAPP_URL } from "@/lib/content";
 import { offers } from "@/lib/offers";
+import { OfferArt } from "@/components/offer-art";
 
 export const metadata = pageMetadata("Offers", "Tierop Digital offers in PKR: HeyGen, Google Veo 3 Ultra, StealthWriter, Canva Pro, CapCut Pro, Adobe Creative Cloud, YouTube Premium, Udemy, Coursera, ChatGPT, Gemini, PC games, social growth and NO-FLY spray.", "/offers");
 
@@ -16,6 +17,7 @@ export default function OffersPage() {
     </header>
     <section className="offers-grid shell" id="packages" aria-label="Current offers">
       {offers.map(offer => <article key={offer.id} className={`offer-card ${offer.hot ? "offer-card--hot" : ""}`} style={{ "--offer-accent": offer.accent } as CSSProperties}>
+        <OfferArt icon={offer.icon} image={offer.image} label={offer.name} />
         <span className="offer-tag">{offer.tag}</span>
         <h3>{offer.name}</h3>
         <p>{offer.description}</p>
