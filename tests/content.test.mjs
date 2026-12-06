@@ -24,7 +24,7 @@ test('article routes and local table-of-contents targets are unique and URL-safe
 test('access packages retain the current rupee prices and billing durations', () => {
   assert.deepEqual(aiAccessPackages.map(({name,price,months,duration})=>({name,price,months,duration})), [
     {name:'ChatGPT',price:1000,months:1,duration:'1 month'},
-    {name:'Gemini',price:1000,months:1,duration:'1 month'},
+    {name:'Gemini',price:1000,months:3,duration:'3 months'},
   ]);
 });
 test('all service page contact links can be recognized by the inquiry form', () => {
