@@ -13,6 +13,7 @@ export function ServiceIcon({ name }: { name: string }) {
     video: <><rect x="2" y="5" width="15" height="14" rx="3" /><path d="m17 10 5-3v10l-5-3ZM8 9l4 3-4 3Z" /></>,
     spark: <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4" />,
     growth: <path d="M4 20h16M6 16v-4m6 4V9m6 7V5M4 8l6-4 4 1 6-3" />,
+    game: <><path d="M7 7h10a5 5 0 0 1 5 5v2.5a2.5 2.5 0 0 1-4.5 1.5L16 14H8l-1.5 2A2.5 2.5 0 0 1 2 14.5V12a5 5 0 0 1 5-5Z" /><path d="M7 10v3M5.5 11.5h3" /><circle cx="16" cy="10.5" r=".6" /><circle cx="18" cy="12.5" r=".6" /></>,
   };
   return <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] ?? paths.app}</svg>;
 }
