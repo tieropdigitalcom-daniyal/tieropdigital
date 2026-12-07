@@ -15,6 +15,68 @@ const disciplines = [
 
 const DURATION = 5200;
 
+/** Statement words; `true` marks words that light up in the accent colour. */
+const statement: [string, boolean?][] = [["We"], ["help"], ["businesses"], ["in"], ["Pakistan"], ["and"], ["worldwide"], ["turn"], ["ideas"], ["into"], ["websites,", true], ["systems", true], ["and", true], ["stories", true], ["that"], ["bring"], ["real"], ["results."]];
+const studioImage = { src: "https://images.unsplash.com/photo-1573164574572-cb89e39749b4", alt: "The Tierop Digital team working together around laptops" };
+
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
+/** Savvy-style opener: big title, a statement that lights up word by word as you scroll, and a photo card that opens up. */
+function WhatWeDoIntro() {
+  const root = useRef<HTMLElement>(null);
+  const text = useRef<HTMLParagraphElement>(null);
+  const media = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = root.current, t = text.current, m = media.current;
+    if (!el || !t || !m) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.style.setProperty("--wwd-read", "1"); el.style.setProperty("--wwd-open", "1"); return;
+    }
+    let frame = 0, read = -1, open = -1;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      const tr = t.getBoundingClientRect(), mr = m.getBoundingClientRect();
+      // Words light up while the statement travels from 88% to 40% of the screen.
+      const r = clamp01((vh * .88 - tr.top) / (vh * .48 + tr.height * .6));
+      // The photo opens while its top travels from the bottom of the screen to 25%.
+      const o = clamp01((vh - mr.top) / (vh * .75));
+      if (Math.abs(r - read) > .001) { read = r; el.style.setProperty("--wwd-read", r.toFixed(4)); }
+      if (Math.abs(o - open) > .001) { open = o; el.style.setProperty("--wwd-open", o.toFixed(4)); }
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+    let active = false;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !active) { active = true; addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue); queue(); }
+      else if (!entry.isIntersecting && active) { active = false; removeEventListener("scroll", queue); removeEventListener("resize", queue); update(); }
+    }, { rootMargin: "20% 0px" });
+    io.observe(el);
+    update();
+    return () => { io.disconnect(); removeEventListener("scroll", queue); removeEventListener("resize", queue); cancelAnimationFrame(frame); };
+  }, []);
+
+  return <section ref={root} className="wwd-intro" aria-labelledby="wwd-intro-title" style={{ "--wwd-words": statement.length } as CSSProperties}>
+    <div className="shell wwd-intro-inner">
+      <span className="eyebrow wwd-intro-kicker">01 / WHAT WE DO</span>
+      <h2 id="wwd-intro-title" className="wwd-intro-title">What we <em>do.</em></h2>
+      <p ref={text} className="wwd-intro-statement" aria-label={statement.map(([w]) => w).join(" ")}>
+        {statement.map(([word, accent], i) => <span key={i} aria-hidden="true" className={accent ? "is-accent" : undefined} style={{ "--i": i } as CSSProperties}>{word} </span>)}
+      </p>
+      <div ref={media} className="wwd-intro-media">
+        <div className="wwd-intro-frame">
+          <PortfolioImage image={studioImage} width={1800} sizes="(max-width: 760px) 100vw, 1200px" label="Tierop Digital" />
+          <span className="wwd-intro-shade" aria-hidden="true" />
+          <div className="wwd-intro-caption">
+            <span className="mono">TIEROP DIGITAL · STUDIO</span>
+            <strong>Strategy, design, engineering &amp; AI — <em>under one roof.</em></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
 export function WhatWeDo() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -38,11 +100,13 @@ export function WhatWeDo() {
 
   const choose = (index: number) => { setAuto(false); setActive(index); };
 
-  return <section ref={root} className="wwd" id="expertise" aria-labelledby="wwd-title" data-running={auto && visible} style={{ "--wwd-accent": current.accent, "--wwd-duration": `${DURATION}ms` } as CSSProperties}>
+  return <>
+  <WhatWeDoIntro />
+  <section ref={root} className="wwd" id="expertise" aria-labelledby="wwd-title" data-running={auto && visible} style={{ "--wwd-accent": current.accent, "--wwd-duration": `${DURATION}ms` } as CSSProperties}>
     <div className="wwd-inner shell">
       <div className="wwd-copy">
-        <div className="wwd-label"><span className="eyebrow">01 / WHAT WE DO</span><span className="mono">SIX DISCIPLINES. ONE STUDIO.</span></div>
-        <h2 id="wwd-title" className="wwd-title">What we <em>do.</em></h2>
+        <div className="wwd-label"><span className="eyebrow">OUR DISCIPLINES</span><span className="mono">SIX DISCIPLINES. ONE STUDIO.</span></div>
+        <h2 id="wwd-title" className="wwd-title">How we <em>help.</em></h2>
         <p className="wwd-statement">Design, engineering and AI under one roof — so your brand, your store and your systems finally speak the same language.</p>
         <ol className="wwd-list">{disciplines.map((item, index) => <li key={item.title}>
           <button type="button" aria-pressed={active === index} onClick={() => choose(index)} onMouseEnter={() => { if (matchMedia("(hover: hover)").matches) choose(index); }} onFocus={() => choose(index)} style={{ "--item-accent": item.accent } as CSSProperties}>
@@ -70,5 +134,6 @@ export function WhatWeDo() {
       </div>
     </div>
     <div className="wwd-footer shell"><span className="mono">STRATEGY · DESIGN · ENGINEERING · AI · PLAY</span><Link prefetch={false} href="/services" className="text-link">All services <Arrow /></Link><Link prefetch={false} href="/work" className="text-link">See our work <Arrow /></Link></div>
-  </section>;
+  </section>
+  </>;
 }

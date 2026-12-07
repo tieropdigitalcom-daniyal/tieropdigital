@@ -34,24 +34,6 @@ export const offerCategories: { id: OfferCategory; label: string; title: string;
   { id: "games-social", label: "Games & Social", title: "Games & social growth", intro: "PC games ready to play and packages to grow your social media." },
 ];
 
-/** NO-FLY is shown on its own as the featured product. */
-export const featuredOffer: Offer = {
-  id: "no-fly",
-  image: "/assets/products/no-fly/no-fly-cutout-v2.webp",
-  name: "NO-FLY Fruit Fly Spray",
-  maker: "Meta Crop Sciences",
-  tag: "Mega offer · 1 bottle = 1 acre",
-  description: "Sticky glue spray imported from Taiwan. Spray it on a bottle trap, hang it in your orchard or field, and fruit flies and melon flies stay stuck — nothing is sprayed on your fruit.",
-  features: ["Traps fruit fly & melon fly", "No pesticide on your fruit", "One bottle covers one acre", "Delivered within one week"],
-  price: 6000,
-  regularPrice: 8000,
-  unit: "per bottle",
-  accent: "#ff4d4f",
-  hot: true,
-  href: "/products/no-fly",
-  message: "Assalam o Alaikum, I want to order NO-FLY (Rs 6,000).",
-};
-
 const appOffers: Offer[] = [
   // AI tools
   { id: "chatgpt", category: "ai", logos: ["/assets/offers/chatgpt.svg"], name: "ChatGPT", maker: "OpenAI", tag: "Single user · 1 month", description: "OpenAI's assistant for writing, research, study and coding. Ask anything in English or Urdu and get clear answers in seconds.", features: ["Write emails, posts and assignments", "Upload files and images to analyse", "Voice chat and image creation"], price: 1000, unit: "for 1 month", accent: "#10a37f", hot: true, message: "Hello Tierop Digital, I am interested in the ChatGPT single-user package: PKR 1,000 for 1 month. Please confirm plan details and activation." },
@@ -74,4 +56,4 @@ const appOffers: Offer[] = [
   { id: "social-followers", category: "games-social", logos: ["/assets/offers/instagram.svg", "/assets/offers/tiktok.svg", "/assets/offers/facebook.svg"], name: "Social Media Followers", maker: "Instagram · TikTok · Facebook", tag: "Grow your profile", description: "Build your audience with a followers package for your social media account.", features: ["Instagram, TikTok or Facebook", "Grow a new or existing profile", "Package details on WhatsApp"], price: 1000, unit: "per package", accent: "#b392ff", hot: true, message: "Hello Tierop Digital, I am interested in the Social Media Followers offer (PKR 1,000). Please share the details." },
 ];
 
-export const offers: Offer[] = [featuredOffer, ...appOffers];
+export const offers: Offer[] = appOffers;
