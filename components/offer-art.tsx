@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Original Tierop Digital artwork for offer cards: an accent-coloured scene with a category icon. */
+/** Artwork for offer cards: the app's official icon on an app-style tile, a product photo, or a category icon. */
 export type OfferIcon = "video" | "pen" | "cut" | "palette" | "layers" | "play" | "course" | "spark" | "game" | "heart" | "people";
 
 const s = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -19,11 +19,15 @@ const icons: Record<OfferIcon, ReactNode> = {
   people: <g {...s}><circle cx="22" cy="20" r="7" /><path d="M8 48c0-9 6-15 14-15s14 6 14 15" /><circle cx="42" cy="22" r="6" /><path d="M38 34c8-1 14 5 14 13" /></g>,
 };
 
-export function OfferArt({ icon, image, label }: { icon?: OfferIcon; image?: string; label: string }) {
+type ArtProps = { icon?: OfferIcon; image?: string; logos?: string[]; mark?: string; label: string };
+
+export function OfferArt({ icon, image, logos, mark, label }: ArtProps) {
   if (image) return <div className="offer-art offer-art--photo"><img src={image} alt={label} loading="lazy" decoding="async" /></div>;
-  return <div className="offer-art" aria-hidden="true">
-    <span className="offer-art-orbit" />
-    <span className="offer-art-orbit offer-art-orbit--2" />
-    <svg className="offer-art-icon" viewBox="0 0 60 60" width="76" height="76">{icons[icon ?? "spark"]}</svg>
+  if (logos?.length) return <div className={`offer-art offer-art--logo ${logos.length > 1 ? "offer-art--multi" : ""}`}>
+    {logos.map((src, i) => <span key={src} className="offer-app-tile"><img src={src} alt={i === 0 ? `${label} logo` : ""} width="64" height="64" loading="lazy" decoding="async" /></span>)}
+  </div>;
+  if (mark) return <div className="offer-art offer-art--logo" aria-hidden="true"><span className="offer-app-tile offer-app-tile--mark">{mark}</span></div>;
+  return <div className="offer-art offer-art--logo" aria-hidden="true">
+    <span className="offer-app-tile offer-app-tile--icon"><svg viewBox="0 0 60 60" width="56" height="56">{icons[icon ?? "spark"]}</svg></span>
   </div>;
 }
