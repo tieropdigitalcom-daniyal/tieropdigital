@@ -2,15 +2,14 @@
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Arrow } from "./icons";
-import { ServiceIcon } from "./service-icon";
 
-const services = [
-  { name: "Websites & Webflow", icon: "web", href: "/services/website-development", accent: "#00e5d0" },
-  { name: "Shopify & E-commerce", icon: "shop", href: "/services/shopify-development", accent: "#e3c27a" },
-  { name: "Web Apps & Platforms", icon: "code", href: "/services/web-application-development", accent: "#8fb8ff" },
-  { name: "AI & Automation", icon: "automation", href: "/services/ai-automation", accent: "#b392ff" },
-  { name: "Games & 3D Worlds", icon: "game", href: "/work/umt-life-campus-simulator", accent: "#7cf0a8" },
-  { name: "Brand, Video & Growth", icon: "video", href: "/services/video-editing-ai-video", accent: "#ff5c8a" },
+/** Trust strip in place of the old service cards: written names, no logos. */
+const badges = [
+  { top: "RATED ON", name: "Upwork", stars: true, note: "5.0" },
+  { top: "STORES ON", name: "Shopify" },
+  { top: "SITES ON", name: "Webflow" },
+  { top: "APPS WITH", name: "Next.js" },
+  { top: "GAMES LIVE ON", name: "VIVERSE" },
 ];
 
 /** Statement words; `true` marks words that light up in the accent colour. */
@@ -21,7 +20,7 @@ const ease = (n: number) => 1 - Math.pow(1 - n, 3);
 
 /**
  * What we do on one screen: title, a statement that lights up as you scroll,
- * and six service cards (icon + bold name) that fly in from the left and right.
+ * and a written trust strip (Upwork 5.0 rating, platforms we build on) that rises in one by one.
  */
 export function WhatWeDo() {
   const root = useRef<HTMLElement>(null);
@@ -45,14 +44,11 @@ export function WhatWeDo() {
       const tr = t.getBoundingClientRect();
       const r = clamp01((vh * .9 - tr.top) / (vh * .45 + tr.height * .6));
       if (Math.abs(r - read) > .001) { read = r; el.style.setProperty("--wd-read", r.toFixed(4)); }
-      // Cards fly in while the grid travels from the bottom of the screen to 45%, one after another.
+      // Badges rise in while the strip travels from the bottom of the screen to 45%, one after another.
       const top = g.getBoundingClientRect().top;
       const p = clamp01((vh * 1.02 - top) / (vh * .55));
-      // One row (desktop): outer cards first. Several rows: row by row.
-      const cols = getComputedStyle(g).gridTemplateColumns.split(" ").length;
       cards.forEach((card, i) => {
-        const order = cols >= cards.length ? Math.min(i, cards.length - 1 - i) : Math.floor(i / cols) * 1.5 + (i % cols) * .4;
-        const v = ease(clamp01(p * 1.6 - order * .12));
+        const v = ease(clamp01(p * 1.6 - i * .12));
         if (Math.abs(v - last[i]) > .001) { last[i] = v; card.style.setProperty("--fly", v.toFixed(4)); }
       });
     };
@@ -74,13 +70,11 @@ export function WhatWeDo() {
       <p ref={text} className="wd-statement" aria-label={statement.map(([w]) => w).join(" ")}>
         {statement.map(([word, accent], i) => <span key={i} aria-hidden="true" className={accent ? "is-accent" : undefined} style={{ "--i": i } as CSSProperties}>{word} </span>)}
       </p>
-      <ul ref={grid} className="wd-grid">
-        {services.map(item => <li key={item.name} style={{ "--item-accent": item.accent, "--fly": 0 } as CSSProperties}>
-          <Link prefetch={false} href={item.href} className="wd-card">
-            <span className="wd-icon"><ServiceIcon name={item.icon} /></span>
-            <strong>{item.name}</strong>
-            <span className="wd-card-arrow" aria-hidden="true"><Arrow /></span>
-          </Link>
+      <ul ref={grid} className="wd-badges" aria-label="Ratings and platforms">
+        {badges.map(item => <li key={item.name} style={{ "--fly": 0 } as CSSProperties}>
+          <span className="wd-badge-top">{item.top}</span>
+          <strong className="wd-badge-name">{item.name}</strong>
+          {item.stars && <span className="wd-badge-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span> {item.note}</span>}
         </li>)}
       </ul>
       <Link prefetch={false} href="/services" className="text-link wd-all">All services <Arrow /></Link>

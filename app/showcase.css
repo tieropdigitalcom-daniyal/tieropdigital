@@ -500,7 +500,7 @@
 @media (prefers-reduced-motion: reduce) { .ob-card { transition: none; } }
 
 /* ==========================================================================
-   What we do: one screen: title, scroll-lit statement, flying service cards
+   What we do: one screen: title, scroll-lit statement, written trust strip
    ========================================================================== */
 .wd { --wd-read: 0; position: relative; min-height: 100svh; display: flex; align-items: center; padding-block: calc(112px + clamp(20px, 4vh, 50px)) clamp(40px, 6vh, 70px); overflow-x: clip; text-align: center; }
 .wd::before { content: ""; position: absolute; left: 50%; top: 10%; width: min(1000px, 100vw); aspect-ratio: 1; transform: translateX(-50%); background: radial-gradient(circle, #00e5d012, transparent 62%); pointer-events: none; z-index: -1; }
@@ -515,41 +515,31 @@
 }
 .wd-statement span.is-accent { font-style: italic; color: color-mix(in srgb, var(--cyan) calc(var(--lit) * 100%), var(--text)); }
 
-.wd-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin: clamp(34px, 6vh, 64px) 0 0; padding: 0; list-style: none; }
-/* Left half flies in from the left, right half from the right. */
-.wd-grid > li { --dir: -1; opacity: var(--fly); transform: translateX(calc((1 - var(--fly)) * var(--dir) * 38vw)) rotate(calc((1 - var(--fly)) * var(--dir) * -10deg)); transition: transform .25s linear, opacity .25s linear; will-change: transform; }
-.wd-grid > li:nth-child(n+4) { --dir: 1; }
-.wd-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; height: 100%; padding: clamp(28px, 4vh, 44px) 16px clamp(26px, 3.6vh, 40px); border-radius: 24px; border: 1px solid #ffffff1c; background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--item-accent) 22%, transparent), transparent 65%), #1b2932; transition: transform .45s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .45s; }
-.wd-card:hover, .wd-card:focus-visible { transform: translateY(-6px); border-color: color-mix(in srgb, var(--item-accent) 65%, transparent); box-shadow: 0 24px 50px #0007, 0 0 40px color-mix(in srgb, var(--item-accent) 18%, transparent); }
-.wd-icon { display: grid; place-items: center; width: clamp(70px, 6.2vw, 100px); aspect-ratio: 1; border-radius: 26px; color: #071012; background: linear-gradient(145deg, color-mix(in srgb, var(--item-accent) 70%, #fff), var(--item-accent)); box-shadow: 0 14px 30px #0008, 0 0 36px color-mix(in srgb, var(--item-accent) 35%, transparent); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-.wd-icon svg { width: 46%; height: 46%; stroke-width: 1.8; }
-.wd-card:hover .wd-icon { transform: scale(1.07) rotate(-4deg); }
-.wd-card strong { font-size: clamp(15px, 1.3vw, 20px); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
-.wd-card-arrow { position: absolute; top: 14px; right: 14px; color: var(--item-accent); opacity: 0; transform: translate(-4px, 4px); transition: opacity .3s, transform .3s; }
-.wd-card-arrow svg { width: 14px; height: 14px; }
-.wd-card:hover .wd-card-arrow { opacity: 1; transform: none; }
+/* Trust strip: written names in a row, like a logo bar. Rises in badge by badge. */
+.wd-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(22px, 3vh, 34px) 0; max-width: 1100px; margin: clamp(38px, 6vh, 70px) auto 0; padding: clamp(26px, 4vh, 38px) 0; list-style: none; border-block: 1px solid var(--line); }
+.wd-badges > li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 clamp(18px, 3vw, 46px); opacity: var(--fly); transform: translateY(calc((1 - var(--fly)) * 40px)); transition: transform .25s linear, opacity .25s linear; }
+.wd-badges > li + li { border-left: 1px solid var(--line); }
+.wd-badge-top { font-size: 10px; font-weight: 700; letter-spacing: .22em; color: var(--muted); }
+.wd-badge-name { font-size: clamp(24px, 2.3vw, 34px); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; color: var(--text); }
+.wd-badge-stars { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--text); }
+.wd-badge-stars > span { color: #ffc940; letter-spacing: .12em; }
 .wd-all { margin-top: clamp(22px, 4vh, 40px); font-size: 13px; }
 
-@media (max-width: 1100px) {
-  .wd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .wd-grid > li:nth-child(n) { --dir: -1; }
-  .wd-grid > li:nth-child(3n) { --dir: 1; }
-  .wd-grid > li:nth-child(3n+2) { --dir: 0; }
-  .wd-grid > li:nth-child(3n+2) { transform: translateY(calc((1 - var(--fly)) * 120px)) scale(calc(.8 + .2 * var(--fly))); }
-}
 @media (max-width: 760px) {
   .wd { padding-top: calc(93px + 24px); min-height: 0; }
   .wd-title { font-size: clamp(50px, 14vw, 66px); }
   .wd-statement { font-size: clamp(22px, 6.4vw, 28px); }
-  .wd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 34px; }
-  .wd-grid > li:nth-child(n) { --dir: -1; transform: translateX(calc((1 - var(--fly)) * var(--dir) * 60vw)) rotate(calc((1 - var(--fly)) * var(--dir) * -10deg)); }
-  .wd-grid > li:nth-child(even) { --dir: 1; }
-  .wd-card { padding: 22px 10px 20px; gap: 14px; border-radius: 18px; }
-  .wd-icon { width: 60px; border-radius: 18px; }
-  .wd-card strong { font-size: 15px; }
+  .wd-badges { margin-top: 34px; padding: 24px 0; gap: 22px 0; }
+  /* Phone: three on top, two below (like a logo bar), no dividers. */
+  .wd-badges > li { flex: 0 0 33.333%; padding: 0 6px; }
+  .wd-badges > li + li { border-left: 0; }
+  .wd-badges > li:nth-child(n+4) { flex-basis: 40%; }
+  .wd-badge-top { font-size: 8.5px; letter-spacing: .16em; }
+  .wd-badge-name { font-size: clamp(18px, 5.4vw, 23px); }
+  .wd-badge-stars { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wd-statement span, .wd-grid > li { transition: none; }
+  .wd-statement span, .wd-badges > li { transition: none; }
 }
 
 /* ==========================================================================
