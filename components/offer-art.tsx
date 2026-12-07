@@ -31,3 +31,12 @@ export function OfferArt({ icon, image, logos, mark, label }: ArtProps) {
     <span className="offer-app-tile offer-app-tile--icon"><svg viewBox="0 0 60 60" width="56" height="56">{icons[icon ?? "spark"]}</svg></span>
   </div>;
 }
+
+/** Small app-icon tile for compact offer cards. */
+export function OfferLogo({ icon, logos, mark, label }: Omit<ArtProps, "image">) {
+  if (logos?.length) return <span className={`ob-logo ${logos.length > 1 ? "ob-logo--multi" : ""}`}>
+    {logos.map((src, i) => <img key={src} src={src} alt={i === 0 ? `${label} logo` : ""} width="40" height="40" loading="lazy" decoding="async" />)}
+  </span>;
+  if (mark) return <span className="ob-logo ob-logo--mark" aria-hidden="true">{mark}</span>;
+  return <span className="ob-logo ob-logo--icon" aria-hidden="true"><svg viewBox="0 0 60 60" width="34" height="34">{icons[icon ?? "spark"]}</svg></span>;
+}
