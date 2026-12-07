@@ -58,7 +58,7 @@ export const statusLabel: Record<PortfolioStatus, string> = { live: "Live websit
 
 export const portfolio: PortfolioProject[] = [
   {
-    slug: "umt-life-campus-simulator", name: "UMT Life — Campus Simulator", tagline: "An entire university campus, rebuilt as a game you can walk through.",
+    slug: "umt-life-campus-simulator", name: "UMT Life: Campus Simulator", tagline: "An entire university campus, rebuilt as a game you can walk through.",
     category: "Games", industry: "Education & gaming", location: "Lahore, Pakistan", year: "2026", status: "playable", accent: "#00e5d0",
     cover: photo("photo-1542751371-adc38448a05e", "A player in a gaming chair exploring a 3D world on a large screen"),
     gallery: [
@@ -102,7 +102,7 @@ export const portfolio: PortfolioProject[] = [
     cover: photo("photo-1758523670991-ee93bc48d81d", "A couple carrying moving boxes into a new home"),
     gallery: [photo("photo-1613490493576-7fde63acd811", "A bright contemporary house exterior")], mockup: "/assets/solds-1448.webp",
     summary: "A property website presenting a house-selling service in Scotland, with clear paths for homeowners to request an offer.",
-    challenge: "Homeowners in a hurry need reassurance and a fast way to act — without wading through jargon.",
+    challenge: "Homeowners in a hurry need reassurance and a fast way to act, without wading through jargon.",
     approach: "A focused offer page, step-by-step explanation of the process and prominent calls to request an offer on every screen.",
     highlights: ["Offer request on every key screen", "Step-by-step selling process", "Mobile-first layout"],
     services: ["Web design", "Website development"], stack: [],
@@ -114,7 +114,7 @@ export const portfolio: PortfolioProject[] = [
     cover: photo("photo-1631217868264-e5b90bb7e133", "A smiling doctor speaking with a patient in a clinic"),
     gallery: [photo("photo-1576091160550-2173dba999ef", "A clinician working on a laptop beside a stethoscope")], mockup: "/assets/rahat-medical-1448.webp",
     summary: "A hospital website introducing the medical complex, its departments and appointment information.",
-    challenge: "Patients and families need to find a department, a doctor or a phone number quickly — often under stress.",
+    challenge: "Patients and families need to find a department, a doctor or a phone number quickly, often under stress.",
     approach: "Department-led navigation, prominent contact details and a calm visual system designed for readability.",
     highlights: ["Department-led navigation", "Appointment and contact details up front", "Readable, calm visual system"],
     services: ["Web design", "Website development"], stack: [],
@@ -192,7 +192,7 @@ export const portfolio: PortfolioProject[] = [
     cover: photo("photo-1600210491892-03d54c0aaf87", "A white chair beside a fireplace in a calm living room"),
     gallery: [photo("photo-1564078516393-cf04bd966897", "A grey chaise beside a tall window"), photo("photo-1581784878214-8d5596b98a01", "Spherical pendant lights before a dark wood wall")],
     summary: "A Webflow portfolio for a residential interior studio: room-by-room case studies, a material library and a discovery-call booking flow.",
-    challenge: "The studio's work was beautiful but buried in Instagram. Qualified leads needed a reason — and a route — to book.",
+    challenge: "The studio's work was beautiful but buried in Instagram. Qualified leads needed a reason and a route to book.",
     approach: "Immersive project pages, a filterable material library and a short qualifying form before the discovery call.",
     highlights: ["Room-by-room case studies", "Filterable material library", "Qualified discovery-call booking", "CMS the studio updates itself"],
     services: ["Webflow development", "Art direction", "Lead qualification"], stack: ["Webflow", "Webflow CMS", "Calendly", "Zapier"],
@@ -242,12 +242,12 @@ export const portfolio: PortfolioProject[] = [
     services: ["Web application development", "UI & UX design", "CRM integration"], stack: ["Next.js", "Mapbox", "Supabase", "HubSpot"],
   },
   {
-    slug: "the-arden-concierge", name: "The Arden — AI Concierge", tagline: "A boutique hotel's concierge, available every hour of the night.",
+    slug: "the-arden-concierge", name: "The Arden: AI Concierge", tagline: "A boutique hotel's concierge, available every hour of the night.",
     category: "AI", industry: "Hospitality", location: "Edinburgh, UK", year: "2026", status: "concept", accent: "#e8c58f",
     cover: photo("photo-1621293954908-907159247fc8", "A modern hotel lobby with designer furniture and wood walls"),
     gallery: [photo("photo-1590381105924-c72589b9ef3f", "A wood-panelled hotel room with lamps"), photo("photo-1558959357-685f9c7ace7b", "A guest tapping a tablet")],
     summary: "An AI concierge for a boutique hotel that answers guest questions, books the spa and restaurant, and hands off to staff when it should.",
-    challenge: "Front-desk teams answered the same questions hundreds of times a week — often at 2am.",
+    challenge: "Front-desk teams answered the same questions hundreds of times a week, often at 2am.",
     approach: "A retrieval-grounded assistant trained on the hotel's own information, connected to bookings and escalating to staff with full context.",
     highlights: ["Answers grounded in hotel knowledge", "Spa and restaurant bookings in chat", "Smart handoff to the front desk", "Multilingual guest support"],
     services: ["AI chatbot development", "LLM & RAG", "Workflow automation"], stack: ["OpenAI", "RAG pipeline", "WhatsApp API", "n8n"],
@@ -275,7 +275,7 @@ export const portfolio: PortfolioProject[] = [
     services: ["Web application development", "LMS design", "AI integration"], stack: ["MERN stack", "Mux video", "Stripe", "OpenAI"],
   },
   {
-    slug: "velo-watch-campaign", name: "Velo — Launch Film", tagline: "A launch campaign shot for the scroll, cut for the big screen.",
+    slug: "velo-watch-campaign", name: "Velo: Launch Film", tagline: "A launch campaign shot for the scroll, cut for the big screen.",
     category: "Brand & video", industry: "Consumer tech", location: "Stockholm, Sweden", year: "2026", status: "concept", accent: "#ff5c8a",
     cover: photo("photo-1434493789847-2f02dc6ca35d", "A runner wearing a smartwatch with a white sport band"),
     gallery: [photo("photo-1508685096489-7aacd43bd3b1", "A person wearing a smartwatch"), photo("photo-1485846234645-a62644f84728", "A clapperboard on set")],

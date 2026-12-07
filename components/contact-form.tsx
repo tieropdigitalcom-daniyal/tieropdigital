@@ -112,7 +112,7 @@ export function ContactForm() {
     {selectedService && <p className="selected-service">About / <strong>{selectedService}</strong></p>}
     {(draft || success || notice) && <div ref={result} className={`inquiry-result${success ? " is-accepted" : ""}`} role="status" aria-live="polite" aria-atomic="true" tabIndex={-1}>
       <span className="inquiry-result-icon" aria-hidden="true">{success ? "✓" : "↗"}</span>
-      <h3>{success ? "Booked — check your inbox." : "One last step."}</h3>
+      <h3>{success ? "Booked. Check your inbox." : "One last step."}</h3>
       <p>{success ? "We’ll email you shortly with a time for your free call or meeting." : "Your request email is ready. Open it in your email app and press Send."}</p>
       {notice && <p className="inquiry-result-notice">{notice}</p>}
       {draft && <div className="inquiry-result-actions"><a className="button button-primary" href={draft.mailto}>Open email app <Arrow /></a><a className="inquiry-gmail-link" href={draft.gmail} target="_blank" rel="noopener noreferrer">Open in Gmail <Arrow /></a></div>}

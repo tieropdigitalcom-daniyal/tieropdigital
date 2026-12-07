@@ -17,10 +17,10 @@ import { EMAIL, SITE_URL } from "@/lib/content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "TIEROP DIGITAL — Beyond Ordinary", template: "%s | TIEROP DIGITAL" },
+  title: { default: "TIEROP DIGITAL | Beyond Ordinary", template: "%s | TIEROP DIGITAL" },
   description: "Distinctive websites, Shopify stores, custom web apps, AI automation, branding and video. Tierop Digital connects design and technology around your business.",
-  openGraph: { title: "TIEROP DIGITAL — Beyond Ordinary", description: "Thoughtful design. Distinctive digital experiences.", type: "website", url: SITE_URL, siteName: "TIEROP DIGITAL", images: [{ url: "/assets/hero-1536.webp", width: 1536, height: 1024, alt: "TIEROP DIGITAL cinematic chrome portrait" }] },
-  twitter: { card: "summary_large_image", title: "TIEROP DIGITAL — Beyond Ordinary", description: "Thoughtful design. Distinctive digital experiences.", images: ["/assets/hero-1536.webp"] },
+  openGraph: { title: "TIEROP DIGITAL | Beyond Ordinary", description: "Thoughtful design. Distinctive digital experiences.", type: "website", url: SITE_URL, siteName: "TIEROP DIGITAL", images: [{ url: "/assets/hero-1536.webp", width: 1536, height: 1024, alt: "TIEROP DIGITAL cinematic chrome portrait" }] },
+  twitter: { card: "summary_large_image", title: "TIEROP DIGITAL | Beyond Ordinary", description: "Thoughtful design. Distinctive digital experiences.", images: ["/assets/hero-1536.webp"] },
   icons: {
     icon: [
       { url: "/favicon-96.png", sizes: "96x96", type: "image/png" },

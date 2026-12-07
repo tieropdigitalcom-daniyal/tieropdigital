@@ -11,7 +11,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 
 function PortfolioCard({ project, number, size }: { project: PortfolioProject; number: number; size: typeof pattern[number] }) {
   return <article className={`pf-card pf-card--${size}`} style={{ "--pf-accent": project.accent } as CSSProperties}>
-    <Link prefetch={false} href={`/work/${project.slug}`} className="pf-card-link" aria-label={`${project.name} — view case study`}>
+    <Link prefetch={false} href={`/work/${project.slug}`} className="pf-card-link" aria-label={`${project.name}: view case study`}>
       <span className="pf-card-media">
         <PortfolioImage image={project.cover} width={size === "wide" ? 1400 : 1000} sizes={sizes[size]} label={project.name} accent={project.accent} />
         <span className="pf-card-shade" aria-hidden="true" />

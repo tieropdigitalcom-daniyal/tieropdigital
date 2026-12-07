@@ -16,12 +16,13 @@ export type Product = {
   ads: ProductImage[];
   ogImage: string;
   keyPoints: string[];
-  benefits: { title: string; text: string }[];
-  steps: { title: string; text: string }[];
-  faqs: { question: string; answer: string }[];
-  urdu: { title: string; text: string };
+  details: Record<"ur" | "en", ProductDetails>;
+  faqGroups: { title: string; titleUr: string; items: FaqItem[] }[];
+  reviews: { name: string; place: string; crop: string; text: string }[];
   keywords: string[];
 };
+export type ProductDetails = { label: string; title: string; intro: string; pointsTitle: string; points: string[]; stepsTitle: string; steps: string[]; storeTitle: string; store: string };
+export type FaqItem = { q: string; qUr: string; a: string; aUr: string };
 
 export type OrderPhone = { display: string; intl: string };
 export const ORDER_PHONES: OrderPhone[] = [
@@ -29,7 +30,8 @@ export const ORDER_PHONES: OrderPhone[] = [
   { display: "0308 6591208", intl: "+923086591208" },
 ];
 export const ORDER_PHONE = ORDER_PHONES.map(phone => phone.display).join(" / ");
-export const ORDER_WHATSAPP_URL = "https://wa.me/923086591208";
+/** WhatsApp orders go to the Tierop Digital number; calls go to the shop numbers above. */
+export const ORDER_WHATSAPP_URL = "https://wa.me/923127204408";
 export const BRAND = { name: "Pestee Crop Science", logo: "/assets/products/no-fly/pestee-logo.webp", logoWidth: 634, logoHeight: 312 };
 export const STORE = { name: "Qaim Garden", address: "Jhang Road, opposite Degree College", city: "Toba Tek Singh", region: "Punjab", country: "Pakistan" };
 export const DELIVERY = "within one week";
@@ -60,44 +62,80 @@ export const products: Product[] = [
     sku: "PESTEE-NOFLY",
     images: [
       { src: `${dir}/no-fly-hd-v2.webp`, alt: "NO-FLY fruit fly sticky glue spray by Pestee Crop Science", width: 1600, height: 2000 },
-      { src: `${dir}/no-fly-poster.webp`, alt: "NO-FLY spray surrounded by mango, guava, citrus and cucumber", width: 1000, height: 1243 },
-      { src: `${dir}/result-trap-1.webp`, alt: "Bottle trap coated with NO-FLY covered in trapped fruit flies", width: 1000, height: 1333 },
+      { src: `${dir}/no-fly-poster.webp`, alt: "NO-FLY spray with mango, guava, citrus and cucumber", width: 1000, height: 1243 },
     ],
     results: [
-      { src: `${dir}/result-trap-1.webp`, alt: "A NO-FLY bottle trap from a citrus orchard covered with hundreds of fruit flies", width: 1000, height: 1333 },
-      { src: `${dir}/result-trap-2.webp`, alt: "A NO-FLY bottle trap hanging in an orange tree full of trapped fruit flies", width: 1000, height: 1333 },
+      { src: `${dir}/result-hd-1.webp`, alt: "NO-FLY bottle trap from a citrus orchard covered with fruit flies", width: 1500, height: 2000 },
+      { src: `${dir}/result-hd-2.webp`, alt: "NO-FLY bottle trap hanging in an orange tree full of trapped fruit flies", width: 1500, height: 2000 },
+      { src: `${dir}/result-hd-3.webp`, alt: "Close-up of fruit flies stuck on a NO-FLY trap", width: 1500, height: 2000 },
     ],
-    ads: [
-      { src: `${dir}/no-fly-ad-offer.webp`, alt: "NO-FLY offer: Rs 6,000 instead of Rs 8,000, one bottle for one acre", width: 1080, height: 1350 },
-      { src: `${dir}/no-fly-ad-results.webp`, alt: "NO-FLY real results: thousands of flies caught on one trap", width: 1080, height: 1350 },
-    ],
+    ads: [],
     ogImage: `${dir}/no-fly-og-v2.jpg`,
-    keyPoints: ["1 bottle = 1 acre", "Traps fruit fly and melon fly", "Zero spray on your fruit", "Mango, guava, citrus, melons, vegetables"],
-    benefits: [
-      { title: "Zero spray on fruit", text: "The glue goes on the trap, never on the crop. Clean, residue free harvest." },
-      { title: "1 bottle, 1 acre", text: "One can protects a full acre. Cheaper than spraying again and again." },
-      { title: "Made for fruit fly", text: "Targets fruit fly and melon fly, the pests that ruin mango, guava, citrus and gourds." },
-      { title: "Proof you can see", text: "Every fly stays stuck on the trap. You count the pests that never reached your fruit." },
-    ],
-    steps: [
-      { title: "Take a bottle", text: "Any clean plastic bottle works as a trap." },
-      { title: "Spray NO-FLY", text: "Coat the outside of the bottle evenly." },
-      { title: "Hang it", text: "Hang traps in the trees or across the field. Flies land and stay stuck." },
-    ],
-    faqs: [
-      { question: "What is the price of NO-FLY?", answer: "Rs 6,000 per bottle on offer. Regular price Rs 8,000." },
-      { question: "How much area does one bottle cover?", answer: "One full acre." },
-      { question: "Is anything sprayed on the fruit?", answer: "No. NO-FLY goes only on the trap." },
-      { question: "When can I see results?", answer: "Flies start sticking right away. Judge the full result after the first 2 weeks." },
-    ],
-    urdu: {
-      title: "فروٹ فلائی کا جدید اور منفرد حل",
-      text: "پیسٹی کراپ سائنس کا نو فلائی (NO-FLY) پھل کی مکھی اور میلن فلائی کو پکڑنے والا گلو اسپرے ہے۔ اسے پلاسٹک کی بوتل پر اسپرے کریں اور باغ یا کھیت میں لٹکا دیں۔ مکھیاں اس پر چپک جاتی ہیں اور آپ کے پھل پر ایک قطرہ بھی اسپرے نہیں ہوتا۔ ایک بوتل پورے ایکڑ کے لیے کافی ہے۔ قیمت 8,000 روپے، آفر میں صرف 6,000 روپے۔ آرڈر کے لیے کال کریں: 0371-7065208 یا 0308-6591208۔ دستیاب: قائم گارڈن، جھنگ روڈ، بالمقابل ڈگری کالج، ٹوبہ ٹیک سنگھ۔",
+    keyPoints: ["1 bottle = 1 acre", "Traps fruit fly and melon fly", "Zero spray on your fruit"],
+    details: {
+      ur: {
+        label: "اردو",
+        title: "نو فلائی کیا ہے؟",
+        intro: "پیسٹی کراپ سائنس کا نو فلائی (NO-FLY) ایک چپکنے والا گلو اسپرے ہے جو پھل کی مکھی (فروٹ فلائی) اور میلن فلائی کو پکڑتا ہے۔ یہ اسپرے پھل پر نہیں بلکہ بوتل پر کیا جاتا ہے، اس لیے آپ کا پھل بالکل صاف رہتا ہے۔",
+        pointsTitle: "فائدے",
+        points: [
+          "ایک بوتل پورے ایک ایکڑ کے لیے کافی ہے۔",
+          "پھل اور سبزی پر ایک قطرہ بھی اسپرے نہیں ہوتا۔",
+          "آم، امرود، کینو، مالٹا، خربوزہ، کھیرا، کریلا اور ہر وہ فصل جسے فروٹ فلائی نقصان دیتی ہے۔",
+          "پکڑی گئی مکھیاں بوتل پر صاف نظر آتی ہیں، رزلٹ آپ خود دیکھ سکتے ہیں۔",
+        ],
+        stepsTitle: "استعمال کا طریقہ",
+        steps: [
+          "پلاسٹک کی ایک صاف خالی بوتل لیں۔",
+          "بوتل کے باہر نو فلائی اچھی طرح اسپرے کریں۔",
+          "بوتل کو درخت یا کھیت میں لٹکا دیں۔ مکھیاں آ کر اس پر چپک جائیں گی۔",
+        ],
+        storeTitle: "کہاں سے ملے گا؟",
+        store: "قائم گارڈن، جھنگ روڈ، بالمقابل ڈگری کالج، ٹوبہ ٹیک سنگھ۔ ہوم ڈیلیوری ایک ہفتے کے اندر۔",
+      },
+      en: {
+        label: "English",
+        title: "What is NO-FLY?",
+        intro: "NO-FLY by Pestee Crop Science is a sticky glue spray that traps fruit fly and melon fly. You spray it on a bottle, not on your crop, so your fruit stays completely clean.",
+        pointsTitle: "Benefits",
+        points: [
+          "One bottle covers one full acre.",
+          "Not a single drop is sprayed on your fruit or vegetables.",
+          "For mango, guava, kinnow, malta, melon, cucumber, bitter gourd and every crop hit by fruit fly.",
+          "Trapped flies stay visible on the bottle, so you see the result yourself.",
+        ],
+        stepsTitle: "How to use",
+        steps: [
+          "Take a clean, empty plastic bottle.",
+          "Spray NO-FLY evenly on the outside of the bottle.",
+          "Hang the bottle in the tree or field. Flies land on it and stay stuck.",
+        ],
+        storeTitle: "Where to buy",
+        store: "Qaim Garden, Jhang Road, opposite Degree College, Toba Tek Singh. Home delivery within one week.",
+      },
     },
+    faqGroups: [
+      { title: "Price and order", titleUr: "قیمت اور آرڈر", items: [
+        { q: "What is the price?", qUr: "قیمت کیا ہے؟", a: "Rs 6,000 per bottle on offer. Regular price Rs 8,000.", aUr: "آفر میں 6,000 روپے فی بوتل۔ اصل قیمت 8,000 روپے۔" },
+        { q: "How do I order?", qUr: "آرڈر کیسے کریں؟", a: "Tap Order Now for WhatsApp, or call 0371 7065208 or 0308 6591208.", aUr: "آرڈر ناؤ دبا کر واٹس ایپ کریں یا 0371-7065208 اور 0308-6591208 پر کال کریں۔" },
+        { q: "How long does delivery take?", qUr: "ڈیلیوری کتنے دن میں ہو گی؟", a: "Within one week. Payment is in advance.", aUr: "ایک ہفتے کے اندر۔ ادائیگی ایڈوانس ہو گی۔" },
+      ] },
+      { title: "Using NO-FLY", titleUr: "استعمال", items: [
+        { q: "How much area does one bottle cover?", qUr: "ایک بوتل کتنے رقبے کے لیے ہے؟", a: "One full acre.", aUr: "پورا ایک ایکڑ۔" },
+        { q: "Is anything sprayed on the fruit?", qUr: "کیا پھل پر اسپرے کرنا ہے؟", a: "No. NO-FLY goes only on the bottle trap.", aUr: "نہیں۔ نو فلائی صرف بوتل پر اسپرے ہوتا ہے۔" },
+        { q: "Which crops is it for?", qUr: "کن فصلوں کے لیے ہے؟", a: "Any fruit or vegetable damaged by fruit fly or melon fly.", aUr: "ہر وہ پھل اور سبزی جسے فروٹ فلائی یا میلن فلائی نقصان دیتی ہے۔" },
+      ] },
+      { title: "Results and refund", titleUr: "رزلٹ اور ریفنڈ", items: [
+        { q: "When will I see results?", qUr: "رزلٹ کب نظر آئے گا؟", a: "Flies start sticking right away. Judge the full result after the first 2 weeks.", aUr: "مکھیاں فوراً چپکنا شروع ہو جاتی ہیں۔ پورا رزلٹ پہلے 2 ہفتے بعد چیک کریں۔" },
+        { q: "Can I get a refund?", qUr: "کیا ریفنڈ ملے گا؟", a: "Only if there are no results, claimed within one month of ordering. See the terms below.", aUr: "صرف اس صورت میں جب رزلٹ نہ آئے، اور آرڈر کے ایک مہینے کے اندر۔ نیچے شرائط دیکھیں۔" },
+      ] },
+    ],
+    /** Add real customer reviews here (with their permission). The section stays hidden while this is empty. */
+    reviews: [],
     keywords: ["fruit fly trap Pakistan", "fruit fly spray Pakistan", "NO-FLY spray", "Pestee NO-FLY", "Pestee Crop Science", "melon fly control", "fruit fly sticky glue", "mango fruit fly control", "guava fruit fly", "citrus fruit fly", "Toba Tek Singh pesticide shop", "phal ki makhi ka ilaj", "fruit fly ka ilaj"],
   },
 ];
 
 export function getProduct(slug: string) { return products.find(product => product.slug === slug); }
 export const formatPKR = (value: number) => `Rs ${value.toLocaleString("en-PK")}`;
-export const orderMessage = (product: Product) => `Assalam o Alaikum, I want to order ${product.shortName} (${formatPKR(product.price)}). My name: \nMy address: \nQuantity: 1`;
+export const orderMessage = (product: Product) => `Assalam o Alaikum, mujhe ${product.shortName} order karna hai (${formatPKR(product.price)}).\nNaam: \nPata: \nTadaad: 1`;

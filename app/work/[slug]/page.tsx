@@ -60,14 +60,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <section className="pf-case-story shell">
       <div className="pf-case-lead"><span className="eyebrow">OVERVIEW</span><p>{project.summary}</p></div>
       <div className="pf-case-columns">
-        <div><span className="mono">01 — THE BRIEF</span><h2>The challenge</h2><p>{project.challenge}</p></div>
-        <div><span className="mono">02 — OUR ANSWER</span><h2>The approach</h2><p>{project.approach}</p></div>
+        <div><span className="mono">01 / THE BRIEF</span><h2>The challenge</h2><p>{project.challenge}</p></div>
+        <div><span className="mono">02 / OUR ANSWER</span><h2>The approach</h2><p>{project.approach}</p></div>
       </div>
     </section>
 
     <section className="pf-case-gallery shell" aria-label={`${project.name} gallery`}>
       {project.gallery.map((image, position) => <figure key={image.src} className={position === 0 ? "is-large" : ""}><PortfolioImage image={image} width={1400} sizes="(max-width: 760px) 100vw, 60vw" label={project.name} accent={project.accent} /></figure>)}
-      {project.mockup && <figure className="pf-case-mockup"><img src={project.mockup} width="1448" height="1086" alt={`${project.name} website on desktop, tablet and mobile`} loading="lazy" decoding="async" /><figcaption className="mono">THE LIVE WEBSITE — DESKTOP, TABLET & MOBILE</figcaption></figure>}
+      {project.mockup && <figure className="pf-case-mockup"><img src={project.mockup} width="1448" height="1086" alt={`${project.name} website on desktop, tablet and mobile`} loading="lazy" decoding="async" /><figcaption className="mono">THE LIVE WEBSITE / DESKTOP, TABLET & MOBILE</figcaption></figure>}
     </section>
 
     <section className="pf-case-highlights shell" aria-labelledby="pf-highlights-title">
@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       {project.stack.length > 0 && <ul className="pf-feature-tags">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>}
     </section>
 
-    {project.status === "concept" && <p className="pf-case-note shell">This is a Tierop Digital concept build — an in-house study showing how we would approach this kind of brief. Want something like it for your brand? <Link prefetch={false} href="/contact">Let’s talk.</Link></p>}
+    {project.status === "concept" && <p className="pf-case-note shell">This is a Tierop Digital concept build: an in-house study showing how we would approach this kind of brief. Want something like it for your brand? <Link prefetch={false} href="/contact">Let’s talk.</Link></p>}
 
     <Link prefetch={false} href={`/work/${next.slug}`} className="pf-next shell" style={{ "--pf-accent": next.accent } as CSSProperties}>
       <span className="eyebrow">NEXT PROJECT</span>
