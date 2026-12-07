@@ -3,7 +3,7 @@ import { useEffect, useState, useRef, useSyncExternalStore, type FormEvent } fro
 import { inquirySchema } from "@/lib/inquiry-schema";
 import { createRequestId } from "@/lib/request-id";
 import { projectEmail, type InquiryEmail } from "@/lib/inquiry-email";
-import { EMAIL, WHATSAPP_URL, serviceCatalog } from "@/lib/content";
+import { EMAIL, serviceCatalog } from "@/lib/content";
 import { serviceNames } from "@/lib/service-names";
 import { Arrow } from "./icons";
 
@@ -26,7 +26,7 @@ function serverSelectedService() { return ""; }
 export function ContactForm() {
   const [delivery, setDelivery] = useState<Delivery>({ emailReady: false });
   const [draft, setDraft] = useState<Draft | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [success, setSuccess] = useState(false);
   const selectedService = useSyncExternalStore(subscribeToLocation, requestedServiceFromLocation, serverSelectedService);
@@ -106,9 +106,7 @@ export function ContactForm() {
   }
 
   return <div className={`contact-form-panel booking-panel${success ? " has-result" : ""}`}>
-    <div className="form-heading"><span className="eyebrow"><span className="status-dot" /> FREE CALL OR MEETING</span><span className="form-heading-mark" aria-hidden="true">↗</span></div>
-    <h2>Book a free meeting<span>.</span></h2>
-    <p className="form-intro">Just leave your email. We’ll reply with a time for a free call or online meeting.</p>
+    <h2>Book a free call<span>.</span></h2>
     {selectedService && <p className="selected-service">About / <strong>{selectedService}</strong></p>}
     {(draft || success || notice) && <div ref={result} className={`inquiry-result${success ? " is-accepted" : ""}`} role="status" aria-live="polite" aria-atomic="true" tabIndex={-1}>
       <span className="inquiry-result-icon" aria-hidden="true">{success ? "✓" : "↗"}</span>
@@ -120,15 +118,13 @@ export function ContactForm() {
     </div>}
     {!success && <form onSubmit={submit} noValidate aria-busy={sending} className="booking-form">
       <fieldset disabled={sending} className="booking-fields">
-        <legend className="sr-only">Book a free meeting</legend>
+        <legend className="sr-only">Book a free call</legend>
         <label htmlFor="inquiry-email" className="sr-only">Your email</label>
         <input id="inquiry-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={254} aria-invalid={!!errors.email} aria-describedby={errors.email ? "error-email" : undefined} placeholder="Your email address" required />
-        <button className="button button-primary submit-button" type="submit" disabled={sending} aria-busy={sending}>{sending ? "Booking…" : "Book free meeting"}<Arrow /></button>
+        <button className="button button-primary submit-button" type="submit" disabled={sending} aria-busy={sending}>{sending ? "Booking…" : "Book free call"}<Arrow /></button>
         <div className="honeypot" aria-hidden="true"><label htmlFor="inquiry-website">Leave this field empty</label><input id="inquiry-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       </fieldset>
       {errors.email && <span id="error-email" className="field-error">{errors.email}</span>}
-      <p className="booking-note">{loading || delivery.emailReady ? "No spam. Your email is only used to arrange the meeting." : "Opens a ready-to-send email in your email app."} <a href="/privacy">Privacy</a></p>
-      <a className="form-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Or message us on WhatsApp <Arrow /></a>
     </form>}
   </div>;
 }

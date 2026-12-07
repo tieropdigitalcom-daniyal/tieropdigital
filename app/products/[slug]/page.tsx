@@ -74,14 +74,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="pd-review-grid">{product.reviews.map(review => <figure key={review.name + review.place}><blockquote>{review.text}</blockquote><figcaption><strong>{review.name}</strong><span>{review.place} · {review.crop}</span></figcaption></figure>)}</div>
       </section>}
 
-      <section className="pd-faq" aria-labelledby="pd-faq-title">
-        <div className="pd-section-head"><span className="eyebrow">FAQ</span><h2 id="pd-faq-title">Frequently asked <em>questions.</em></h2></div>
-        <div className="pd-faq-groups">{product.faqGroups.map(group => <div key={group.title} className="pd-faq-group">
-          <h3>{group.title}<span lang="ur" dir="rtl">{group.titleUr}</span></h3>
-          <div className="faq-list">{group.items.map(item => <details key={item.q}><summary><span className="pd-faq-q">{item.q}<small lang="ur" dir="rtl">{item.qUr}</small></span><span aria-hidden="true">+</span></summary><p>{item.a}</p><p lang="ur" dir="rtl" className="pd-faq-ur">{item.aUr}</p></details>)}</div>
-        </div>)}</div>
-      </section>
-
       <section className="pd-terms" aria-labelledby="pd-terms-title">
         <div className="pd-section-head"><span className="eyebrow">TERMS &amp; CONDITIONS</span><h2 id="pd-terms-title">Before you <em>order.</em></h2></div>
         <div className="pd-terms-grid">
@@ -100,7 +92,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
       { "@type": "Product", "@id": `${url}#product`, name: product.name, description: product.description, sku: product.sku, brand: { "@type": "Brand", name: product.brand }, image: product.images.slice(0, 2).map(image => `${SITE_URL}${image.src}`), url,
         offers: { "@type": "Offer", url, priceCurrency: "PKR", price: product.price, availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": `${SITE_URL}/#organization` },
           shippingDetails: { "@type": "OfferShippingDetails", shippingDestination: { "@type": "DefinedRegion", addressCountry: "PK" }, deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 2, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 7, unitCode: "DAY" } } } } },
-      { "@type": "FAQPage", mainEntity: product.faqGroups.flatMap(group => group.items).map(item => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
       { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products` }, { "@type": "ListItem", position: 3, name: product.shortName, item: url }] },
     ] }} />
   </main>;

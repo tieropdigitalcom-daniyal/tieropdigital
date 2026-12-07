@@ -127,3 +127,26 @@
 @media (min-width: 761px) and (max-width: 1100px) {
   .pf-index-list a { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 140px 20px; }
 }
+
+/* Phone: two projects side by side on Our work (and the home rail), sized to fit. */
+@media (max-width: 760px) {
+  .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+  .pf-card-link { gap: 10px; }
+  .pf-card-media, .pf-card--wide .pf-card-media, .pf-card--narrow .pf-card-media { aspect-ratio: 4/5; border-radius: 12px; }
+  .pf-card-top { left: 8px; right: 8px; top: 8px; flex-wrap: wrap; gap: 4px; }
+  .pf-card-top .pf-status, .pf-card-top .pf-platform { padding: 4px 7px; font-size: 7px; letter-spacing: .1em; }
+  .pf-card-top .pf-platform { display: none; }
+  .pf-card-mock, .pf-card-device, .pf-card--third .pf-card-mock, .pf-card--third .pf-card-device, .pf-card--narrow .pf-card-mock, .pf-card--narrow .pf-card-device { width: 86%; right: 7%; bottom: 6%; }
+  .pf-card-caption { gap: 5px; }
+  .pf-card-meta { font-size: 7px; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .pf-card-meta i { width: 8px; flex: 0 0 8px; }
+  .pf-card-title, .pf-card--wide .pf-card-title { font-size: 18px; line-height: 1.1; }
+  .pf-card-tagline { font-size: 12px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .home-rail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; overflow: visible; margin-inline: 0; padding-inline: 0; }
+  .home-rail-card { flex: none; }
+  .home-rail-media { border-radius: 12px; }
+  .home-rail-media .pf-status { left: 8px; top: 8px; padding: 4px 7px; font-size: 7px; letter-spacing: .1em; }
+  .home-rail-card > .mono { font-size: 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .home-rail-card strong { font-size: 18px; }
+}

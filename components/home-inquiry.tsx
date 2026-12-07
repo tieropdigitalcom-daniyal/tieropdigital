@@ -31,7 +31,7 @@ export function HomeInquiry() {
           <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}<Arrow /></a>
           <a className="home-inquiry-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsApp /> {WHATSAPP_NUMBER}<Arrow /></a>
         </div>
-        <div className="home-inquiry-form">{ready ? <Inquiry /> : <div className="home-inquiry-placeholder"><p>Book a free meeting.</p><a className="button button-outline" href="/contact">Book now <Arrow /></a></div>}</div>
+        <div className="home-inquiry-form">{ready ? <Inquiry /> : <div className="home-inquiry-placeholder"><p>Book a free call.</p><a className="button button-outline" href="/contact">Book now <Arrow /></a></div>}</div>
       </div>
     </div>
   </section>;

@@ -546,6 +546,7 @@
    Book a free meeting: one email field and a button
    ========================================================================== */
 .booking-panel .form-intro { margin-bottom: 22px; }
+.booking-panel > h2 { margin-bottom: 22px; }
 .booking-fields { display: flex; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .booking-fields input[type=email] { flex: 1; min-width: 0; height: 58px; padding: 0 20px; border-radius: 14px; border: 1px solid #638c9b66; background: #14252f; color: var(--text); font-size: 16px; outline: 0; transition: border-color .25s, box-shadow .25s; }
 .booking-fields input[type=email]::placeholder { color: #7f969e; }
