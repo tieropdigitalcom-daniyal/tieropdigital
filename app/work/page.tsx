@@ -3,29 +3,23 @@ import Link from "next/link";
 import { Arrow } from "@/components/icons";
 import { PortfolioImage } from "@/components/portfolio-image";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
-import { featuredProject, portfolio, statusLabel } from "@/lib/portfolio";
+import { featuredProject, statusLabel } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "Our Work | Portfolio",
-  description: "The Tierop Digital portfolio: Shopify stores, websites, web apps, AI systems, games and brand films, including UMT Life, our campus simulator on VIVERSE.",
+  description: "The Tierop Digital portfolio: Shopify stores, WordPress and Webflow websites, web apps, games, AI automations and brand films, including UMT Life, our campus simulator on VIVERSE.",
   alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {
   const featured = featuredProject;
-  const live = portfolio.filter(project => project.status !== "concept").length;
-  const disciplines = new Set(portfolio.map(project => project.category)).size;
   return <main id="main" className="pf-page">
     <header className="pf-intro shell">
       <div className="pf-intro-top"><span className="eyebrow">TIEROP DIGITAL / OUR WORK</span><span className="mono muted">PORTFOLIO / EDITION {new Date().getFullYear()}</span></div>
       <h1 className="pf-display">Work that <em>earns</em><br />a second look.</h1>
       <div className="pf-intro-bottom">
-        <p>Storefronts for fashion houses, platforms for ambitious teams, AI that quietly does the busywork, and a whole university campus you can play in your browser. Scroll the full portfolio below.</p>
-        <dl className="pf-stats">
-          <div><dt className="mono">PROJECTS</dt><dd>{portfolio.length}</dd></div>
-          <div><dt className="mono">LIVE & PLAYABLE</dt><dd>{String(live).padStart(2, "0")}</dd></div>
-          <div><dt className="mono">DISCIPLINES</dt><dd>{String(disciplines).padStart(2, "0")}</dd></div>
-        </dl>
+        <p>Shopify stores, WordPress and Webflow sites, custom web apps, games and AI automations: live client launches, our own games and in-house concept builds. Filter by platform and open any project for the full story.</p>
+        <ul className="pf-platforms" aria-label="Platforms we build on">{["Shopify", "WordPress", "Webflow", "Next.js", "Godot", "n8n", "OpenAI"].map(item => <li key={item}>{item}</li>)}</ul>
       </div>
     </header>
 

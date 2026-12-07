@@ -8,12 +8,16 @@ import "./refinements.css";
 import "./expansion.css";
 import "./polish.css";
 import "./showcase.css";
+import "./work-mock.css";
 import "./contact-orb.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Effects } from "@/components/effects";
 import { ContactOrb } from "@/components/contact-orb";
 import { EMAIL, SITE_URL } from "@/lib/content";
+
+/** Loaded without blocking first paint; text shows in the fallback serif for a moment, then swaps. */
+const SERIF_FONT = "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head><link rel="preload" href="/assets/fonts/sans-regular-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /><link rel="preconnect" href="https://images.unsplash.com" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" /></head>
+      <head><link rel="preload" href="/assets/fonts/sans-regular-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /><link rel="preconnect" href="https://images.unsplash.com" /><script dangerouslySetInnerHTML={{ __html: `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="${SERIF_FONT}";l.media="print";l.onload=function(){l.media="all"};document.head.appendChild(l)})()` }} /><noscript><link rel="stylesheet" href={SERIF_FONT} /></noscript></head>
       <body id="top"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [
         { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "TIEROP DIGITAL", url: SITE_URL, email: EMAIL, telephone: "+923127204408", logo: `${SITE_URL}/assets/tierop-logo-384.webp`, sameAs: ["https://www.instagram.com/tieropdigital/"] },
         { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Tierop Digital", alternateName: "TIEROP DIGITAL", url: SITE_URL, publisher: { "@id": `${SITE_URL}/#organization` } },

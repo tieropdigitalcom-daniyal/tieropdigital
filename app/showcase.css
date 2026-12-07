@@ -77,12 +77,12 @@
 .pf-card-media { position: relative; display: block; overflow: hidden; border-radius: 18px; background: #0e171c; aspect-ratio: 4/5; }
 .pf-card--wide .pf-card-media { aspect-ratio: 7/5; }
 .pf-card--narrow .pf-card-media { aspect-ratio: 5/5.05; }
-.pf-card-media img, .pf-card-media .pf-image-fallback { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.pf-card-media > img, .pf-card-media > .pf-image-fallback { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2,.7,.2,1), filter .6s; }
 .pf-card-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #050b0f66, transparent 30%, transparent 70%, #050b0f80); }
 .pf-card-top { position: absolute; left: 16px; right: 18px; top: 16px; display: flex; justify-content: space-between; align-items: center; color: #e5eff1; }
 .pf-card-hover { position: absolute; left: 50%; top: 50%; display: inline-flex; align-items: center; gap: 16px; padding: 14px 22px; border-radius: 30px; background: var(--text); color: #0b1216; font-size: 12px; white-space: nowrap; opacity: 0; transform: translate(-50%, -35%); transition: opacity .35s, transform .35s; }
 .pf-card-hover svg { width: 15px; height: 15px; }
-.pf-card-link:hover .pf-card-media img { transform: scale(1.05); filter: brightness(.82); }
+.pf-card-link:hover .pf-card-media > img { transform: scale(1.05); filter: brightness(.82); }
 .pf-card-link:hover .pf-card-hover, .pf-card-link:focus-visible .pf-card-hover { opacity: 1; transform: translate(-50%, -50%); }
 .pf-card-caption { display: flex; flex-direction: column; gap: 8px; padding-inline: 2px; }
 .pf-card-meta { display: flex; align-items: center; gap: 10px; color: #8aa3ab; font-size: 8px; }
@@ -208,7 +208,7 @@
   .pf-case-highlights .pf-feature-tags { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pf-card-media img, .home-rail-media img { transition: none; animation: none; }
+  .pf-card-media > img, .home-rail-media img { transition: none; animation: none; }
 }
 
 /* ---------- Products / NO-FLY ---------- */

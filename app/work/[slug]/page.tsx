@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/icons";
 import { PortfolioImage } from "@/components/portfolio-image";
+import { SiteMock } from "@/components/site-mock";
 import { getProject, imageUrl, portfolio, statusLabel } from "@/lib/portfolio";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
@@ -67,6 +68,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
     <section className="pf-case-gallery shell" aria-label={`${project.name} gallery`}>
       {project.gallery.map((image, position) => <figure key={image.src} className={position === 0 ? "is-large" : ""}><PortfolioImage image={image} width={1400} sizes="(max-width: 760px) 100vw, 60vw" label={project.name} accent={project.accent} /></figure>)}
+      {!project.mockup && <figure className="pf-case-mockup pf-case-screen"><SiteMock project={project} /><figcaption className="mono">{project.category.toUpperCase()} / {project.status === "concept" ? "CONCEPT SCREEN" : "PROJECT SCREEN"}</figcaption></figure>}
       {project.mockup && <figure className="pf-case-mockup"><img src={project.mockup} width="1448" height="1086" alt={`${project.name} website on desktop, tablet and mobile`} loading="lazy" decoding="async" /><figcaption className="mono">THE LIVE WEBSITE / DESKTOP, TABLET & MOBILE</figcaption></figure>}
     </section>
 
