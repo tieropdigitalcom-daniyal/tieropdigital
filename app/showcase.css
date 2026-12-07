@@ -290,15 +290,24 @@
 .pd-order-steps strong { font-size: 16px; }
 .pd-order-steps span { font-size: 15px; line-height: 1.6; color: #c3d3d8; }
 .pd-order-steps a { color: #25d366; border-bottom: 1px solid #25d36666; }
-.pd-qr { margin: 0; padding: 18px; border-radius: 22px; background: #fff; color: #0b1418; text-align: center; }
-.pd-qr img { width: 100%; height: auto; }
-.pd-qr figcaption { display: grid; gap: 2px; margin-top: 8px; font-size: 14px; }
-.pd-qr strong { font-size: 18px; }
+.pd-logo { display: block; width: 168px; height: auto; margin-bottom: 18px; padding: 10px 16px; border-radius: 14px; background: #fff; }
+.pd-contact { display: grid; gap: 8px; padding: 26px; border-radius: 22px; background: #fff; color: #0b1418; font-style: normal; }
+.pd-contact img { width: 170px; height: auto; margin-bottom: 8px; }
+.pd-contact .mono { margin-top: 10px; font-size: 11px; letter-spacing: .14em; color: #1d5a3a; }
+.pd-contact a { font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; color: #0b1418; letter-spacing: .01em; }
+.pd-contact a:hover { color: #1d7a45; }
+.pd-contact p { font-size: 15px; line-height: 1.6; color: #34454c; }
+.pd-contact p strong { display: block; font-size: 18px; color: #0b1418; }
+.pd-terms { padding-top: clamp(64px, 8vw, 110px); padding-bottom: clamp(80px, 9vw, 120px); }
+.pd-terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pd-terms-grid ol { margin: 0; padding: 26px 26px 26px 48px; border-radius: 20px; background: #1b2932; border: 1px solid #ffffff12; display: grid; gap: 12px; font-size: 15px; line-height: 1.6; color: #dce7ea; }
+.pd-terms-grid ol li::marker { color: var(--cyan); font-weight: 700; }
+.pd-terms-grid .pd-terms-ur { padding: 26px 48px 26px 26px; font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", Tahoma, serif; font-size: 18px; line-height: 2; }
 .pd-store { display: grid; grid-template-columns: 1fr 1fr auto; gap: 30px; align-items: end; margin-top: 26px; padding: clamp(26px, 3vw, 44px); border-radius: 26px; border: 1px solid var(--line); }
 .pd-store .eyebrow { color: var(--cyan); }
 .pd-store address { font-style: normal; font-size: 17px; line-height: 1.6; color: #c3d3d8; }
 .pd-store address strong { display: block; color: #fff; font-size: 20px; }
-.pd-urdu { margin-top: 26px; padding: clamp(26px, 3vw, 44px); border-radius: 26px; background: #1b2932; font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", Tahoma, serif; }
+.pd-urdu { margin-top: clamp(40px, 5vw, 64px); padding: clamp(26px, 3vw, 44px); border-radius: 26px; background: #1b2932; font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", Tahoma, serif; }
 .pd-urdu h2 { font-size: clamp(26px, 3vw, 40px); line-height: 1.6; font-weight: 600; }
 .pd-urdu p { margin-top: 12px; font-size: 19px; line-height: 2.1; color: #dce7ea; }
 .pd-ad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -308,7 +317,6 @@
 .pd-ad:hover img { transform: scale(1.03); }
 .pd-ad:hover span, .pd-ad:focus-visible span { opacity: 1; }
 .pd-share { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.pd-faq { padding-bottom: clamp(80px, 9vw, 120px); }
 .pd-sticky { display: none; }
 .pd-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: 110px; }
 .pd-card { display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; border-radius: 24px; background: #1b2932; border: 1px solid #ffffff14; transition: border-color .3s, transform .3s; }
@@ -350,7 +358,7 @@
   .pd-actions { grid-template-columns: 1fr; }
   .pd-results-grid, .pd-benefit-grid, .pd-steps ol, .pd-ad-grid { grid-template-columns: 1fr; }
   .pd-order { grid-template-columns: 1fr; border-radius: 18px; }
-  .pd-qr { max-width: 340px; margin-inline: auto; }
+  .pd-terms-grid { grid-template-columns: 1fr; }
   .pd-store { grid-template-columns: 1fr; border-radius: 18px; }
   .pd-urdu { border-radius: 18px; }
   .pd-urdu p { font-size: 17px; }
