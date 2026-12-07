@@ -17,7 +17,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const csrf = 'a'.repeat(43);
 const visitor = { id: 'test-google-user', email: 'visitor@example.com', email_confirmed_at: '2026-01-01', user_metadata: { full_name: 'Test Visitor' }, identities: [{ provider: 'google' }] };
-const valid = { name: 'Test Visitor', country: 'US', phone: '+12025550123', email: visitor.email, message: 'A new website for our small business.', website: '', requestId: '123e4567-e89b-42d3-a456-426614174000' };
+const valid = { email: visitor.email, website: '', requestId: '123e4567-e89b-42d3-a456-426614174000' };
 
 function fixture(options = {}) {
   const sqlite = new DatabaseSync(':memory:');
@@ -100,35 +100,35 @@ test('anonymous form setup issues a secure CSRF cookie and needs no login provid
   assert.equal(f.requests.length, 0);
 });
 
-test('rejects invalid email, malformed JSON, honeypot and invalid phone', async () => {
+test('rejects invalid email, malformed JSON, honeypot and extra fields', async () => {
   const f = fixture(); const { POST } = f.load('app/api/inquiry/route.ts');
-  for (const data of [{ ...valid, email: 'invalid' }, '{bad', { ...valid, website: 'spam' }, { ...valid, phone: '123' }]) {
+  for (const data of [{ ...valid, email: 'invalid' }, '{bad', { ...valid, website: 'spam' }, { ...valid, phone: '123' }, { ...valid, message: 'x' }]) {
     assert.equal((await POST(f.request(data))).status, 400);
   }
   assert.equal((await POST(f.request('x'.repeat(33000)))).status, 400);
   assert.equal(f.sent.length, 0);
 });
 
-test('anonymous inquiry sends under the client name to the fixed inbox with client Reply-To', async () => {
+test('meeting request goes to the fixed inbox with the visitor as Reply-To', async () => {
   const f = fixture();
   const res = await f.load('app/api/inquiry/route.ts').POST(f.request());
   assert.equal(res.status, 200); assert.equal((await res.json()).accepted, true);
   assert.equal(f.sent.length, 1); assert.deepEqual(f.sent[0].to, [EMAIL]);
-  assert.equal(f.sent[0].reply_to, visitor.email); assert.match(f.sent[0].text, /Client Name: Test Visitor/);
-  assert.equal(f.sent[0].from, '"Test Visitor via TIEROP DIGITAL" <studio@example.test>');
-  assert.match(f.sent[0].subject, /Test Visitor/);
+  assert.equal(f.sent[0].reply_to, visitor.email); assert.match(f.sent[0].text, /Email: visitor@example.com/);
+  assert.equal(f.sent[0].from, '"TIEROP DIGITAL website" <studio@example.test>');
+  assert.match(f.sent[0].subject, /Free meeting request/);
   assert.equal(f.requests.some(url => url.includes('/auth/')), false);
   assert.match(res.headers.get('cache-control'), /no-store/);
   const row = f.sqlite.prepare('SELECT * FROM inquiry_requests').get();
   assert.equal(row.status, 'accepted'); assert.equal(row.email_id, 'email_test_accepted');
-  assert.equal(JSON.stringify(row).includes(visitor.email), false); assert.equal(JSON.stringify(row).includes(valid.message), false);
+  assert.equal(JSON.stringify(row).includes(visitor.email), false);
 });
 
 test('same accepted request is idempotent; changed contents cannot reuse its ID', async () => {
   const f = fixture(); const { POST } = f.load('app/api/inquiry/route.ts');
   assert.equal((await POST(f.request())).status, 200);
   assert.equal((await POST(f.request())).status, 200);
-  assert.equal((await POST(f.request({ ...valid, message: 'Changed project details about our website.' }))).status, 409);
+  assert.equal((await POST(f.request({ ...valid, email: 'changed@example.com' }))).status, 409);
   assert.equal(f.sent.length, 1);
 });
 

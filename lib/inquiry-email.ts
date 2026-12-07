@@ -1,13 +1,11 @@
-export type InquiryEmail = { name: string; country: string; phone: string; email: string; message: string };
+export type InquiryEmail = { email: string };
 
+/** A ready-to-send email asking for a free call or meeting, for when the online form can't send. */
 export function projectEmail(data: InquiryEmail, recipient: string, service = "") {
-  const country = new Intl.DisplayNames(["en"], { type: "region" }).of(data.country) ?? data.country;
-  const subject = `Project inquiry — ${data.name}${service ? ` / ${service}` : ""}`;
+  const subject = `Free meeting request${service ? ` — ${service}` : ""}`;
   const body = [
-    "Hello TIEROP DIGITAL,", "", "I’d love to discuss a new project.", "",
-    `Name: ${data.name}`, `Email: ${data.email}`, `Country: ${country}`, `Phone: ${data.phone}`,
-    ...(service ? [`Service: ${service}`] : []), "", "Project details:", data.message,
-    "", `Best regards,`, data.name,
+    "Hello TIEROP DIGITAL,", "", "I’d like to book a free call or meeting.",
+    ...(service ? [`Service: ${service}`] : []), "", `My email: ${data.email}`,
   ].join("\n");
   return {
     mailto: `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,

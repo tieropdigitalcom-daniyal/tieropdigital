@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { projectEmail } from '../lib/inquiry-email.ts';
 import { EMAIL, WHATSAPP_URL } from '../lib/content.ts';
 
-const inquiry = { name: 'Test Visitor', country: 'PK', phone: '+923127204408', email: 'visitor@example.com', message: 'A new website with design & animation.\nPlease include a contact page.' };
+const inquiry = { email: 'visitor@example.com' };
 
-test('email and Gmail drafts keep all validated details and service in matching fields', () => {
+test('email and Gmail drafts keep the email and service in matching fields', () => {
   const links = projectEmail(inquiry, EMAIL, 'Design & video');
   const mail = new URL(links.mailto);
   const gmail = new URL(links.gmail);
@@ -14,16 +14,16 @@ test('email and Gmail drafts keep all validated details and service in matching 
   assert.equal(gmail.searchParams.get('su'), mail.searchParams.get('subject'));
   assert.equal(gmail.searchParams.get('body'), mail.searchParams.get('body'));
   const body = mail.searchParams.get('body');
-  for (const detail of [inquiry.name, inquiry.email, inquiry.phone, inquiry.message, 'Pakistan', 'Service: Design & video']) assert.ok(body.includes(detail));
+  for (const detail of [inquiry.email, 'free call or meeting', 'Service: Design & video']) assert.ok(body.includes(detail));
 });
 
-test('visitor text cannot create extra mail headers or URL parameters', () => {
-  const links = projectEmail({ ...inquiry, message: 'Discuss #ideas &bcc=other@example.com? 🙂\nSecond line.' }, EMAIL);
+test('service text cannot create extra mail headers or URL parameters', () => {
+  const links = projectEmail(inquiry, EMAIL, 'Discuss #ideas &bcc=other@example.com?');
   const mail = new URL(links.mailto);
   assert.deepEqual([...mail.searchParams.keys()], ['subject', 'body']);
   assert.equal(mail.hash, '');
-  assert.ok(mail.searchParams.get('body').includes('#ideas &bcc=other@example.com? 🙂\nSecond line.'));
-  assert.ok(!mail.searchParams.get('body').includes('Service:'));
+  assert.ok(mail.searchParams.get('body').includes('Service: Discuss #ideas &bcc=other@example.com?'));
+  assert.ok(!new URL(projectEmail(inquiry, EMAIL).mailto).searchParams.get('body').includes('Service:'));
 });
 
 test('WhatsApp uses the supplied Pakistan number in international wa.me format', () => {
