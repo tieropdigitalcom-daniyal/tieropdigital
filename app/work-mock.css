@@ -150,3 +150,7 @@
   .home-rail-card > .mono { font-size: 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .home-rail-card strong { font-size: 18px; }
 }
+
+/* Home hero: just the title and two equal buttons. */
+.hero-actions { flex-wrap: wrap; }
+@media (max-width: 760px) { .hero-actions { gap: 12px; } }
