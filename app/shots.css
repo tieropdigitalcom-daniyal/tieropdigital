@@ -55,7 +55,7 @@
 .ws-card:has(.shot-stage) .ws-body { max-width: 36%; right: auto; }
 .ws-card:has(.shot-stage) .ws-title { font-size: clamp(34px, 3.9vw, 62px); }
 @media (max-width: 760px) {
-  .ws-card:has(.shot-stage) .ws-media .shot-stage { --shot-pad: 62px 10% 44% 10%; }
+  .ws-card:has(.shot-stage) .ws-media .shot-stage { --shot-pad: 58px 8% 39% 8%; }
   .ws-card:has(.shot-stage--game) .ws-media .shot-stage { --shot-pad: 70px 5% 44% 5%; }
   .ws-card:has(.shot-stage) .ws-shade { background: linear-gradient(180deg, #05090c00 50%, #05090cd9 72%, #05090cf2 100%); }
   .ws-card:has(.shot-stage) .ws-body { max-width: none; right: clamp(18px, 3vw, 44px); }
