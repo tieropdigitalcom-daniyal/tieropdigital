@@ -13,8 +13,11 @@
 
 export type PortfolioCategory = "Shopify" | "WordPress" | "Webflow" | "Websites" | "Web apps" | "Games" | "AI & automation" | "Brand & video";
 export type PortfolioStatus = "live" | "playable" | "building" | "concept";
-/** `mobile`: a phone-layout version shown on small screens instead of `src`. */
-export type PortfolioImage = { src: string; alt: string; srcSet?: string; mobile?: string; mobileSrcSet?: string };
+/**
+ * `frame`: "site" = real website screenshot (laptop layout in `src`, phone layout in `mobile`),
+ * "game" = real gameplay frame. Both are shown whole on a designed stage, never cropped.
+ */
+export type PortfolioImage = { src: string; alt: string; srcSet?: string; mobile?: string; mobileSrcSet?: string; frame?: "site" | "game"; host?: string };
 export type PortfolioProject = {
   slug: string;
   name: string;
@@ -44,11 +47,12 @@ export const UMT_SIMULATOR_URL = "https://worlds.viverse.com/search?keyword=UMT%
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
 /** Real frame from UMT Life gameplay footage. */
-const game = (name: string, alt: string): PortfolioImage => ({ src: `/assets/game/umt-life-${name}-1600.webp`, alt });
+const game = (name: string, alt: string): PortfolioImage => ({ src: `/assets/game/umt-life-${name}-1600.webp`, alt, frame: "game" });
 /** Real HD screenshots of a live project's home page (laptop and phone layouts), captured by scripts/capture-screens.mjs. */
-const screen = (slug: string, alt: string): PortfolioImage => {
+const screen = (slug: string, host: string, alt: string): PortfolioImage => {
   const base = `/assets/screens/${slug}`;
   return {
+    frame: "site", host,
     src: `${base}-desktop-1440.webp`, srcSet: `${base}-desktop-1440.webp 1440w, ${base}-desktop-2880.webp 2880w`,
     mobile: `${base}-mobile-1170.webp`, mobileSrcSet: `${base}-mobile-585.webp 585w, ${base}-mobile-1170.webp 1170w`, alt,
   };
@@ -88,8 +92,8 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "r-racer", name: "R Racer Ltd", tagline: "A performance-car brand with a showroom-grade web presence.",
     category: "Websites", industry: "Automotive", location: "", year: "Live", status: "live", accent: "#ed453a",
-    cover: screen("r-racer", "R Racer Ltd website home page"),
-    gallery: [photo("photo-1708019931177-a611ff821f10", "A black sports car parked in front of a garage")], mockup: "/assets/r-racer-1448.webp",
+    cover: screen("r-racer", "rracerltd.com", "R Racer Ltd website home page"),
+    gallery: [],
     summary: "A website introducing R Racer Ltd and its vehicle buying and rental experiences, with an interface that feels as considered as the cars.",
     challenge: "Buyers and renters arrive with different intentions. Both needed a fast route to the right vehicles and a confident first impression of the brand.",
     approach: "Clear paths for buying and renting, generous photography, and a dark, high-contrast interface that keeps attention on the vehicles and the inquiry.",
@@ -97,23 +101,12 @@ const allProjects: PortfolioProject[] = [
     services: ["Web design", "Website development"], stack: [],
     url: "https://rracerltd.com", urlLabel: "Visit live website",
   },
-  {
-    slug: "pearl-lemon-properties", name: "Pearl Lemon Properties", tagline: "Property investment, presented with clarity and calm.",
-    category: "Websites", industry: "Property", location: "London, UK", year: "Live", status: "live", accent: "#f2cf13",
-    cover: screen("pearl-lemon-properties", "Pearl Lemon Properties website home page"),
-    gallery: [photo("photo-1505843513577-22bb7d21e455", "A modern home lit up at dusk")], mockup: "/assets/pearl-lemon-1448.webp",
-    summary: "A property sourcing website presenting investment services and a direct inquiry experience for buyers and investors.",
-    challenge: "Investment services can feel abstract. Visitors needed to understand the offer quickly and trust the team enough to start a conversation.",
-    approach: "Service-first page structure, plain-English explanations and a short inquiry path that is always one tap away.",
-    highlights: ["Investor-focused service structure", "Short, always-visible inquiry path", "Trust-building content hierarchy"],
-    services: ["Web design", "Website development", "Content structure"], stack: [],
-    url: "https://pearllemonproperties.com/", urlLabel: "Visit live website",
-  },
+
   {
     slug: "solds", name: "Solds", tagline: "Selling a home in Scotland, made refreshingly simple.",
     category: "Websites", industry: "Property", location: "Scotland, UK", year: "Live", status: "live", accent: "#f33b3c",
-    cover: screen("solds", "Solds website home page"),
-    gallery: [photo("photo-1613490493576-7fde63acd811", "A bright contemporary house exterior")], mockup: "/assets/solds-1448.webp",
+    cover: screen("solds", "solds.co.uk", "Solds website home page"),
+    gallery: [],
     summary: "A property website presenting a house-selling service in Scotland, with clear paths for homeowners to request an offer.",
     challenge: "Homeowners in a hurry need reassurance and a fast way to act, without wading through jargon.",
     approach: "A focused offer page, step-by-step explanation of the process and prominent calls to request an offer on every screen.",
@@ -121,23 +114,12 @@ const allProjects: PortfolioProject[] = [
     services: ["Web design", "Website development"], stack: [],
     url: "https://solds.co.uk/", urlLabel: "Visit live website",
   },
-  {
-    slug: "rahat-medical", name: "Rahat Abdul Ghaffar Medical Complex", tagline: "A hospital website that puts patients first.",
-    category: "Websites", industry: "Healthcare", location: "Pakistan", year: "Live", status: "live", accent: "#ff8b23",
-    cover: screen("rahat-medical", "Rahat Abdul Ghaffar Medical Complex website home page"),
-    gallery: [photo("photo-1576091160550-2173dba999ef", "A clinician working on a laptop beside a stethoscope")], mockup: "/assets/rahat-medical-1448.webp",
-    summary: "A hospital website introducing the medical complex, its departments and appointment information.",
-    challenge: "Patients and families need to find a department, a doctor or a phone number quickly, often under stress.",
-    approach: "Department-led navigation, prominent contact details and a calm visual system designed for readability.",
-    highlights: ["Department-led navigation", "Appointment and contact details up front", "Readable, calm visual system"],
-    services: ["Web design", "Website development"], stack: [],
-    url: "https://rahatabdulghaffarmc.com/", urlLabel: "Visit live website",
-  },
+
   {
     slug: "gujjar-brother-transport", name: "Gujjar Brother Transport", tagline: "A fleet office that runs from one web app instead of paper registers.",
     category: "Web apps", industry: "Transport & logistics", location: "Pakistan", year: "Live", status: "live", accent: "#3d8bff",
-    cover: screen("gujjar-brother-transport", "Gujjar Brother Transport web app start screen"),
-    gallery: [photo("photo-1592805144716-feeccccef5ac", "A semi truck driving on a highway under a warm orange sky")],
+    cover: screen("gujjar-brother-transport", "gujar-transport-jshq.onrender.com", "Gujjar Brother Transport web app start screen"),
+    gallery: [],
     summary: "A custom administration web app for a transport business: vehicles, drivers, trips, maintenance, driver loans, office bookings and monthly accounts in one place.",
     challenge: "Fleet accounts, trip records, oil changes and driver loans were kept across monthly sheets and paper registers, which made totals slow to check.",
     approach: "One secure web app with staff logins and permissions, connected records for every vehicle and driver, and monthly reports that export to Excel.",

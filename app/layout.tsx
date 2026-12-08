@@ -9,6 +9,7 @@ import "./expansion.css";
 import "./polish.css";
 import "./showcase.css";
 import "./work-mock.css";
+import "./shots.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Effects } from "@/components/effects";

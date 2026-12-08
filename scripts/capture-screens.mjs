@@ -9,9 +9,7 @@ import path from "node:path";
 const out = path.resolve(process.argv[2] ?? "public/assets/screens");
 const sites = [
   { slug: "r-racer", url: "https://rracerltd.com", wake: true },
-  { slug: "pearl-lemon-properties", url: "https://pearllemonproperties.com/" },
   { slug: "solds", url: "https://solds.co.uk/" },
-  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/", skipTop: 130, skipTopMobile: 284 },
   { slug: "gujjar-brother-transport", url: "https://gujar-transport-jshq.onrender.com/", wake: true },
 ];
 

@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/icons";
 import { PortfolioImage } from "@/components/portfolio-image";
+import { ProjectShot } from "@/components/project-shot";
 import { SiteMock } from "@/components/site-mock";
 import { getProject, imageUrl, portfolio, statusLabel, type PortfolioCategory } from "@/lib/portfolio";
 
@@ -71,11 +72,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </div>
     </section>
 
-    <section className="pf-case-gallery shell" aria-label={`${project.name} gallery`}>
+    {project.cover.frame === "site" && <section className="pf-case-screens shell" aria-label={`${project.name} on laptop and phone`}>
+      <figure className="pf-case-screens-desktop"><ProjectShot image={project.cover} accent={project.accent} force="desktop" sizes="(max-width: 760px) 100vw, 70vw" /><figcaption className="mono">ON A LAPTOP</figcaption></figure>
+      <figure className="pf-case-screens-phone"><ProjectShot image={project.cover} accent={project.accent} force="mobile" sizes="(max-width: 760px) 70vw, 25vw" /><figcaption className="mono">ON A PHONE</figcaption></figure>
+    </section>}
+
+    {(project.gallery.length > 0 || concept) && <section className="pf-case-gallery shell" aria-label={`${project.name} gallery`}>
       {project.gallery.map((image, position) => <figure key={image.src} className={position === 0 ? "is-large" : ""}><PortfolioImage image={image} width={1400} sizes="(max-width: 760px) 100vw, 60vw" label={project.name} accent={project.accent} /></figure>)}
       {!project.mockup && project.status === "concept" && <figure className="pf-case-mockup pf-case-screen"><SiteMock project={project} /><figcaption className="mono">{project.category.toUpperCase()} / {project.status === "concept" ? "CONCEPT SCREEN" : "PROJECT SCREEN"}</figcaption></figure>}
-      {project.mockup && <figure className="pf-case-mockup"><img src={project.mockup} width="1448" height="1086" alt={`${project.name} website on desktop, tablet and mobile`} loading="lazy" decoding="async" /><figcaption className="mono">THE LIVE WEBSITE / DESKTOP, TABLET & MOBILE</figcaption></figure>}
-    </section>
+    </section>}
 
     <section className="pf-case-highlights shell" aria-labelledby="pf-highlights-title">
       <div><span className="eyebrow">WHAT WE DELIVERED</span><h2 id="pf-highlights-title">Inside the <em>build.</em></h2></div>

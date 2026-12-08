@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Project shots: real screenshots and game frames, shown whole on a designed stage.
+   Laptop layout on laptops, phone layout on phones. Never cropped, never zoomed.
+   ========================================================================== */
+.shot-stage {
+  --shot-pad: 8%;
+  position: absolute; inset: 0; display: block; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(60% 70% at 72% 32%, color-mix(in srgb, var(--pf-accent, #00e5d0) 34%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 8% 100%, color-mix(in srgb, var(--pf-accent, #00e5d0) 16%, transparent), transparent 70%),
+    linear-gradient(155deg, #18303a 0%, #0f1d24 55%, #0a1418 100%);
+}
+.shot-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(75% 70% at 65% 40%, #000 0%, transparent 75%); mask-image: radial-gradient(75% 70% at 65% 40%, #000 0%, transparent 75%);
+}
+.shot-fit { position: absolute; inset: var(--shot-pad); container-type: size; display: grid; place-items: center; }
+.shot-frame {
+  --bar: clamp(12px, 3.4cqw, 30px);
+  --ratio: 1.6;
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  width: min(100cqw, calc((100cqh - var(--bar)) * var(--ratio)));
+  border-radius: clamp(7px, 1.6cqw, 16px);
+  background: #0d151a; border: 1px solid #ffffff30;
+  box-shadow: 0 36px 70px -28px #000d, 0 0 0 1px #0006, 0 0 70px -24px color-mix(in srgb, var(--pf-accent, #00e5d0) 70%, transparent);
+}
+.shot-bar { flex: none; display: flex; align-items: center; gap: calc(var(--bar) * .22); height: var(--bar); padding: 0 calc(var(--bar) * .45); background: linear-gradient(#22333c, #1a2930); border-bottom: 1px solid #ffffff17; }
+.shot-bar > i { width: calc(var(--bar) * .26); height: calc(var(--bar) * .26); border-radius: 50%; background: #ffffff40; flex: none; }
+.shot-bar > i:first-child { background: #ff6b6bcc; } .shot-bar > i:nth-child(2) { background: #ffd166cc; } .shot-bar > i:nth-child(3) { background: #6ee7a8cc; }
+.shot-bar > span { margin: 0 auto; max-width: 70%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: max(8px, calc(var(--bar) * .4)); line-height: 1.6; letter-spacing: .02em; color: #b9cbd0; background: #0f1b21; border: 1px solid #ffffff12; border-radius: 99px; padding: 0 1.4em; transform: translateX(calc(var(--bar) * -.6)); }
+.shot-pic { display: contents; }
+/* Beat every older container rule: the image always shows whole and sharp. */
+.shot-frame .shot-img { display: block !important; width: 100% !important; height: auto !important; max-width: none !important; aspect-ratio: 1440 / 900; object-fit: cover !important; object-position: top center !important; transform: none !important; filter: none !important; transition: none !important; animation: none !important; opacity: 1 !important; }
+
+/* Game frames: 16:9, no address bar. */
+.shot-stage--game .shot-frame { --bar: 0px; --ratio: 1.7778; }
+.shot-stage--game .shot-frame .shot-img { aspect-ratio: 16 / 9; }
+
+/* Phone layout (auto on small screens, or forced): tall rounded frame, no address bar. */
+.shot-stage--mobile .shot-frame { --bar: 0px; --ratio: .5417; border-radius: clamp(12px, 7cqw, 28px); border-width: 2px; }
+.shot-stage--mobile .shot-bar { display: none; }
+.shot-stage--mobile .shot-frame .shot-img { aspect-ratio: 390 / 720; }
+@media (max-width: 760px) {
+  .shot-stage--site.shot-stage--auto .shot-frame { --bar: 0px; --ratio: .5417; border-radius: clamp(10px, 7cqw, 26px); border-width: 2px; }
+  .shot-stage--site.shot-stage--auto .shot-bar { display: none; }
+  .shot-stage--site.shot-stage--auto .shot-frame .shot-img { aspect-ratio: 390 / 720; }
+}
+
+/* Home: big stacked cards. Laptop: frame on the right, title on the left. Phone: frame on top, title below. */
+.ws-card:has(.shot-stage) .ws-media .shot-stage { --shot-pad: 9% 4% 9% 41%; }
+.ws-card:has(.shot-stage) .ws-shade { background: linear-gradient(90deg, #05090ccc 0%, #05090c80 30%, #05090c00 46%); }
+.ws-card:has(.shot-stage) .ws-number { display: none; }
+.ws-card:has(.shot-stage) .ws-body { max-width: 36%; right: auto; }
+.ws-card:has(.shot-stage) .ws-title { font-size: clamp(34px, 3.9vw, 62px); }
+@media (max-width: 760px) {
+  .ws-card:has(.shot-stage) .ws-media .shot-stage { --shot-pad: 62px 10% 44% 10%; }
+  .ws-card:has(.shot-stage--game) .ws-media .shot-stage { --shot-pad: 70px 5% 44% 5%; }
+  .ws-card:has(.shot-stage) .ws-shade { background: linear-gradient(180deg, #05090c00 50%, #05090cd9 72%, #05090cf2 100%); }
+  .ws-card:has(.shot-stage) .ws-body { max-width: none; right: clamp(18px, 3vw, 44px); }
+  .ws-card:has(.shot-stage) .ws-title { font-size: 34px; }
+}
+
+/* Work page grid. */
+.wk-media .shot-stage { --shot-pad: 9% 8%; }
+@media (max-width: 760px) { .wk-media .shot-stage { --shot-pad: 7% 9%; } .wk-media:has(.shot-stage--game) .shot-stage { --shot-pad: 7% 5%; } }
+.wk-card:hover .wk-media .shot-frame { transform: translateY(-3px); }
+.wk-media .shot-frame { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+
+/* Case study hero: frame on the right, title on the left. */
+.pf-case-hero-media .shot-stage { --shot-pad: 15% 5% 13% 50%; }
+.pf-case-hero:has(.shot-stage) .pf-case-hero-shade { background: linear-gradient(90deg, #05090ce6 0%, #05090c99 34%, #05090c00 52%); }
+.pf-case-hero:has(.shot-stage) .pf-case-hero-copy > * { max-width: 46%; }
+@media (max-width: 760px) {
+  .pf-case-hero-media .shot-stage { --shot-pad: 112px 14% 46% 14%; }
+  .pf-case-hero-media .shot-stage--game { --shot-pad: 120px 5% 50% 5%; }
+  .pf-case-hero:has(.shot-stage) .pf-case-hero-shade { background: linear-gradient(180deg, #05090c00 46%, #05090cd9 66%, #05090cf5 100%); }
+  .pf-case-hero:has(.shot-stage) .pf-case-hero-copy > * { max-width: none; }
+}
+
+/* Case study: the same site on a laptop and on a phone, side by side. */
+.pf-case-screens { display: grid; grid-template-columns: 3fr 1fr; gap: 22px; margin-block: 10px 70px; }
+.pf-case-screens figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.pf-case-screens .shot-stage { position: relative; inset: auto; border-radius: 20px; border: 1px solid #ffffff14; }
+.pf-case-screens-desktop .shot-stage { aspect-ratio: 16 / 10.6; --shot-pad: 6%; }
+.pf-case-screens-phone .shot-stage { aspect-ratio: auto; height: 100%; min-height: 320px; --shot-pad: 8% 12%; }
+.pf-case-screens-desktop, .pf-case-screens-phone { min-width: 0; }
+.pf-case-screens figure > .shot-stage { flex: 1; }
+.pf-case-screens figcaption { color: #8ea2a8; font-size: 10px; letter-spacing: .14em; }
+@media (max-width: 760px) {
+  .pf-case-screens { grid-template-columns: 1fr; gap: 26px; margin-bottom: 50px; }
+  .pf-case-screens-phone .shot-stage { aspect-ratio: 4 / 5; height: auto; --shot-pad: 7% 22%; }
+}
+
+/* Case gallery figures holding game frames. */
+.pf-case-gallery figure:has(.shot-stage) { position: relative; }

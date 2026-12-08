@@ -24,6 +24,11 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["mobile", 390, 844
   await page.screenshot({ path: `${out}/contact-${name}.png`, fullPage: true });
   await page.goto(`${base}/work/umt-life-campus-simulator`, { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
   await page.screenshot({ path: `${out}/umt-${name}.png` });
+  await page.goto(`${base}/work/r-racer`, { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${out}/case-rracer-${name}.png`, fullPage: true });
+  await page.goto(`${base}/`, { waitUntil: "networkidle" });
+  const cards = page.locator(".ws-card");
+  for (let i = 0; i < await cards.count(); i++) { await cards.nth(i).scrollIntoViewIfNeeded(); await page.waitForTimeout(900); await cards.nth(i).screenshot({ path: `${out}/home-card-${i + 1}-${name}.png` }); }
   console.log(`${name} page errors: ${errors.length ? errors.join(" | ") : "none"}`);
   await page.close();
 }
