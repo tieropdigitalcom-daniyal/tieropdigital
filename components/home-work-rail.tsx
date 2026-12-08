@@ -7,14 +7,14 @@ import { Arrow } from "./icons";
 
 const unsplash = (id: string, alt: string): Photo => ({ src: `https://images.unsplash.com/${id}`, alt });
 
-/** The projects on the home page, each shown with a lifestyle photo of people (no device screenshots). */
+/** The projects on the home page, each shown with a real screenshot of its home page. */
 const picks: { slug: string; photo?: Photo }[] = [
   { slug: "umt-life-campus-simulator", photo: unsplash("photo-1522202176988-66273c2fd55f", "University students laughing together around a table") },
   { slug: "pearl-lemon-properties" },
   { slug: "rahat-medical" },
   { slug: "solds" },
   { slug: "gujjar-brother-transport" },
-  { slug: "r-racer", photo: unsplash("photo-1696476523595-a7d488c4b196", "A man sitting on the hood of a sports car") },
+  { slug: "r-racer" },
 ];
 
 /** Home portfolio: full-size project cards that stack on top of each other as you scroll. */

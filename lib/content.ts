@@ -1,6 +1,5 @@
 export const SITE_URL = "https://tieropdigital.com";
 export const EMAIL = "info@tieropdigital.com";
-export const ALTERNATE_EMAIL = "tieropdigital.com@gmail.com";
 export const WHATSAPP_NUMBER = "0312 7204408";
 export const WHATSAPP_URL = "https://wa.me/923127204408";
 export const INSTAGRAM_URL = "https://www.instagram.com/tieropdigital/";

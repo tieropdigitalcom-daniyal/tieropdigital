@@ -1,0 +1,62 @@
+name: Capture project screenshots and check build
+
+on:
+  push:
+    branches: [claude/screens]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install screenshot tools
+        run: |
+          mkdir -p /tmp/cap && cd /tmp/cap
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright@1 sharp@0.34
+          npx playwright install --with-deps chromium
+      - name: Take screenshots
+        run: |
+          cp scripts/capture-screens.mjs /tmp/cap/
+          node /tmp/cap/capture-screens.mjs "$GITHUB_WORKSPACE/public/assets/screens"
+      - name: Save screenshots to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/screens
+          git diff --cached --quiet || git commit -m "Add real home page screenshots of live projects"
+          git push
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install, typecheck and build
+        run: |
+          set -o pipefail
+          { npm ci --no-audit --no-fund && npm run typecheck && npm test && npm run build; } 2>&1 | tee /tmp/build.log
+      - name: Report result as a branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          short=${GITHUB_SHA::7}
+          tail -c 60000 /tmp/build.log > build-result.log || true
+          git checkout --orphan report
+          git rm -rq --cached . || true
+          git add -f build-result.log
+          git commit -qm "Build ${{ job.status }} for $short"
+          git push -f origin HEAD:refs/heads/claude/build-report-$short

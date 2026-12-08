@@ -42,12 +42,15 @@ export type PortfolioProject = {
 export const UMT_SIMULATOR_URL = "https://worlds.viverse.com/search?keyword=UMT%20Life%20Campus%20Simulator";
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
+/** Real screenshot of a live project's home page, captured by scripts/capture-screens.mjs. */
+const screen = (slug: string, alt: string): PortfolioImage => ({ src: `/assets/screens/${slug}-1440.webp`, alt });
 
 /** Sized, compressed Unsplash URL. Local assets pass through unchanged. */
 export function imageUrl(src: string, width = 1200) {
   return src.startsWith("https://images.unsplash.com/") ? `${src}?auto=format&fit=crop&w=${width}&q=78` : src;
 }
 export function imageSrcSet(src: string, widths = [640, 1000, 1600]) {
+  if (src.startsWith("/assets/screens/")) return `${src.replace("-1440.webp", "-720.webp")} 720w, ${src} 1440w`;
   return src.startsWith("https://images.unsplash.com/") ? widths.map(width => `${imageUrl(src, width)} ${width}w`).join(", ") : undefined;
 }
 
@@ -76,7 +79,7 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "r-racer", name: "R Racer Ltd", tagline: "A performance-car brand with a showroom-grade web presence.",
     category: "Websites", industry: "Automotive", location: "", year: "Live", status: "live", accent: "#ed453a",
-    cover: photo("photo-1764013290175-2b76e9a00b2e", "A collection of luxury cars under showroom lights"),
+    cover: screen("r-racer", "R Racer Ltd website home page"),
     gallery: [photo("photo-1708019931177-a611ff821f10", "A black sports car parked in front of a garage")], mockup: "/assets/r-racer-1448.webp",
     summary: "A website introducing R Racer Ltd and its vehicle buying and rental experiences, with an interface that feels as considered as the cars.",
     challenge: "Buyers and renters arrive with different intentions. Both needed a fast route to the right vehicles and a confident first impression of the brand.",
@@ -88,7 +91,7 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "pearl-lemon-properties", name: "Pearl Lemon Properties", tagline: "Property investment, presented with clarity and calm.",
     category: "Websites", industry: "Property", location: "London, UK", year: "Live", status: "live", accent: "#f2cf13",
-    cover: photo("photo-1758523671285-9ff3f4e0ff38", "A couple happily moving into their new home"),
+    cover: screen("pearl-lemon-properties", "Pearl Lemon Properties website home page"),
     gallery: [photo("photo-1505843513577-22bb7d21e455", "A modern home lit up at dusk")], mockup: "/assets/pearl-lemon-1448.webp",
     summary: "A property sourcing website presenting investment services and a direct inquiry experience for buyers and investors.",
     challenge: "Investment services can feel abstract. Visitors needed to understand the offer quickly and trust the team enough to start a conversation.",
@@ -100,7 +103,7 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "solds", name: "Solds", tagline: "Selling a home in Scotland, made refreshingly simple.",
     category: "Websites", industry: "Property", location: "Scotland, UK", year: "Live", status: "live", accent: "#f33b3c",
-    cover: photo("photo-1758523670991-ee93bc48d81d", "A couple carrying moving boxes into a new home"),
+    cover: screen("solds", "Solds website home page"),
     gallery: [photo("photo-1613490493576-7fde63acd811", "A bright contemporary house exterior")], mockup: "/assets/solds-1448.webp",
     summary: "A property website presenting a house-selling service in Scotland, with clear paths for homeowners to request an offer.",
     challenge: "Homeowners in a hurry need reassurance and a fast way to act, without wading through jargon.",
@@ -112,7 +115,7 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "rahat-medical", name: "Rahat Abdul Ghaffar Medical Complex", tagline: "A hospital website that puts patients first.",
     category: "Websites", industry: "Healthcare", location: "Pakistan", year: "Live", status: "live", accent: "#ff8b23",
-    cover: photo("photo-1631217868264-e5b90bb7e133", "A smiling doctor speaking with a patient in a clinic"),
+    cover: screen("rahat-medical", "Rahat Abdul Ghaffar Medical Complex website home page"),
     gallery: [photo("photo-1576091160550-2173dba999ef", "A clinician working on a laptop beside a stethoscope")], mockup: "/assets/rahat-medical-1448.webp",
     summary: "A hospital website introducing the medical complex, its departments and appointment information.",
     challenge: "Patients and families need to find a department, a doctor or a phone number quickly, often under stress.",
@@ -124,7 +127,7 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "gujjar-brother-transport", name: "Gujjar Brother Transport", tagline: "A fleet office that runs from one web app instead of paper registers.",
     category: "Web apps", industry: "Transport & logistics", location: "Pakistan", year: "Live", status: "live", accent: "#3d8bff",
-    cover: photo("photo-1762095996527-126e49ef9d72", "A man driving a white van gives a thumbs up"),
+    cover: screen("gujjar-brother-transport", "Gujjar Brother Transport web app start screen"),
     gallery: [photo("photo-1592805144716-feeccccef5ac", "A semi truck driving on a highway under a warm orange sky")],
     summary: "A custom administration web app for a transport business: vehicles, drivers, trips, maintenance, driver loans, office bookings and monthly accounts in one place.",
     challenge: "Fleet accounts, trip records, oil changes and driver loans were kept across monthly sheets and paper registers, which made totals slow to check.",

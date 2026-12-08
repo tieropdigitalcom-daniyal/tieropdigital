@@ -23,13 +23,13 @@ export async function POST(request: Request) {
   if (!csrfValid(request)) return respond(reply("This form session could not be verified. Refresh the page and try again.", 403));
   let raw: unknown; try { raw = JSON.parse(await readLimitedBody(request, 32768)); } catch { return respond(reply("The inquiry could not be read or is too large.", 400)); }
   const parsed = inquirySchema.safeParse(raw);
-  if (!parsed.success) return respond(reply("Please enter a valid email address.", 400));
+  if (!parsed.success) return respond(reply(parsed.error.issues[0]?.message ?? "Please check your details and try again.", 400));
   const data = parsed.data;
   const c = configuration(); const database = env.DB; if (!database) return respond(reply("Online inquiries are temporarily unavailable. Please email us directly.", 503));
   // A salted sender hash keeps the limit across cookie resets without trusting proxy IP headers.
   const identity = data.email.toLowerCase();
   const now = Math.floor(Date.now() / 1000); const userHash = await sha256(`${c.resendKey}:${identity}`);
-  const payloadHash = await sha256(JSON.stringify([data.email.toLowerCase(), data.service ?? ""]));
+  const payloadHash = await sha256(JSON.stringify([data.email.toLowerCase(), data.service ?? "", data.name ?? "", data.need ?? "", data.idea ?? ""]));
   const accepted = () => respond(NextResponse.json({ accepted: true, status: "accepted_for_processing" }, { headers: { "Cache-Control": "no-store, private" } }));
   try {
     const existing = await database.prepare("SELECT id, user_hash, payload_hash, status, created_at, last_attempt, attempts FROM inquiry_requests WHERE id = ?").bind(data.requestId).first<Stored>();
@@ -44,8 +44,9 @@ export async function POST(request: Request) {
       const inserted = await database.prepare("INSERT INTO inquiry_requests (id, user_hash, payload_hash, created_at, last_attempt, attempts, status) SELECT ?, ?, ?, ?, ?, 1, 'pending' WHERE (SELECT COALESCE(SUM(attempts), 0) FROM inquiry_requests WHERE user_hash = ? AND created_at > ?) < 5 AND (SELECT COALESCE(SUM(attempts), 0) FROM inquiry_requests WHERE created_at > ?) < 50 RETURNING id").bind(data.requestId, userHash, payloadHash, now, now, userHash, now - 3600, now - 3600).first();
       if (!inserted) return respond(reply("You’ve reached the inquiry limit. Please wait before sending another, or contact us by email.", 429, 3600));
     }
-    const text = ["New free call / meeting request.", "", `Email: ${data.email}`, ...(data.service ? [`Service: ${data.service}`] : []), "", "Reply to this email to arrange a time.", `Submission Date: ${new Date(submittedAt * 1000).toISOString()} (UTC)`, "Source: TIEROP DIGITAL Website", `Request Reference: ${data.requestId}`].join("\n");
-    const response = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${c.resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `tierop/${userHash}/${data.requestId}` }, body: JSON.stringify({ from: `"TIEROP DIGITAL website" <${c.sender}>`, to: [EMAIL], reply_to: data.email, subject: `Free meeting request: ${data.email} | TIEROP DIGITAL`, text }), signal: AbortSignal.timeout(12000) });
+    const isIdea = !!data.idea;
+    const text = [isIdea ? "New project idea from the website." : "New free call / meeting request.", "", ...(data.name ? [`Name: ${data.name}`] : []), `Email: ${data.email}`, ...(data.service ? [`Service: ${data.service}`] : []), ...(data.need ? [`Needs: ${data.need}`] : []), ...(isIdea ? ["", "Their idea:", data.idea ?? ""] : []), "", isIdea ? "Reply within 24 hours to book their free call." : "Reply to this email to arrange a time.", `Submission Date: ${new Date(submittedAt * 1000).toISOString()} (UTC)`, "Source: TIEROP DIGITAL Website", `Request Reference: ${data.requestId}`].join("\n");
+    const response = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${c.resendKey}`, "Content-Type": "application/json", "Idempotency-Key": `tierop/${userHash}/${data.requestId}` }, body: JSON.stringify({ from: `"TIEROP DIGITAL website" <${c.sender}>`, to: [EMAIL], reply_to: data.email, subject: isIdea ? `Project idea: ${data.name ?? data.email}${data.need ? ` (${data.need})` : ""} | TIEROP DIGITAL` : `Free meeting request: ${data.email} | TIEROP DIGITAL`, text }), signal: AbortSignal.timeout(12000) });
     if (!response.ok) { await database.prepare("UPDATE inquiry_requests SET status = 'failed' WHERE id = ? AND status != 'accepted'").bind(data.requestId).run(); return respond(reply("The email service did not accept your inquiry. Please wait 30 seconds and retry, or email us directly.", 502, 30)); }
     const receipt = await response.json() as { id?: unknown };
     if (typeof receipt.id !== "string" || !receipt.id) return respond(reply("We couldn’t confirm email acceptance. Wait 30 seconds, then retry the same inquiry.", 502, 30));

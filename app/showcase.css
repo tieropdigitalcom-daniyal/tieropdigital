@@ -569,3 +569,38 @@
 .pf-case-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px 30px; flex-wrap: wrap; margin-bottom: 40px; padding-block: 28px; border-top: 1px solid var(--line); }
 .pf-case-cta p { margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.25; letter-spacing: -.02em; color: var(--text); }
 .service-end-cta { margin-bottom: 70px; }
+
+/* ==========================================================================
+   Start a project: switch between "Book a free call" and "Share your idea"
+   ========================================================================== */
+.inquiry-panel { min-width: 0; scroll-margin-top: 130px; }
+.inquiry-switch { display: inline-flex; gap: 6px; padding: 5px; margin-bottom: 16px; border: 1px solid #638c9b4d; border-radius: 40px; background: #12212a; }
+.inquiry-switch-button { min-height: 44px; padding: 10px 20px; border-radius: 40px; font-size: 13px; color: #b0bec3; transition: background .25s, color .25s; }
+.inquiry-switch-button:hover { color: var(--text); }
+.inquiry-switch-button[aria-pressed=true] { background: var(--cyan); color: #07110f; }
+.idea-intro { margin: -8px 0 24px; color: #a9bcc2; font-size: 15px; line-height: 1.6; }
+.idea-fields { display: grid; gap: 16px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.idea-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.idea-field { display: grid; gap: 8px; min-width: 0; position: relative; }
+.idea-field label { font-size: 12px; letter-spacing: .02em; color: #b8cdd2; }
+.idea-field input, .idea-field select, .idea-field textarea { width: 100%; min-width: 0; padding: 0 18px; height: 54px; border-radius: 14px; border: 1px solid #638c9b66; background: #14252f; color: var(--text); font: inherit; font-size: 16px; outline: 0; transition: border-color .25s, box-shadow .25s; }
+.idea-field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #9fb4ba 50%), linear-gradient(135deg, #9fb4ba 50%, transparent 50%); background-position: calc(100% - 22px) 24px, calc(100% - 16px) 24px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 44px; }
+.idea-field select option { background: #14252f; color: var(--text); }
+.idea-field textarea { height: auto; min-height: 140px; padding: 15px 18px 30px; line-height: 1.55; resize: vertical; }
+.idea-field input::placeholder, .idea-field textarea::placeholder { color: #7f969e; }
+.idea-field input:focus, .idea-field select:focus, .idea-field textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px #00e5d01a; }
+.idea-field [aria-invalid=true] { border-color: #ff6b6b; }
+.idea-count { position: absolute; right: 14px; top: calc(100% - 26px); font-size: 10px; color: #7f969e; pointer-events: none; }
+.idea-field .field-error ~ .idea-count, .idea-field:has(.field-error) .idea-count { top: auto; bottom: 34px; }
+.idea-submit { justify-self: start; min-height: 56px; gap: 18px; border-radius: 14px; }
+.contact-promise, .home-inquiry-copy > p { max-width: 440px; }
+.contact-aside > .contact-promise { margin: 0 0 26px; color: #b6cbd0; font-size: 16px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .inquiry-switch { display: flex; }
+  .inquiry-switch-button { flex: 1; padding-inline: 10px; }
+  .idea-row { grid-template-columns: 1fr; }
+  .idea-submit { width: 100%; justify-content: space-between; }
+}
+
+/* Real home page screenshots of live projects: keep the top of the page in view. */
+img[src*="/assets/screens/"] { object-position: top center; }

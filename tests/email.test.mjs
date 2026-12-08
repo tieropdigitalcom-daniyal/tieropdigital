@@ -124,6 +124,25 @@ test('meeting request goes to the fixed inbox with the visitor as Reply-To', asy
   assert.equal(JSON.stringify(row).includes(visitor.email), false);
 });
 
+test('project idea goes to the fixed inbox with name, need and idea', async () => {
+  const f = fixture();
+  const idea = { ...valid, name: 'Ali Raza', need: 'A new website', idea: 'A booking website for my barber shop in Lahore.' };
+  const res = await f.load('app/api/inquiry/route.ts').POST(f.request(idea));
+  assert.equal(res.status, 200); assert.equal((await res.json()).accepted, true);
+  assert.equal(f.sent.length, 1); assert.deepEqual(f.sent[0].to, [EMAIL]);
+  assert.equal(f.sent[0].reply_to, visitor.email);
+  assert.match(f.sent[0].subject, /Project idea: Ali Raza \(A new website\)/);
+  for (const detail of ['Name: Ali Raza', 'Needs: A new website', 'barber shop in Lahore']) assert.ok(f.sent[0].text.includes(detail));
+  const row = f.sqlite.prepare('SELECT * FROM inquiry_requests').get();
+  assert.equal(JSON.stringify(row).includes('barber'), false);
+});
+
+test('project idea that is too short is rejected without sending', async () => {
+  const f = fixture();
+  const res = await f.load('app/api/inquiry/route.ts').POST(f.request({ ...valid, name: 'Ali', idea: 'hi' }));
+  assert.equal(res.status, 400); assert.equal(f.sent.length, 0);
+});
+
 test('same accepted request is idempotent; changed contents cannot reuse its ID', async () => {
   const f = fixture(); const { POST } = f.load('app/api/inquiry/route.ts');
   assert.equal((await POST(f.request())).status, 200);

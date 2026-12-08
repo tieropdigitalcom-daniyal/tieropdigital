@@ -26,6 +26,14 @@ test('service text cannot create extra mail headers or URL parameters', () => {
   assert.ok(!new URL(projectEmail(inquiry, EMAIL).mailto).searchParams.get('body').includes('Service:'));
 });
 
+test('project idea drafts carry the name, need and idea', () => {
+  const links = projectEmail({ email: 'visitor@example.com', name: 'Ali Raza', need: 'Game or 3D world', idea: 'A cricket game for my school.' }, EMAIL);
+  const mail = new URL(links.mailto);
+  assert.equal(mail.searchParams.get('subject'), 'Project idea: Game or 3D world');
+  const body = mail.searchParams.get('body');
+  for (const detail of ['Name: Ali Raza', 'Email: visitor@example.com', 'I need: Game or 3D world', 'A cricket game for my school.']) assert.ok(body.includes(detail));
+});
+
 test('WhatsApp uses the supplied Pakistan number in international wa.me format', () => {
   const whatsapp = new URL(WHATSAPP_URL);
   assert.equal(whatsapp.hostname, 'wa.me');
