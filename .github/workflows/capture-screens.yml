@@ -56,6 +56,15 @@ jobs:
         run: |
           set -o pipefail
           { npm ci --no-audit --no-fund && npm run typecheck && npm test && npm run build; } 2>&1 | tee /tmp/build.log
+      - name: Screenshot the built pages for review
+        run: |
+          set -o pipefail
+          {
+            (npm start > /tmp/server.log 2>&1 &) && sleep 8 &&
+            mkdir -p /tmp/cap /tmp/pages && cd /tmp/cap && npm init -y >/dev/null &&
+            npm install --no-audit --no-fund playwright@1 && npx playwright install --with-deps chromium >/dev/null &&
+            cp "$GITHUB_WORKSPACE/scripts/check-pages.mjs" /tmp/cap/ && node /tmp/cap/check-pages.mjs http://localhost:3000 /tmp/pages
+          } 2>&1 | tail -20 | tee -a /tmp/build.log
       - name: Report result as a branch
         if: always()
         run: |
@@ -65,6 +74,7 @@ jobs:
           tail -c 60000 /tmp/build.log > build-result.log || true
           git checkout --orphan report
           git rm -rq --cached . || true
-          git add -f build-result.log
+          mkdir -p pages && cp /tmp/pages/*.png pages/ 2>/dev/null || true
+          git add -f build-result.log pages
           git commit -qm "Build ${{ job.status }} for $short"
           git push -f origin HEAD:refs/heads/claude/build-report-$short
