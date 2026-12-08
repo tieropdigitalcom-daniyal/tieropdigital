@@ -1,0 +1,15 @@
+npm warn deprecated eslint@9.39.4: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+> tierop-digital@0.1.0 postinstall
+> node scripts/patch-minimatch.mjs
+
+minimatch 11.0.3: patched matcher and legacy lint calls are ready
+
+added 515 packages in 12s
+
+> tierop-digital@0.1.0 typecheck
+> tsc --noEmit
+
+lib/portfolio.ts(74,12): error TS2304: Cannot find name 'game'.
+lib/portfolio.ts(76,7): error TS2304: Cannot find name 'game'.
+lib/portfolio.ts(77,7): error TS2304: Cannot find name 'game'.
