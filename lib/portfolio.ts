@@ -13,7 +13,8 @@
 
 export type PortfolioCategory = "Shopify" | "WordPress" | "Webflow" | "Websites" | "Web apps" | "Games" | "AI & automation" | "Brand & video";
 export type PortfolioStatus = "live" | "playable" | "building" | "concept";
-export type PortfolioImage = { src: string; alt: string };
+/** `mobile`: a phone-layout version shown on small screens instead of `src`. */
+export type PortfolioImage = { src: string; alt: string; srcSet?: string; mobile?: string; mobileSrcSet?: string };
 export type PortfolioProject = {
   slug: string;
   name: string;
@@ -42,17 +43,20 @@ export type PortfolioProject = {
 export const UMT_SIMULATOR_URL = "https://worlds.viverse.com/search?keyword=UMT%20Life%20Campus%20Simulator";
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
-/** Real screenshot of a live project's home page, captured by scripts/capture-screens.mjs. */
-/** Real frame from UMT Life gameplay footage. */
-const game = (name: string, alt: string): PortfolioImage => ({ src: `/assets/game/umt-life-${name}-1600.webp`, alt });
-const screen = (slug: string, alt: string): PortfolioImage => ({ src: `/assets/screens/${slug}-1440.webp`, alt });
-
+/** Real HD screenshots of a live project's home page (laptop and phone layouts), captured by scripts/capture-screens.mjs. */
+const screen = (slug: string, alt: string): PortfolioImage => {
+  const base = `/assets/screens/${slug}`;
+  return {
+    src: `${base}-desktop-1440.webp`, srcSet: `${base}-desktop-1440.webp 1440w, ${base}-desktop-2880.webp 2880w`,
+    mobile: `${base}-mobile-1170.webp`, mobileSrcSet: `${base}-mobile-585.webp 585w, ${base}-mobile-1170.webp 1170w`, alt,
+  };
+};
 /** Sized, compressed Unsplash URL. Local assets pass through unchanged. */
 export function imageUrl(src: string, width = 1200) {
   return src.startsWith("https://images.unsplash.com/") ? `${src}?auto=format&fit=crop&w=${width}&q=78` : src;
 }
 export function imageSrcSet(src: string, widths = [640, 1000, 1600]) {
-  const local = src.match(/^(\/assets\/(?:screens|game)\/.+)-(1440|1600)\.webp$/);
+  const local = src.match(/^(\/assets\/game\/.+)-(1600)\.webp$/);
   if (local) { const small = Number(local[2]) / 2; return `${local[1]}-${small}.webp ${small}w, ${src} ${local[2]}w`; }
   return src.startsWith("https://images.unsplash.com/") ? widths.map(width => `${imageUrl(src, width)} ${width}w`).join(", ") : undefined;
 }

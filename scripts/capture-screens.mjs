@@ -1,7 +1,7 @@
 // Takes a real screenshot of the home page of every live project and saves it
 // to public/assets/screens/<slug>-1440.webp and <slug>-720.webp.
 // Runs in GitHub Actions (see .github/workflows/capture-screens.yml).
-import { chromium } from "playwright";
+import { chromium, devices } from "playwright";
 import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -21,8 +21,14 @@ const browser = await chromium.launch();
 const sleepy = /is starting|please refresh|waking up|application loading|allocating compute/i;
 await Promise.all(sites.filter(site => site.wake).map(site => fetch(site.url).catch(() => {})));
 let failures = 0;
-for (const site of sites) {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: "en-GB" });
+// Desktop: 1440x900 at 2x (2880px wide, sharp on retina laptops).
+// Mobile: the site's real phone layout, 390x720 at 3x (1170px wide).
+const views = [
+  { name: "desktop", context: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }, sizes: [2880, 1440] },
+  { name: "mobile", context: { ...devices["iPhone 13"], viewport: { width: 390, height: 720 }, deviceScaleFactor: 3 }, sizes: [1170, 585] },
+];
+async function shoot(site, view) {
+  const context = await browser.newContext({ locale: "en-GB", ...view.context });
   const page = await context.newPage();
   try {
     let ready = false;
@@ -32,25 +38,28 @@ for (const site of sites) {
       await page.waitForTimeout(6000);
       const text = await page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
       ready = text.trim().length > 80 && !sleepy.test(text);
-      console.log(`${site.slug} attempt ${attempt + 1}: ${ready ? "ready" : "still starting"}`);
+      console.log(`${site.slug} ${view.name} attempt ${attempt + 1}: ${ready ? "ready" : "still starting"}`);
     }
     if (!ready) throw new Error("site never finished starting");
-    // Close common cookie and popup banners so the real page shows.
     for (const label of ["Accept all", "Accept All", "Accept", "I agree", "Got it", "OK", "Close"]) {
       const button = page.getByRole("button", { name: label, exact: true }).first();
       if (await button.isVisible().catch(() => false)) { await button.click().catch(() => {}); await page.waitForTimeout(800); }
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(1500);
-    const png = await page.screenshot({ type: "png", ...(site.skipTop ? { clip: { x: 0, y: site.skipTop, width: 1440, height: 900 - site.skipTop } } : {}) });
-    await sharp(png).webp({ quality: 82 }).toFile(path.join(out, `${site.slug}-1440.webp`));
-    await sharp(png).resize(720).webp({ quality: 80 }).toFile(path.join(out, `${site.slug}-720.webp`));
-    console.log(`ok ${site.slug}`);
+    const { width, height } = view.context.viewport;
+    const top = view.name === "desktop" ? site.skipTop ?? 0 : site.skipTopMobile ?? 0;
+    const png = await page.screenshot({ type: "png", ...(top ? { clip: { x: 0, y: top, width, height: height - top } } : {}) });
+    for (const size of view.sizes) {
+      await sharp(png).resize(size).webp({ quality: 86, smartSubsample: true }).toFile(path.join(out, `${site.slug}-${view.name}-${size}.webp`));
+    }
+    console.log(`ok ${site.slug} ${view.name}`);
   } catch (error) {
     failures++;
-    console.error(`failed ${site.slug}: ${error.message}`);
+    console.error(`failed ${site.slug} ${view.name}: ${error.message}`);
   }
   await context.close();
 }
+for (const site of sites) for (const view of views) await shoot(site, view);
 await browser.close();
-if (failures === sites.length) process.exit(1);
+if (failures === sites.length * views.length) process.exit(1);
