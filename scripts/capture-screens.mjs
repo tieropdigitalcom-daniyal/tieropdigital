@@ -8,7 +8,7 @@ import path from "node:path";
 
 const out = path.resolve(process.argv[2] ?? "public/assets/screens");
 const sites = [
-  { slug: "r-racer", url: "https://rracerltd.com" },
+  { slug: "r-racer", url: "https://rracerltd.com", wake: true },
   { slug: "pearl-lemon-properties", url: "https://pearllemonproperties.com/" },
   { slug: "solds", url: "https://solds.co.uk/" },
   { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/" },
@@ -17,15 +17,24 @@ const sites = [
 
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch();
+// Some hosts sleep and first show a "starting" page; wake them all up front.
+const sleepy = /is starting|please refresh|waking up|application loading|allocating compute/i;
+await Promise.all(sites.filter(site => site.wake).map(site => fetch(site.url).catch(() => {})));
 let failures = 0;
 for (const site of sites) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: "en-GB" });
   const page = await context.newPage();
   try {
-    // Free Render apps sleep; the first visit wakes them up.
-    if (site.wake) { await page.goto(site.url, { timeout: 120000 }).catch(() => {}); await page.waitForTimeout(20000); }
-    await page.goto(site.url, { waitUntil: "networkidle", timeout: 120000 }).catch(() => page.waitForLoadState("load"));
-    await page.waitForTimeout(5000);
+    let ready = false;
+    for (let attempt = 0; attempt < 12 && !ready; attempt++) {
+      if (attempt) await page.waitForTimeout(20000);
+      await page.goto(site.url, { waitUntil: "networkidle", timeout: 120000 }).catch(() => page.waitForLoadState("load").catch(() => {}));
+      await page.waitForTimeout(6000);
+      const text = await page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
+      ready = text.trim().length > 80 && !sleepy.test(text);
+      console.log(`${site.slug} attempt ${attempt + 1}: ${ready ? "ready" : "still starting"}`);
+    }
+    if (!ready) throw new Error("site never finished starting");
     // Close common cookie and popup banners so the real page shows.
     for (const label of ["Accept all", "Accept All", "Accept", "I agree", "Got it", "OK", "Close"]) {
       const button = page.getByRole("button", { name: label, exact: true }).first();
