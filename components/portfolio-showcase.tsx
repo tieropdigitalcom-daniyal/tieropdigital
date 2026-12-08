@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useMemo, useState, type CSSProperties } from "react";
 import { portfolio, portfolioCategories, statusLabel, type PortfolioFilter, type PortfolioProject } from "@/lib/portfolio";
 import { PortfolioImage } from "./portfolio-image";
-import { SiteMock } from "./site-mock";
 import { Arrow } from "./icons";
 
 const pattern = ["wide", "narrow", "third", "third", "third", "narrow", "wide", "third", "third", "third"] as const;
@@ -26,9 +25,6 @@ function PortfolioCard({ project, size }: { project: PortfolioProject; size: Siz
         <PortfolioImage image={project.cover} width={size === "wide" ? 1400 : 1000} sizes={sizes[size]} label={project.name} accent={project.accent} />
         <span className="pf-card-shade" aria-hidden="true" />
         <span className="pf-card-top"><span className={`pf-status pf-status--${project.status}`}>{statusLabel[project.status]}</span><span className="pf-platform mono">{project.category}</span></span>
-        {project.mockup
-          ? <span className="pf-card-device" aria-hidden="true"><img src={project.mockup.replace("-1448.", "-720.")} width="720" height="540" alt="" loading="lazy" decoding="async" /></span>
-          : <SiteMock project={project} className="pf-card-mock" />}
         <span className="pf-card-hover" aria-hidden="true">View case study <Arrow /></span>
       </span>
       <span className="pf-card-caption">
