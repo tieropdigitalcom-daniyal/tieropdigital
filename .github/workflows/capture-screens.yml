@@ -17,23 +17,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install screenshot tools
+      - name: Install tools and take screenshots
         run: |
-          mkdir -p /tmp/cap && cd /tmp/cap
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund playwright@1 sharp@0.34
-          npx playwright install --with-deps chromium
-      - name: Take screenshots
-        run: |
-          cp scripts/capture-screens.mjs /tmp/cap/
-          node /tmp/cap/capture-screens.mjs "$GITHUB_WORKSPACE/public/assets/screens"
+          set -o pipefail
+          {
+            mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null &&
+            npm install --no-audit --no-fund playwright@1 sharp@0.34 &&
+            npx playwright install --with-deps chromium &&
+            cp "$GITHUB_WORKSPACE/scripts/capture-screens.mjs" /tmp/cap/ &&
+            node /tmp/cap/capture-screens.mjs "$GITHUB_WORKSPACE/public/assets/screens"
+          } 2>&1 | tee /tmp/screens.log
       - name: Save screenshots to the branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add public/assets/screens
           git diff --cached --quiet || git commit -m "Add real home page screenshots of live projects"
-          git push
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Report screenshot log as a branch
+        if: always()
+        run: |
+          short=${GITHUB_SHA::7}
+          cp /tmp/screens.log /tmp/screens-result.log 2>/dev/null || echo "no log" > /tmp/screens-result.log
+          cd /tmp && rm -rf rep && mkdir rep && cd rep && git init -q && cp /tmp/screens-result.log . &&
+          git add screens-result.log && git -c user.name=bot -c user.email=bot@example.com commit -qm "Screens ${{ job.status }} for $short"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/claude/screens-report-$short
 
   build:
     runs-on: ubuntu-latest

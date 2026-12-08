@@ -43,6 +43,8 @@ export const UMT_SIMULATOR_URL = "https://worlds.viverse.com/search?keyword=UMT%
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
 /** Real screenshot of a live project's home page, captured by scripts/capture-screens.mjs. */
+/** Real frame from UMT Life gameplay footage. */
+const game = (name: string, alt: string): PortfolioImage => ({ src: `/assets/game/umt-life-${name}-1600.webp`, alt });
 const screen = (slug: string, alt: string): PortfolioImage => ({ src: `/assets/screens/${slug}-1440.webp`, alt });
 
 /** Sized, compressed Unsplash URL. Local assets pass through unchanged. */
@@ -50,7 +52,8 @@ export function imageUrl(src: string, width = 1200) {
   return src.startsWith("https://images.unsplash.com/") ? `${src}?auto=format&fit=crop&w=${width}&q=78` : src;
 }
 export function imageSrcSet(src: string, widths = [640, 1000, 1600]) {
-  if (src.startsWith("/assets/screens/")) return `${src.replace("-1440.webp", "-720.webp")} 720w, ${src} 1440w`;
+  const local = src.match(/^(\/assets\/(?:screens|game)\/.+)-(1440|1600)\.webp$/);
+  if (local) { const small = Number(local[2]) / 2; return `${local[1]}-${small}.webp ${small}w, ${src} ${local[2]}w`; }
   return src.startsWith("https://images.unsplash.com/") ? widths.map(width => `${imageUrl(src, width)} ${width}w`).join(", ") : undefined;
 }
 
@@ -64,10 +67,10 @@ const allProjects: PortfolioProject[] = [
   {
     slug: "umt-life-campus-simulator", name: "UMT Life: Campus Simulator", tagline: "An entire university campus, rebuilt as a game you can walk through.",
     category: "Games", industry: "Education & gaming", location: "Lahore, Pakistan", year: "2026", status: "playable", accent: "#00e5d0",
-    cover: photo("photo-1542751371-adc38448a05e", "A player in a gaming chair exploring a 3D world on a large screen"),
+    cover: game("walkway", "UMT Life gameplay: a student walking down the covered walkway towards the Main Academic Block"),
     gallery: [
-      photo("photo-1522202176988-66273c2fd55f", "University students laughing together around a table"),
-      photo("photo-1600861194942-f883de0dfe96", "Hands holding a game controller"),
+      game("main-block", "UMT Life gameplay: a student character standing in front of the campus buildings"),
+      game("mosque", "UMT Life gameplay: the campus mosque courtyard rebuilt in 3D"),
     ],
     summary: "UMT Life is our own 3D campus simulator of the University of Management & Technology in Lahore. Built in Godot and published on HTC VIVERSE, it lets students, applicants and alumni explore the campus straight from a browser.",
     challenge: "A campus tour usually means a brochure and a handful of photos. We wanted prospective students to feel the place: the walk from the Main Academic Block to UMT Greens, the library walkway, the buildings people actually meet in.",

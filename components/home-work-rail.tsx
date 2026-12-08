@@ -5,11 +5,10 @@ import { PortfolioImage } from "./portfolio-image";
 import { WorkStack } from "./work-stack";
 import { Arrow } from "./icons";
 
-const unsplash = (id: string, alt: string): Photo => ({ src: `https://images.unsplash.com/${id}`, alt });
 
 /** The projects on the home page, each shown with a real screenshot of its home page. */
 const picks: { slug: string; photo?: Photo }[] = [
-  { slug: "umt-life-campus-simulator", photo: unsplash("photo-1522202176988-66273c2fd55f", "University students laughing together around a table") },
+  { slug: "umt-life-campus-simulator" },
   { slug: "pearl-lemon-properties" },
   { slug: "rahat-medical" },
   { slug: "solds" },
