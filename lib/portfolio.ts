@@ -74,7 +74,7 @@ export const portfolio: PortfolioProject[] = [
   },
   {
     slug: "r-racer", name: "R Racer Ltd", tagline: "A performance-car brand with a showroom-grade web presence.",
-    category: "Websites", industry: "Automotive", location: "Vehicle sales & rental", year: "Live", status: "live", accent: "#ed453a",
+    category: "Websites", industry: "Automotive", location: "", year: "Live", status: "live", accent: "#ed453a",
     cover: photo("photo-1764013290175-2b76e9a00b2e", "A collection of luxury cars under showroom lights"),
     gallery: [photo("photo-1708019931177-a611ff821f10", "A black sports car parked in front of a garage")], mockup: "/assets/r-racer-1448.webp",
     summary: "A website introducing R Racer Ltd and its vehicle buying and rental experiences, with an interface that feels as considered as the cars.",
@@ -86,7 +86,7 @@ export const portfolio: PortfolioProject[] = [
   },
   {
     slug: "pearl-lemon-properties", name: "Pearl Lemon Properties", tagline: "Property investment, presented with clarity and calm.",
-    category: "Websites", industry: "Property", location: "Property investment", year: "Live", status: "live", accent: "#f2cf13",
+    category: "Websites", industry: "Property", location: "London, UK", year: "Live", status: "live", accent: "#f2cf13",
     cover: photo("photo-1758523671285-9ff3f4e0ff38", "A couple happily moving into their new home"),
     gallery: [photo("photo-1505843513577-22bb7d21e455", "A modern home lit up at dusk")], mockup: "/assets/pearl-lemon-1448.webp",
     summary: "A property sourcing website presenting investment services and a direct inquiry experience for buyers and investors.",
@@ -110,7 +110,7 @@ export const portfolio: PortfolioProject[] = [
   },
   {
     slug: "rahat-medical", name: "Rahat Abdul Ghaffar Medical Complex", tagline: "A hospital website that puts patients first.",
-    category: "Websites", industry: "Healthcare", location: "Medical complex", year: "Live", status: "live", accent: "#ff8b23",
+    category: "Websites", industry: "Healthcare", location: "Pakistan", year: "Live", status: "live", accent: "#ff8b23",
     cover: photo("photo-1631217868264-e5b90bb7e133", "A smiling doctor speaking with a patient in a clinic"),
     gallery: [photo("photo-1576091160550-2173dba999ef", "A clinician working on a laptop beside a stethoscope")], mockup: "/assets/rahat-medical-1448.webp",
     summary: "A hospital website introducing the medical complex, its departments and appointment information.",

@@ -563,3 +563,9 @@
   .booking-fields .submit-button { width: 100%; justify-content: space-between; }
   .home-inquiry-form { min-height: 0; }
 }
+
+/* Case pages: concept disclosure near the top, and a clear next step before "Next project". */
+.pf-case-note--top { margin: 0; padding-block: 16px; border-top: 0; border-bottom: 1px solid var(--line); }
+.pf-case-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px 30px; flex-wrap: wrap; margin-bottom: 40px; padding-block: 28px; border-top: 1px solid var(--line); }
+.pf-case-cta p { margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.25; letter-spacing: -.02em; color: var(--text); }
+.service-end-cta { margin-bottom: 70px; }

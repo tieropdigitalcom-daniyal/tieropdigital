@@ -39,7 +39,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "web-application-development", title: "Custom web applications", category: "Development", icon: "app",
-    description: "Full-stack web application development with React, Next.js, MERN and Supabase for dashboards, customer portals and business tools.",
+    description: "Dashboards, customer portals and booking or order systems built around how your business runs, so your team stops juggling spreadsheets. Built with React, Next.js, MERN or Supabase.",
     headline: "Your workflow. Built into a better product.",
     introduction: "Spreadsheets and disconnected tools only take a growing operation so far. We design and build custom web applications around the work your users need to complete. Frontend interfaces, backend services and connected data come together as one product, with an agreed first release and a practical path for improvement.",
     keywords: ["custom web application development", "full-stack development", "MERN stack development", "Supabase development"],
@@ -79,7 +79,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "ai-automation", title: "AI & business automation", category: "AI & automation", icon: "automation",
-    description: "AI automation services and business workflow integrations for lead handling, support routing, document processing and repetitive operations.",
+    description: "Hand repetitive work to connected tools: new leads replied to and logged, support messages routed, documents sorted and data copied between apps without manual work.",
     headline: "Less repetitive work. More room to move.",
     introduction: "Useful automation starts with a clear process. We connect the tools you already use and introduce AI where interpretation, drafting or classification can help. The result is a workflow with defined inputs, visible outcomes and a route back to a person when the unexpected happens.",
     keywords: ["AI automation services", "business process automation", "workflow automation", "API integration services"],
@@ -119,7 +119,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "llm-rag-development", title: "LLM & RAG development", category: "AI & automation", icon: "database",
-    description: "LLM application development and retrieval-augmented generation for business knowledge assistants, document search and grounded AI workflows.",
+    description: "AI assistants that answer from your own documents, policies and product information instead of guessing. Useful for staff help desks, document search and customer questions (LLM and RAG development).",
     headline: "Your knowledge. Within easier reach.",
     introduction: "A general model does not automatically know your latest policies, product information or internal documents. We build LLM applications that retrieve relevant approved material and use it to support an answer. The work covers content preparation, access rules, source references and evaluation, as well as the interface people use every day.",
     keywords: ["LLM development services", "RAG development", "retrieval augmented generation", "AI knowledge base development"],
@@ -200,7 +200,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "seo-growth-services", title: "SEO & digital growth", category: "Growth", icon: "growth",
-    description: "Technical SEO, service page content, website optimization and Upwork profile guidance to help people understand and discover your business.",
+    description: "Help people find you on Google and understand what you offer: technical SEO fixes, clearer service pages, faster websites and stronger Upwork profiles.",
     headline: "Make your expertise easier to discover.",
     introduction: "Growth begins with a clear offer and a useful destination. We help businesses improve the structure, content and technical foundations of their websites. We also support professionals with Upwork profile and portfolio presentation. Each engagement starts with a defined audience and a realistic way to measure progress.",
     keywords: ["technical SEO services", "on-page SEO services", "SEO content strategy", "Upwork profile optimization"],

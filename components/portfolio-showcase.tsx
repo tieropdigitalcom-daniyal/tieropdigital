@@ -32,7 +32,7 @@ function PortfolioCard({ project, size }: { project: PortfolioProject; size: Siz
         <span className="pf-card-hover" aria-hidden="true">View case study <Arrow /></span>
       </span>
       <span className="pf-card-caption">
-        <span className="pf-card-meta mono">{project.industry.toUpperCase()} <i /> {project.location.toUpperCase()}</span>
+        <span className="pf-card-meta mono">{project.industry.toUpperCase()}{project.location && <><i /> {project.location.toUpperCase()}</>}</span>
         <strong className="pf-card-title">{project.name}</strong>
         <span className="pf-card-tagline">{project.tagline}</span>
       </span>

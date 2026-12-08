@@ -5,9 +5,12 @@ import { notFound } from "next/navigation";
 import { Arrow } from "@/components/icons";
 import { PortfolioImage } from "@/components/portfolio-image";
 import { SiteMock } from "@/components/site-mock";
-import { getProject, imageUrl, portfolio, statusLabel } from "@/lib/portfolio";
+import { getProject, imageUrl, portfolio, statusLabel, type PortfolioCategory } from "@/lib/portfolio";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
+
+/** Pre-selects the matching service on the contact form. */
+const serviceFor: Partial<Record<PortfolioCategory, string>> = { Websites: "Website & Webflow development", WordPress: "Website & Webflow development", Webflow: "Website & Webflow development", Shopify: "Shopify & e-commerce", "Web apps": "Custom web applications", "AI & automation": "AI & business automation", "Brand & video": "Video editing & AI video" };
 
 export function generateStaticParams() {
   return portfolio.map(project => ({ slug: project.slug }));
@@ -35,6 +38,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const index = portfolio.indexOf(project);
   const next = portfolio[(index + 1) % portfolio.length];
   const style = { "--pf-accent": project.accent } as CSSProperties;
+  const concept = project.status === "concept";
 
   return <main id="main" className="pf-case" style={style}>
     <section className="pf-case-hero" aria-labelledby="pf-case-title">
@@ -51,17 +55,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <section className="pf-case-meta shell" aria-label="Project details">
       <dl>
         <div><dt className="mono">SECTOR</dt><dd>{project.industry}</dd></div>
-        <div><dt className="mono">MARKET</dt><dd>{project.location}</dd></div>
+        {project.location && <div><dt className="mono">{concept ? "CONCEPT SETTING" : "MARKET"}</dt><dd>{project.location}</dd></div>}
         <div><dt className="mono">SERVICES</dt><dd>{project.services.join(", ")}</dd></div>
-        <div><dt className="mono">YEAR</dt><dd>{project.year}</dd></div>
+        {project.year === "Live" ? <div><dt className="mono">STATUS</dt><dd>Live website</dd></div> : <div><dt className="mono">YEAR</dt><dd>{project.year}</dd></div>}
       </dl>
       {project.url && <a className="button button-primary" href={project.url} target="_blank" rel="noopener noreferrer">{project.urlLabel ?? "Visit project"} <Arrow /><span className="sr-only"> (opens in a new tab)</span></a>}
     </section>
+    {concept && <p className="pf-case-note pf-case-note--top shell">Concept build: an in-house study by the Tierop Digital team showing how we would approach this kind of brief. It is not a client project.</p>}
 
     <section className="pf-case-story shell">
       <div className="pf-case-lead"><span className="eyebrow">OVERVIEW</span><p>{project.summary}</p></div>
       <div className="pf-case-columns">
-        <div><span className="mono">01 / THE BRIEF</span><h2>The challenge</h2><p>{project.challenge}</p></div>
+        <div><span className="mono">{concept ? "01 / THE CONCEPT BRIEF" : "01 / THE BRIEF"}</span><h2>The challenge</h2><p>{project.challenge}</p></div>
         <div><span className="mono">02 / OUR ANSWER</span><h2>The approach</h2><p>{project.approach}</p></div>
       </div>
     </section>
@@ -78,7 +83,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       {project.stack.length > 0 && <ul className="pf-feature-tags">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>}
     </section>
 
-    {project.status === "concept" && <p className="pf-case-note shell">This is a Tierop Digital concept build: an in-house study showing how we would approach this kind of brief. Want something like it for your brand? <Link prefetch={false} href="/contact">Let’s talk.</Link></p>}
+    <div className="pf-case-cta shell"><p>{concept ? "Want something like this for your brand?" : project.category === "Games" ? "Have a game or 3D world in mind?" : "Want a website like this for your business?"}</p><Link prefetch={false} className="button button-primary" href={serviceFor[project.category] ? `/contact?service=${encodeURIComponent(serviceFor[project.category]!)}` : "/contact"}>Free demo <Arrow /></Link></div>
 
     <Link prefetch={false} href={`/work/${next.slug}`} className="pf-next shell" style={{ "--pf-accent": next.accent } as CSSProperties}>
       <span className="eyebrow">NEXT PROJECT</span>
