@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { Arrow, WhatsApp } from "./icons";
-import { EMAIL, WHATSAPP_URL, WHATSAPP_NUMBER } from "@/lib/content";
+import { EMAIL, WHATSAPP_URL } from "@/lib/content";
 
 const loadInquiry = () => import("./contact-form").then(module => module.ContactForm);
 const Inquiry = dynamic(loadInquiry, {
@@ -29,7 +29,7 @@ export function HomeInquiry() {
         <div className="home-inquiry-copy">
           <h2 id="home-inquiry-title">Your next<br />move<span>.</span></h2>
           <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}<Arrow /></a>
-          <a className="home-inquiry-whatsapp" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsApp /> {WHATSAPP_NUMBER}<Arrow /></a>
+          <a className="home-inquiry-whatsapp wa-icon" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp (opens in a new tab)" title="WhatsApp"><WhatsApp /></a>
         </div>
         <div className="home-inquiry-form">{ready ? <Inquiry /> : <div className="home-inquiry-placeholder"><p>Book a free call.</p><a className="button button-outline" href="/contact">Book now <Arrow /></a></div>}</div>
       </div>
