@@ -4,6 +4,7 @@ import { inquirySchema } from "@/lib/inquiry-schema";
 import { createRequestId } from "@/lib/request-id";
 import { projectEmail, type InquiryEmail } from "@/lib/inquiry-email";
 import { EMAIL } from "@/lib/content";
+import { budgetOptions } from "@/lib/prices";
 import { Arrow } from "./icons";
 
 type Delivery = { emailReady: boolean; csrf?: string };
@@ -25,6 +26,13 @@ export function IdeaForm() {
   const result = useRef<HTMLDivElement>(null);
   const request = useRef<AbortController | null>(null);
   const alive = useRef(false);
+
+  const needSelect = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    // Links from the Prices page (/contact?need=...) pick what the visitor needs for them.
+    const wanted = new URLSearchParams(window.location.search).get("need");
+    if (wanted && needSelect.current && ideaNeeds.includes(wanted)) needSelect.current.value = wanted;
+  }, []);
 
   useEffect(() => {
     alive.current = true;
@@ -58,8 +66,9 @@ export function IdeaForm() {
     if (sending) return;
     const form = new FormData(event.currentTarget);
     const need = String(form.get("need") ?? "");
+    const budget = String(form.get("budget") ?? "");
     const parsed = inquirySchema.safeParse({
-      name: String(form.get("name") ?? ""), email: form.get("email"), ...(need ? { need } : {}), idea: String(form.get("idea") ?? ""),
+      name: String(form.get("name") ?? ""), email: form.get("email"), ...(need ? { need } : {}), ...(budget ? { budget } : {}), idea: String(form.get("idea") ?? ""),
       website: form.get("website") ?? "", requestId: requestId.current || createRequestId(),
     });
     if (!parsed.success) {
@@ -71,7 +80,7 @@ export function IdeaForm() {
       return;
     }
     const data = parsed.data;
-    const fingerprint = JSON.stringify([data.name, data.email, data.need, data.idea]);
+    const fingerprint = JSON.stringify([data.name, data.email, data.need, data.budget, data.idea]);
     if (lastPayload.current && lastPayload.current !== fingerprint) data.requestId = createRequestId();
     requestId.current = data.requestId;
     lastPayload.current = fingerprint;
@@ -124,12 +133,21 @@ export function IdeaForm() {
             {errors.email && <span id="idea-error-email" className="field-error">{errors.email}</span>}
           </div>
         </div>
-        <div className="idea-field">
-          <label htmlFor="idea-need">What do you need?</label>
-          <select id="idea-need" name="need" defaultValue="">
-            <option value="">Choose one (optional)</option>
-            {ideaNeeds.map(need => <option key={need} value={need}>{need}</option>)}
-          </select>
+        <div className="idea-row">
+          <div className="idea-field">
+            <label htmlFor="idea-need">What do you need?</label>
+            <select ref={needSelect} id="idea-need" name="need" defaultValue="">
+              <option value="">Choose one (optional)</option>
+              {ideaNeeds.map(need => <option key={need} value={need}>{need}</option>)}
+            </select>
+          </div>
+          <div className="idea-field">
+            <label htmlFor="idea-budget">Your budget (USD)</label>
+            <select id="idea-budget" name="budget" defaultValue="">
+              <option value="">Choose a range (optional)</option>
+              {budgetOptions.map(option => <option key={option} value={option}>{option}</option>)}
+            </select>
+          </div>
         </div>
         <div className="idea-field">
           <label htmlFor="idea-idea">Your idea</label>

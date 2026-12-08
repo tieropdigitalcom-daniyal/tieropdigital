@@ -24,6 +24,12 @@ for (const [name, width, height] of [["desktop", 1440, 900], ["mobile", 390, 844
   await page.screenshot({ path: `${out}/contact-${name}.png`, fullPage: true });
   await page.goto(`${base}/work/umt-life-campus-simulator`, { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
   await page.screenshot({ path: `${out}/umt-${name}.png` });
+  await page.goto(`${base}/prices`, { waitUntil: "networkidle" }); await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${out}/prices-${name}.png`, fullPage: true });
+  await page.goto(`${base}/contact?need=${encodeURIComponent("Game or 3D world")}#share-idea`, { waitUntil: "networkidle" }); await page.waitForTimeout(1800);
+  console.log(`${name} need preselected: ${await page.locator("#idea-need").inputValue().catch(() => "missing")}`);
+  await page.locator(".inquiry-panel").screenshot({ path: `${out}/contact-idea-${name}.png` });
+  await page.locator(".site-footer").screenshot({ path: `${out}/footer-${name}.png` });
   await page.goto(`${base}/work/r-racer`, { waitUntil: "networkidle" }); await page.waitForTimeout(1500);
   await page.screenshot({ path: `${out}/case-rracer-${name}.png`, fullPage: true });
   await page.goto(`${base}/`, { waitUntil: "networkidle" });

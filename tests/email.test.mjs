@@ -126,13 +126,13 @@ test('meeting request goes to the fixed inbox with the visitor as Reply-To', asy
 
 test('project idea goes to the fixed inbox with name, need and idea', async () => {
   const f = fixture();
-  const idea = { ...valid, name: 'Ali Raza', need: 'A new website', idea: 'A booking website for my barber shop in Lahore.' };
+  const idea = { ...valid, name: 'Ali Raza', need: 'A new website', budget: '$100 to $500', idea: 'A booking website for my barber shop in Lahore.' };
   const res = await f.load('app/api/inquiry/route.ts').POST(f.request(idea));
   assert.equal(res.status, 200); assert.equal((await res.json()).accepted, true);
   assert.equal(f.sent.length, 1); assert.deepEqual(f.sent[0].to, [EMAIL]);
   assert.equal(f.sent[0].reply_to, visitor.email);
-  assert.match(f.sent[0].subject, /Project idea: Ali Raza \(A new website\)/);
-  for (const detail of ['Name: Ali Raza', 'Needs: A new website', 'barber shop in Lahore']) assert.ok(f.sent[0].text.includes(detail));
+  assert.match(f.sent[0].subject, /Project idea: Ali Raza \(A new website\), budget \$100 to \$500/);
+  for (const detail of ['Name: Ali Raza', 'Needs: A new website', 'Budget: $100 to $500', 'barber shop in Lahore']) assert.ok(f.sent[0].text.includes(detail));
   const row = f.sqlite.prepare('SELECT * FROM inquiry_requests').get();
   assert.equal(JSON.stringify(row).includes('barber'), false);
 });

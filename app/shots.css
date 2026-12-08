@@ -95,3 +95,36 @@
 
 /* Case gallery figures holding game frames. */
 .pf-case-gallery figure:has(.shot-stage) { position: relative; }
+
+/* ==========================================================================
+   Prices page (linked from the footer only)
+   ========================================================================== */
+.pr-intro { margin-top: 22px; max-width: 620px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.6; color: #b6cbd0; }
+.pr-section { padding-top: clamp(30px, 4vw, 50px); padding-bottom: clamp(70px, 8vw, 110px); }
+.pr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); margin: 0; padding: 0; list-style: none; align-items: stretch; }
+.pr-card { position: relative; display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 2.6vw, 38px); border-radius: 22px; border: 1px solid #ffffff1f; background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--pr-accent) 16%, transparent), transparent 60%), linear-gradient(160deg, #1b2c35, #121f26); overflow: hidden; }
+.pr-card--featured { border-color: color-mix(in srgb, var(--pr-accent) 55%, transparent); box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--pr-accent) 45%, transparent); }
+.pr-badge { position: absolute; top: 18px; right: 18px; padding: 5px 10px; border-radius: 30px; font-size: 9px; letter-spacing: .14em; color: #071012; background: var(--pr-accent); }
+.pr-card h2 { font-size: clamp(22px, 1.9vw, 28px); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; padding-right: 90px; }
+.pr-price { display: flex; flex-direction: column; gap: 4px; }
+.pr-from { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8ea2a8; }
+.pr-price strong { font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 5.4vw, 84px); line-height: 1; letter-spacing: -.03em; color: var(--pr-accent); }
+.pr-price strong.pr-budget { font-size: clamp(40px, 3.8vw, 60px); }
+.pr-summary { color: #c3d2d6; font-size: 15px; line-height: 1.6; }
+.pr-points { display: grid; gap: 10px; margin: 4px 0 8px; padding: 0; list-style: none; }
+.pr-points li { position: relative; padding-left: 26px; font-size: 14px; line-height: 1.5; color: #a9bcc2; }
+.pr-points li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border-left: 2px solid var(--pr-accent); border-bottom: 2px solid var(--pr-accent); transform: rotate(-45deg); }
+.pr-cta { margin-top: auto; justify-content: space-between; border-radius: 14px; background: var(--pr-accent); border-color: var(--pr-accent); color: #071012; }
+.pr-budget-box { display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 26px 36px; align-items: center; margin-top: clamp(20px, 2.4vw, 34px); padding: clamp(24px, 2.6vw, 38px); border-radius: 22px; border: 1px dashed #ffffff2e; background: #ffffff06; }
+.pr-budget-box .eyebrow { color: var(--cyan); }
+.pr-budget-box h2 { margin-top: 10px; font-size: clamp(26px, 2.4vw, 36px); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
+.pr-budget-box p { margin-top: 12px; color: #a9bcc2; font-size: 15px; line-height: 1.6; }
+.pr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pr-chips li { padding: 8px 13px; border-radius: 30px; border: 1px solid #ffffff24; background: #ffffff08; color: #c8d6d9; font-size: 12px; }
+.pr-note { margin-top: 22px; font-size: 13px; color: #8ea2a8; }
+@media (max-width: 1100px) { .pr-grid { grid-template-columns: 1fr 1fr; } .pr-budget-box { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .pr-grid { grid-template-columns: 1fr; } .pr-card h2 { padding-right: 100px; } }
+
+/* Footer "Prices" button */
+.footer-explore a.footer-prices { display: inline-flex; align-items: center; gap: 10px; width: max-content; margin-top: 8px; padding: 9px 18px; border-radius: 30px; border: 1px solid var(--cyan); color: var(--cyan); font-size: 13px; transition: background .25s, color .25s; }
+.footer-explore a.footer-prices:hover { background: var(--cyan); color: #071012; }
