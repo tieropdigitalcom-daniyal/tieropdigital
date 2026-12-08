@@ -11,7 +11,7 @@ const sites = [
   { slug: "r-racer", url: "https://rracerltd.com", wake: true },
   { slug: "pearl-lemon-properties", url: "https://pearllemonproperties.com/" },
   { slug: "solds", url: "https://solds.co.uk/" },
-  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/", skipTop: 130 },
+  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/", skipTop: 130, skipTopMobile: 284 },
   { slug: "gujjar-brother-transport", url: "https://gujar-transport-jshq.onrender.com/", wake: true },
 ];
 
@@ -28,7 +28,10 @@ const views = [
   { name: "mobile", context: { ...devices["iPhone 13"], viewport: { width: 390, height: 720 }, deviceScaleFactor: 3 }, sizes: [1170, 585] },
 ];
 async function shoot(site, view) {
-  const context = await browser.newContext({ locale: "en-GB", ...view.context });
+  // Sites with a plain title bar above their hero: load a taller window and cut the bar off.
+  const top = view.name === "desktop" ? site.skipTop ?? 0 : site.skipTopMobile ?? 0;
+  const { width, height } = view.context.viewport;
+  const context = await browser.newContext({ locale: "en-GB", ...view.context, viewport: { width, height: height + top } });
   const page = await context.newPage();
   try {
     let ready = false;
@@ -47,9 +50,7 @@ async function shoot(site, view) {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(1500);
-    const { width, height } = view.context.viewport;
-    const top = view.name === "desktop" ? site.skipTop ?? 0 : site.skipTopMobile ?? 0;
-    const png = await page.screenshot({ type: "png", ...(top ? { clip: { x: 0, y: top, width, height: height - top } } : {}) });
+    const png = await page.screenshot({ type: "png", ...(top ? { clip: { x: 0, y: top, width, height } } : {}) });
     for (const size of view.sizes) {
       await sharp(png).resize(size).webp({ quality: 86, smartSubsample: true }).toFile(path.join(out, `${site.slug}-${view.name}-${size}.webp`));
     }
