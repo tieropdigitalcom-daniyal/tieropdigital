@@ -218,7 +218,85 @@ export const servicePages: ServicePage[] = [
       { question: "Do you still offer Upwork optimization?", answer: "Yes. Profile, portfolio and proposal guidance remain available within this service, with a specific deliverable agreed before work begins." },
     ], related: ["website-development", "shopify-development", "graphic-design-branding"],
   },
+  {
+    slug: "wordpress-development", title: "WordPress development", category: "Development", icon: "wordpress",
+    description: "WordPress websites your team can update themselves: custom themes, page builders, WooCommerce stores, speed fixes and safe plugin setups.",
+    headline: "A WordPress site you can actually manage.",
+    introduction: "WordPress runs a huge share of the web because it is flexible and easy to edit. We build and repair WordPress sites so they load fast, look like your brand and stay simple for your team to update, without a pile of plugins slowing everything down.",
+    keywords: ["WordPress development", "WordPress website design", "WooCommerce development", "WordPress speed optimization"],
+    deliverables: [
+      { title: "Theme and page design", description: "A custom or carefully chosen theme set up around your brand, with reusable sections so new pages stay consistent." },
+      { title: "WooCommerce when you sell", description: "Products, payments, shipping options and order emails configured for how you actually sell online." },
+      { title: "Speed and security", description: "Image, caching and plugin clean up, plus updates, backups and basic hardening so the site stays healthy." },
+      { title: "Easy editing", description: "Editable pages and posts with a short walkthrough, so routine changes never need a developer." },
+    ],
+    useCases: ["A new business website on WordPress", "An old WordPress site that is slow or broken", "A WooCommerce store", "Moving a site to new hosting"],
+    approach: "We start by reviewing your current site or content, agree on the pages and features you need, then build on a staging copy you can check before anything goes live.",
+    faqs: [
+      { question: "Can you fix my existing WordPress site?", answer: "Yes. We review the theme, plugins and hosting first, then fix what is broken or slow instead of rebuilding without reason." },
+      { question: "Will I be able to edit the site myself?", answer: "Yes. Pages, posts and products stay editable in the normal WordPress dashboard, and we show you how." },
+    ], related: ["website-development", "shopify-development", "seo-growth-services"],
+  },
+  {
+    slug: "game-development", title: "Game development", category: "Development", icon: "game",
+    description: "PC and browser games and interactive 3D worlds, from first idea to a playable build. We build in Godot and publish to platforms like VIVERSE.",
+    headline: "From an idea to a world people can play.",
+    introduction: "We design and build games and 3D experiences, including UMT Life, our campus simulator published on VIVERSE. Whether you want a small browser game for a campaign or a larger world to explore, we plan the gameplay, build the levels and ship a version people can actually play.",
+    keywords: ["game development", "Godot game development", "3D world development", "browser game development"],
+    deliverables: [
+      { title: "Game concept", description: "The core idea, controls and the first playable loop agreed before full production starts." },
+      { title: "3D levels and characters", description: "Environments, buildings and characters built to run smoothly on the devices your players use." },
+      { title: "Gameplay and UI", description: "Movement, missions, menus and the systems that make the game fun to come back to." },
+      { title: "Builds and publishing", description: "Windows and web builds, testing, and publishing to platforms such as VIVERSE." },
+    ],
+    useCases: ["A branded browser game for a campaign", "A virtual campus or venue people can explore", "An indie PC game prototype", "A 3D world for an event or launch"],
+    approach: "We build a small playable version first, test it with real players, then add levels and features in stages so you can play the game as it grows.",
+    faqs: [
+      { question: "Which engine do you use?", answer: "Mostly Godot. We choose the engine and platform based on where your players are, such as Windows, the web or VIVERSE." },
+      { question: "Have you published a game?", answer: "Yes. UMT Life: Campus Simulator is live on VIVERSE and you can play it in your browser." },
+    ], related: ["web-application-development", "video-editing-ai-video", "graphic-design-branding"],
+  },
+  {
+    slug: "upwork-profile-optimization", title: "Upwork profile optimization", category: "Growth", icon: "profile",
+    description: "A stronger Upwork profile that wins more interviews: a clear title and overview, a focused portfolio, the right skills and better proposals.",
+    headline: "Get noticed on Upwork. Get hired more often.",
+    introduction: "Clients decide in seconds whether to open your profile. We rewrite and restructure your Upwork profile so your title, overview, portfolio and skills clearly match the jobs you want, and help you send proposals that get replies.",
+    keywords: ["Upwork profile optimization", "Upwork profile writing", "freelancer profile optimization", "Upwork proposal help"],
+    deliverables: [
+      { title: "Title and overview", description: "A clear title and an overview written around the clients and jobs you want to win." },
+      { title: "Portfolio and skills", description: "Portfolio items and skill tags chosen and written to match what clients search for." },
+      { title: "Specialized profiles", description: "Separate specialized profiles where they help you target different kinds of work." },
+      { title: "Proposal templates", description: "Short, adaptable proposal templates that answer the client's job post instead of repeating your profile." },
+    ],
+    useCases: ["A new freelancer with no interviews yet", "An experienced freelancer changing niche", "An agency profile that needs focus", "Profiles with views but few invites"],
+    approach: "We review your current profile and the jobs you are targeting, rewrite each part, then adjust it with you after a couple of weeks of real results.",
+    faqs: [
+      { question: "Can you guarantee jobs?", answer: "No one can honestly guarantee jobs on Upwork. A clearer profile and better proposals improve your chances of getting interviews." },
+      { question: "Do you need my Upwork password?", answer: "No. We give you the new text and steps, and you make the changes yourself or with us on a call." },
+    ], related: ["seo-growth-services", "graphic-design-branding", "video-editing-ai-video"],
+  },
+  {
+    slug: "crypto-trading-advisory", title: "Crypto trading advisory", category: "Advisory", icon: "crypto",
+    description: "Free crypto trading guidance from Mudassir, our Head of Operations and an official Binance ambassador: getting started safely, risk management and how to use Binance.",
+    headline: "Learn crypto trading the careful way.",
+    introduction: "Crypto can move fast and catch new traders out. Our advisory is led by Mudassir, Head of Operations at Tierop Digital and an official Binance ambassador. Sessions help you understand the basics, set up and secure your Binance account, and manage risk before you put money in.",
+    keywords: ["crypto trading advisory", "Binance ambassador", "crypto trading guidance", "how to use Binance"],
+    deliverables: [
+      { title: "Getting started", description: "How crypto, exchanges and wallets work, and how to set up a Binance account step by step." },
+      { title: "Account security", description: "Two factor authentication, safe withdrawals and how to spot common scams." },
+      { title: "Risk management", description: "Position sizing, stop losses and why you should only use money you can afford to lose." },
+      { title: "Reading the market", description: "The basics of charts, trends and planning a trade before you place it." },
+    ],
+    useCases: ["Complete beginners", "People who bought crypto but feel unsure", "Traders who want a risk plan", "Anyone setting up Binance for the first time"],
+    approach: "Book a free session, tell us your experience and goals, and we guide you through the parts that matter for you. Your account, your funds and every decision stay yours.",
+    faqs: [
+      { question: "Is this financial advice or a profit guarantee?", answer: "No. Sessions are educational guidance. Crypto prices are volatile and you can lose money. Every trading decision is yours." },
+      { question: "Will you ask for my password or funds?", answer: "Never. We will never ask for your password, seed phrase, private keys or for you to send us money to trade for you." },
+      { question: "Is it really free?", answer: "Yes, the advisory sessions are free. Message us on WhatsApp or email to book one." },
+    ], related: ["upwork-profile-optimization", "seo-growth-services", "ai-automation"],
+  },
 ];
+
 
 export const aiAccessPackages = [
   { name: "ChatGPT", price: 1000, months: 1, duration: "1 month", label: "PERSONAL AI / SINGLE USER" },

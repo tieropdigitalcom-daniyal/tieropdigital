@@ -14,6 +14,9 @@ export function ServiceIcon({ name }: { name: string }) {
     spark: <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4" />,
     growth: <path d="M4 20h16M6 16v-4m6 4V9m6 7V5M4 8l6-4 4 1 6-3" />,
     game: <><path d="M7 7h10a5 5 0 0 1 5 5v2.5a2.5 2.5 0 0 1-4.5 1.5L16 14H8l-1.5 2A2.5 2.5 0 0 1 2 14.5V12a5 5 0 0 1 5-5Z" /><path d="M7 10v3M5.5 11.5h3" /><circle cx="16" cy="10.5" r=".6" /><circle cx="18" cy="12.5" r=".6" /></>,
+    wordpress: <><circle cx="12" cy="12" r="9" /><path d="M5.5 8.5 9.5 19M8 8.5h4M10.5 8.5l3.5 10 3-8.5M15.5 8.5h3" /></>,
+    profile: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /><path d="m17.5 3.5.8 1.6 1.7.2-1.3 1.2.3 1.7-1.5-.8-1.5.8.3-1.7-1.3-1.2 1.7-.2Z" /></>,
+    crypto: <><circle cx="12" cy="12" r="9" /><path d="M10 7v10M13 7v1.5M13 15.5V17M9 8h4.5a2 2 0 0 1 0 4H9h5a2 2 0 0 1 0 4H9" /></>,
   };
   return <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] ?? paths.app}</svg>;
 }

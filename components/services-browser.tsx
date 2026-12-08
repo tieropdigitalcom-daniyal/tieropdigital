@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { ServiceIcon } from "./service-icon";
 
 type Item = { slug: string; title: string; category: string; icon: string };
-const accents: Record<string, string> = { Development: "#00e5d0", "AI & automation": "#8b7bff", Creative: "#ff7a9c", Growth: "#ffc24a" };
+const accents: Record<string, string> = { Development: "#00e5d0", "AI & automation": "#8b7bff", Creative: "#ff7a9c", Growth: "#ffc24a", Advisory: "#f0b90b" };
 
 /** Services as small cards (three to a row on phones), filtered by category like the Offers page. */
 export function ServicesBrowser({ items, categories }: { items: Item[]; categories: string[] }) {
