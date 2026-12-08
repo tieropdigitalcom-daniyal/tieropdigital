@@ -1,12 +1,19 @@
-import { DepthArt } from "@/components/depth-art";
 import { pageMetadata } from "@/lib/page-metadata";
 import { StructuredData } from "@/components/structured-data";
-import { SITE_URL } from "@/lib/content";
+import { SITE_URL, serviceCategories } from "@/lib/content";
 import { servicePages } from "@/lib/service-pages";
-import Link from "next/link";
-import { ServiceCatalog } from "@/components/service-catalog";
-import { Arrow, Spark } from "@/components/icons";
+import { ServicesBrowser } from "@/components/services-browser";
 export const metadata = pageMetadata("Web, AI & Creative Services", "Explore website development, Shopify, AI automation, chatbots, LLM and RAG applications, design, video and digital growth services from Tierop Digital.", "/services");
 export default function ServicesPage() {
-  return <main id="main" className="expertise-page"><div className="page-intro shell"><DepthArt priority /><div className="intro-topline"><span className="eyebrow">OUR EXPERTISE / YOUR NEXT POSSIBILITY</span><span className="availability-note"><span className="status-dot" /> OPEN FOR COLLABORATIONS</span></div><div className="page-intro-split"><h1>One team.<br /><span className="muted">Connected expertise.</span></h1><p>Custom websites, Shopify stores, AI systems and brand content. Choose the expertise your business needs next.</p></div><div className="expertise-intro-note"><Spark /><span>From your first brief to a working digital experience.</span><a href="#service-collection">Explore all 10 services <span>↓</span></a></div></div><section className="section services-page-list shell" id="service-collection" aria-label="Our services"><ServiceCatalog /><div className="project-callout"><div><span className="eyebrow">HAVE SOMETHING DIFFERENT IN MIND?</span><h2>Let’s connect the dots.</h2><p>Bring the right services together around one clear business goal.</p></div><Link prefetch={false} className="button button-primary" href="/contact">Tell us about your idea <Arrow /></Link></div></section><StructuredData data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Tierop Digital Services", url: `${SITE_URL}/services`, mainEntity: { "@type": "ItemList", itemListElement: servicePages.map((service, index) => ({ "@type": "ListItem", position: index + 1, name: service.title, url: `${SITE_URL}/services/${service.slug}` })) } }} /></main>;
+  const items = servicePages.map(({ slug, title, category, icon }) => ({ slug, title, category, icon }));
+  return <main id="main" className="ob-page">
+    <header className="ob-hero shell">
+      <span className="eyebrow">TIEROP DIGITAL / SERVICES</span>
+      <h1>Services</h1>
+    </header>
+    <section className="shell ob-section" aria-label="All services">
+      <ServicesBrowser items={items} categories={serviceCategories.filter(name => name !== "All services")} />
+    </section>
+    <StructuredData data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Tierop Digital Services", url: `${SITE_URL}/services`, mainEntity: { "@type": "ItemList", itemListElement: servicePages.map((service, index) => ({ "@type": "ListItem", position: index + 1, name: service.title, url: `${SITE_URL}/services/${service.slug}` })) } }} />
+  </main>;
 }

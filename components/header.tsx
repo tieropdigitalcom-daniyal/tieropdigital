@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { EMAIL } from "@/lib/content";
 import { Arrow } from "./icons";
 import { offers } from "@/lib/offers";
-const links = [{ href: "/", label: "Home" }, { href: "/work", label: "Work" }, { href: "/products", label: "Products" }, { href: "/services", label: "Services" }, { href: "/about", label: "Studio" }, { href: "/team", label: "Team" }, { href: "/blog", label: "Insights" }];
+const links = [{ href: "/", label: "Home" }, { href: "/work", label: "Work" }, { href: "/products", label: "Products" }, { href: "/services", label: "Services" }, { href: "/about", label: "Studio" }, { href: "/team", label: "Team" }];
 export function Logo({ footer = false }: { footer?: boolean }) {
   return <Link prefetch={false} className={`brand ${footer ? "brand-footer" : ""}`} href="/" aria-label="Tierop Digital home"><img src="/assets/tierop-logo-384.webp" width="384" height="384" alt="TIEROP DIGITAL" decoding="async" /></Link>;
 }

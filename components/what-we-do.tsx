@@ -1,7 +1,5 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
-import { Arrow } from "./icons";
 
 /** Trust strip in place of the old service cards: written names, no logos. */
 const badges = [
@@ -77,7 +75,6 @@ export function WhatWeDo() {
           {item.stars && <span className="wd-badge-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span> {item.note}</span>}
         </li>)}
       </ul>
-      <Link prefetch={false} href="/services" className="text-link wd-all">All services <Arrow /></Link>
     </div>
   </section>;
 }
