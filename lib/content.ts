@@ -4,6 +4,7 @@ export const ALTERNATE_EMAIL = "tieropdigital.com@gmail.com";
 export const WHATSAPP_NUMBER = "0312 7204408";
 export const WHATSAPP_URL = "https://wa.me/923127204408";
 export const INSTAGRAM_URL = "https://www.instagram.com/tieropdigital/";
+export const LINKEDIN_URL = "https://www.linkedin.com/company/tierop-digital/";
 export type Project = { slug: string; name: string; label: string; url: string; image?: string; color: string; overview?: string; };
 export const projects: Project[] = [
   { slug: "r-racer", name: "R Racer Ltd", label: "AUTOMOTIVE", url: "https://rracerltd.com", image: "r-racer", color: "#ed453a", overview: "An automotive website introducing R Racer Ltd and its vehicle buying and rental experiences." },
