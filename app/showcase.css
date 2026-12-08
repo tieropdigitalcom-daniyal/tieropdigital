@@ -610,4 +610,6 @@ img[src*="/assets/screens/"] { object-position: top center; }
 /* <picture> wrappers for laptop / phone screenshots take no box of their own. */
 .pf-pic { display: contents; }
 /* Laptop: landscape cards so the full desktop screenshot shows, not a strip of it. */
-@media (min-width: 761px) { .wk-media { aspect-ratio: 16 / 10; } }
+@media (min-width: 761px) { .wk-grid .wk-media { aspect-ratio: 16 / 10; } }
+/* Screenshots stay whole and sharp: no zoom-in crop on the big home cards. */
+.ws-card .ws-media img[src*="/assets/screens/"] { transform: none; }
