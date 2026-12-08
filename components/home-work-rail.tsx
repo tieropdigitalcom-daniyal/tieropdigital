@@ -11,8 +11,9 @@ const unsplash = (id: string, alt: string): Photo => ({ src: `https://images.uns
 const picks: { slug: string; photo?: Photo }[] = [
   { slug: "umt-life-campus-simulator", photo: unsplash("photo-1522202176988-66273c2fd55f", "University students laughing together around a table") },
   { slug: "pearl-lemon-properties" },
-  { slug: "maison-velour" },
   { slug: "rahat-medical" },
+  { slug: "solds" },
+  { slug: "gujjar-brother-transport" },
   { slug: "r-racer", photo: unsplash("photo-1696476523595-a7d488c4b196", "A man sitting on the hood of a sports car") },
 ];
 

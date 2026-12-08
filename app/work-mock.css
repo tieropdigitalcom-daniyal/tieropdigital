@@ -275,3 +275,16 @@ a.wa-icon > svg, a.wa-icon > svg:first-child { display: block; width: 28px; heig
   .wk-name { margin-top: 2px; font-size: 12px; }
   .wk-cat { font-size: 10px; }
 }
+
+/* Home: client reviews */
+.rv { padding-block: clamp(40px, 6vw, 90px); }
+.rv-head { margin-bottom: clamp(24px, 3.4vw, 40px); }
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(12px, 1.8vw, 22px); margin: 0; padding: 0; list-style: none; }
+.rv-card { display: flex; flex-direction: column; gap: 16px; padding: clamp(22px, 2.6vw, 34px); border: 1px solid #ffffff1c; border-radius: 22px; background: radial-gradient(circle at 0 0, #00e5d014, transparent 55%), #16232b; }
+.rv-stars { font-size: 13px; font-weight: 700; color: #e8f2f3; }
+.rv-stars > span { color: #ffc940; letter-spacing: .12em; font-size: 16px; }
+.rv-quote { margin: 0; }
+.rv-quote p { margin: 0; font-family: var(--serif); font-size: clamp(20px, 1.9vw, 28px); line-height: 1.35; letter-spacing: -.01em; color: #f4f8f6; }
+.rv-who { display: flex; flex-direction: column; gap: 3px; margin-top: auto; padding-top: 14px; border-top: 1px solid #ffffff17; }
+.rv-who strong { font-size: 15px; }
+.rv-who span { font-size: 12px; color: #8ea2a8; }

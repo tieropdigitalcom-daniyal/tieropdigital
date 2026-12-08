@@ -8,10 +8,11 @@ import { PortfolioImage } from "./portfolio-image";
 export function PortfolioShowcase() {
   const [filter, setFilter] = useState<PortfolioFilter>("All work");
   const shown = filter === "All work" ? portfolio : portfolio.filter(project => project.category === filter);
+  const chips = portfolioCategories.filter(name => name === "All work" || portfolio.some(project => project.category === name));
   return <>
     <div className="ob-tools">
       <div className="ob-chips" role="group" aria-label="Filter the portfolio">
-        {portfolioCategories.map(name => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name === "All work" ? "All" : name}</button>)}
+        {chips.map(name => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name === "All work" ? "All" : name}</button>)}
       </div>
     </div>
     <ul className="wk-grid" aria-label="Projects">

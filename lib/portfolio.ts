@@ -56,7 +56,8 @@ export type PortfolioFilter = typeof portfolioCategories[number];
 
 export const statusLabel: Record<PortfolioStatus, string> = { live: "Live website", playable: "Playable now", building: "In development", concept: "Concept build" };
 
-export const portfolio: PortfolioProject[] = [
+/** Every project written up, concept builds included. Only `portfolio` (below) is shown on the site. */
+const allProjects: PortfolioProject[] = [
   {
     slug: "umt-life-campus-simulator", name: "UMT Life: Campus Simulator", tagline: "An entire university campus, rebuilt as a game you can walk through.",
     category: "Games", industry: "Education & gaming", location: "Lahore, Pakistan", year: "2026", status: "playable", accent: "#00e5d0",
@@ -119,6 +120,18 @@ export const portfolio: PortfolioProject[] = [
     highlights: ["Department-led navigation", "Appointment and contact details up front", "Readable, calm visual system"],
     services: ["Web design", "Website development"], stack: [],
     url: "https://rahatabdulghaffarmc.com/", urlLabel: "Visit live website",
+  },
+  {
+    slug: "gujjar-brother-transport", name: "Gujjar Brother Transport", tagline: "A fleet office that runs from one web app instead of paper registers.",
+    category: "Web apps", industry: "Transport & logistics", location: "Pakistan", year: "Live", status: "live", accent: "#3d8bff",
+    cover: photo("photo-1762095996527-126e49ef9d72", "A man driving a white van gives a thumbs up"),
+    gallery: [photo("photo-1592805144716-feeccccef5ac", "A semi truck driving on a highway under a warm orange sky")],
+    summary: "A custom administration web app for a transport business: vehicles, drivers, trips, maintenance, driver loans, office bookings and monthly accounts in one place.",
+    challenge: "Fleet accounts, trip records, oil changes and driver loans were kept across monthly sheets and paper registers, which made totals slow to check.",
+    approach: "One secure web app with staff logins and permissions, connected records for every vehicle and driver, and monthly reports that export to Excel.",
+    highlights: ["Vehicles, drivers and trip records", "Maintenance, oil changes and driver loans", "Staff logins with permissions", "Monthly reports with Excel export"],
+    services: ["Web app development", "Database design"], stack: ["Supabase"],
+    url: "https://gujar-transport-jshq.onrender.com/", urlLabel: "Open the web app",
   },
   {
     slug: "maison-velour", name: "Maison Velour", tagline: "A ready-to-wear label with a storefront as editorial as its lookbook.",
@@ -704,6 +717,9 @@ export const portfolio: PortfolioProject[] = [
     services: ["Brand identity", "Video production", "Art direction"], stack: ["Figma", "Premiere Pro", "After Effects", "Lightroom"],
   },
 ];
+
+/** Shown on the site: our live client websites and our playable game only (no concept builds). */
+export const portfolio: PortfolioProject[] = allProjects.filter(project => project.status === "live" || project.status === "playable");
 
 export const featuredProject = portfolio[0];
 
