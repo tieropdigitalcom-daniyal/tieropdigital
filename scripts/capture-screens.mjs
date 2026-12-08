@@ -11,7 +11,7 @@ const sites = [
   { slug: "r-racer", url: "https://rracerltd.com", wake: true },
   { slug: "pearl-lemon-properties", url: "https://pearllemonproperties.com/" },
   { slug: "solds", url: "https://solds.co.uk/" },
-  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/" },
+  { slug: "rahat-medical", url: "https://rahatabdulghaffarmc.com/", skipTop: 130 },
   { slug: "gujjar-brother-transport", url: "https://gujar-transport-jshq.onrender.com/", wake: true },
 ];
 
@@ -42,7 +42,7 @@ for (const site of sites) {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(1500);
-    const png = await page.screenshot({ type: "png" });
+    const png = await page.screenshot({ type: "png", ...(site.skipTop ? { clip: { x: 0, y: site.skipTop, width: 1440, height: 900 - site.skipTop } } : {}) });
     await sharp(png).webp({ quality: 82 }).toFile(path.join(out, `${site.slug}-1440.webp`));
     await sharp(png).resize(720).webp({ quality: 80 }).toFile(path.join(out, `${site.slug}-720.webp`));
     console.log(`ok ${site.slug}`);

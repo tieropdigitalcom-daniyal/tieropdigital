@@ -604,3 +604,6 @@
 
 /* Real home page screenshots of live projects: keep the top of the page in view. */
 img[src*="/assets/screens/"] { object-position: top center; }
+/* Screenshots carry their own text, so darken them more behind the project title. */
+.ws-card:has(img[src*="/assets/screens/"]) .ws-shade { background: linear-gradient(180deg, #05090c80 0%, #05090c33 26%, #05090cb3 55%, #05090cf5 100%); }
+.ws-media img[src*="/assets/screens/"] { filter: saturate(.85); }
