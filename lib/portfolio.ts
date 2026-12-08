@@ -43,6 +43,8 @@ export type PortfolioProject = {
 export const UMT_SIMULATOR_URL = "https://worlds.viverse.com/search?keyword=UMT%20Life%20Campus%20Simulator";
 
 const photo = (id: string, alt: string): PortfolioImage => ({ src: `https://images.unsplash.com/${id}`, alt });
+/** Real frame from UMT Life gameplay footage. */
+const game = (name: string, alt: string): PortfolioImage => ({ src: `/assets/game/umt-life-${name}-1600.webp`, alt });
 /** Real HD screenshots of a live project's home page (laptop and phone layouts), captured by scripts/capture-screens.mjs. */
 const screen = (slug: string, alt: string): PortfolioImage => {
   const base = `/assets/screens/${slug}`;
