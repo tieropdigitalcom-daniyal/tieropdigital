@@ -4,7 +4,7 @@ import { inquirySchema } from "@/lib/inquiry-schema";
 import { createRequestId } from "@/lib/request-id";
 import { projectEmail, type InquiryEmail } from "@/lib/inquiry-email";
 import { EMAIL } from "@/lib/content";
-import { budgetOptions } from "@/lib/prices";
+import { currencies, paymentMethods } from "@/lib/prices";
 import { Arrow } from "./icons";
 
 type Delivery = { emailReady: boolean; csrf?: string };
@@ -66,7 +66,10 @@ export function IdeaForm() {
     if (sending) return;
     const form = new FormData(event.currentTarget);
     const need = String(form.get("need") ?? "");
-    const budget = String(form.get("budget") ?? "");
+    const amount = String(form.get("amount") ?? "").trim().replace(/[^\d.,]/g, "").slice(0, 14);
+    const currency = String(form.get("currency") ?? "");
+    const payment = String(form.get("payment") ?? "");
+    const budget = [amount && `${amount} ${currency || "USD"}`, payment && `pays by ${payment}`].filter(Boolean).join(", ");
     const parsed = inquirySchema.safeParse({
       name: String(form.get("name") ?? ""), email: form.get("email"), ...(need ? { need } : {}), ...(budget ? { budget } : {}), idea: String(form.get("idea") ?? ""),
       website: form.get("website") ?? "", requestId: requestId.current || createRequestId(),
@@ -141,11 +144,23 @@ export function IdeaForm() {
               {ideaNeeds.map(need => <option key={need} value={need}>{need}</option>)}
             </select>
           </div>
+        </div>
+        <div className="idea-row idea-row--budget">
           <div className="idea-field">
-            <label htmlFor="idea-budget">Your budget (USD)</label>
-            <select id="idea-budget" name="budget" defaultValue="">
-              <option value="">Choose a range (optional)</option>
-              {budgetOptions.map(option => <option key={option} value={option}>{option}</option>)}
+            <label htmlFor="idea-amount">Your budget</label>
+            <input id="idea-amount" name="amount" inputMode="decimal" maxLength={14} placeholder="e.g. 500" />
+          </div>
+          <div className="idea-field">
+            <label htmlFor="idea-currency">Currency</label>
+            <select id="idea-currency" name="currency" defaultValue="USD">
+              {currencies.map(option => <option key={option} value={option}>{option}</option>)}
+            </select>
+          </div>
+          <div className="idea-field">
+            <label htmlFor="idea-payment">How can you pay?</label>
+            <select id="idea-payment" name="payment" defaultValue="">
+              <option value="">Choose one (optional)</option>
+              {paymentMethods.map(option => <option key={option} value={option}>{option}</option>)}
             </select>
           </div>
         </div>

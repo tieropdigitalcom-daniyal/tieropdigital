@@ -277,9 +277,9 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "crypto-trading-advisory", title: "Crypto trading advisory", category: "Advisory", icon: "crypto",
-    description: "Free crypto trading guidance from Mudassir, our Head of Operations and an official Binance ambassador: getting started safely, risk management and how to use Binance.",
+    description: "Free crypto trading guidance from Mehar Mudassir Riaz, our Head of Operations and an official Binance ambassador: getting started safely, risk management and how to use Binance.",
     headline: "Learn crypto trading the careful way.",
-    introduction: "Crypto can move fast and catch new traders out. Our advisory is led by Mudassir, Head of Operations at Tierop Digital and an official Binance ambassador. Sessions help you understand the basics, set up and secure your Binance account, and manage risk before you put money in.",
+    introduction: "Crypto can move fast and catch new traders out. Our advisory is led by Mehar Mudassir Riaz, Head of Operations at Tierop Digital and an official Binance ambassador. Sessions help you understand the basics, set up and secure your Binance account, and manage risk before you put money in.",
     keywords: ["crypto trading advisory", "Binance ambassador", "crypto trading guidance", "how to use Binance"],
     deliverables: [
       { title: "Getting started", description: "How crypto, exchanges and wallets work, and how to set up a Binance account step by step." },
