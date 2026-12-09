@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Arrow } from "@/components/icons";
 import { ConnectionScene } from "@/components/connection-scene";
 import { Portrait } from "@/components/portrait";
 import { HomeInquiry } from "@/components/home-inquiry";
@@ -16,5 +15,5 @@ export const metadata: Metadata = {
   openGraph: { title: "TIEROP DIGITAL | Websites, Shopify, Web Apps & AI Automation", description: homeDescription, type: "website", url: "/", siteName: "TIEROP DIGITAL", images: [{ url: "/assets/hero-1536.webp", width: 1536, height: 1024 }] },
 };
 export default function Home() {
-  return <main id="main"><section className="hero" aria-labelledby="hero-title"><div className="hero-art"><Portrait /></div><div className="hero-scrim" aria-hidden="true" /><div className="hero-orbits" aria-hidden="true"><span /><span /><i /></div><div className="hero-content shell"><h1 id="hero-title"><span className="hero-line">BEYOND</span><span className="hero-line hero-accent">ORDINARY<span className="hero-period">.</span></span></h1><HeroRotator /><div className="hero-actions"><Link prefetch={false} className="button button-primary hero-cta" href="/contact">Get my free demo <Arrow /></Link></div></div></section><WhatWeDo /><ConnectionScene /><HomeWorkRail /><HomeReviews /><HomeInquiry /></main>;
+  return <main id="main"><section className="hero" aria-labelledby="hero-title"><div className="hero-art"><Portrait /></div><div className="hero-scrim" aria-hidden="true" /><div className="hero-orbits" aria-hidden="true"><span /><span /><i /></div><div className="hero-content shell"><h1 id="hero-title"><span className="hero-line">BEYOND</span><span className="hero-line hero-accent">ORDINARY<span className="hero-period">.</span></span></h1><HeroRotator /><div className="hero-actions"><Link prefetch={false} className="hero-cta" href="/contact">Get my free demo</Link></div></div></section><WhatWeDo /><ConnectionScene /><HomeWorkRail /><HomeReviews /><HomeInquiry /></main>;
 }
