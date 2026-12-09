@@ -330,8 +330,12 @@ input, textarea, select, [contenteditable] { -webkit-user-select: text; user-sel
 .hero-rotator + .hero-actions { margin-top: clamp(22px, 3vw, 34px); }
 @media (prefers-reduced-motion: reduce) { .hero-rotator-word { animation: none; } }
 
-/* Hero button: a lighter, softer mint with a gentle glow. */
-.hero-actions .hero-cta { background: linear-gradient(135deg, #e6fffb 0%, #b5fbf1 55%, #8ef3e6 100%); color: #06332f; border: 1px solid #ffffffb3; box-shadow: 0 10px 34px #8ef3e640, inset 0 1px 0 #ffffffcc; font-weight: 700; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, background .35s; }
-.hero-actions .hero-cta:hover, .hero-actions .hero-cta:focus-visible { transform: translateY(-2px); box-shadow: 0 16px 44px #8ef3e666, inset 0 1px 0 #fff; background: linear-gradient(135deg, #ffffff 0%, #c9fdf6 55%, #9ff6eb 100%); color: #032622; }
-.hero-actions .hero-cta svg { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+/* Hero button: airy glass with a cyan edge and a round arrow chip. */
+.hero-actions .hero-cta { gap: 16px; padding: 7px 7px 7px 26px; min-height: 0; border-radius: 999px; background: linear-gradient(135deg, #00e5d02e, #3d8bff1f); border: 1px solid #7ff5ea80; color: #f2fffd; font-weight: 600; letter-spacing: .01em; box-shadow: 0 0 0 1px #00e5d014, 0 14px 40px #00e5d026; backdrop-filter: blur(8px); transition: background .35s, border-color .35s, box-shadow .35s, transform .35s cubic-bezier(.2,.7,.2,1); }
+.hero-actions .hero-cta svg { box-sizing: content-box; width: 16px; height: 16px; padding: 13px; border-radius: 50%; background: linear-gradient(135deg, #b8fff6, #00e5d0); color: #04221f; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.hero-actions .hero-cta:hover, .hero-actions .hero-cta:focus-visible { background: linear-gradient(135deg, #00e5d042, #3d8bff2e); border-color: #b8fff6; box-shadow: 0 0 0 1px #00e5d033, 0 18px 50px #00e5d040; transform: translateY(-2px); }
 .hero-actions .hero-cta:hover svg { transform: rotate(45deg); }
+
+/* The changing word is tappable: it jumps to the next one. */
+button.hero-rotator-slot { padding: 0 1px; margin: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+button.hero-rotator-slot:hover .hero-rotator-word { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
