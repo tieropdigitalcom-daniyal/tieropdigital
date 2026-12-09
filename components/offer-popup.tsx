@@ -13,7 +13,7 @@ export function OfferPopup() {
     let seen = false;
     try { seen = sessionStorage.getItem(KEY) === "1"; } catch { /* storage blocked: still show once */ }
     if (seen) return;
-    const timer = window.setTimeout(() => setOpen(true), 1600);
+    const timer = window.setTimeout(() => setOpen(true), 3400);
     return () => clearTimeout(timer);
   }, []);
   useEffect(() => {

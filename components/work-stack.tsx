@@ -77,6 +77,6 @@ export function WorkStack({ children }: { children: ReactNode }) {
 
   return <div ref={root} className="ws-stack shell">
     {children}
-    <span ref={cursor} className="ws-cursor" aria-hidden="true">View</span>
+    <span ref={cursor} className="ws-cursor" aria-hidden="true">Live ↗</span>
   </div>;
 }

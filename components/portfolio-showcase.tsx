@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { portfolio, portfolioCategories, statusLabel, type PortfolioFilter } from "@/lib/portfolio";
 import { PortfolioImage } from "./portfolio-image";
@@ -17,14 +16,15 @@ export function PortfolioShowcase() {
     </div>
     <ul className="wk-grid" aria-label="Projects">
       {shown.map(project => <li key={project.slug}>
-        <Link prefetch={false} href={`/work/${project.slug}`} className="wk-card" style={{ "--pf-accent": project.accent } as CSSProperties}>
+        <a href={project.url ?? `/work/${project.slug}`} target="_blank" rel="noopener noreferrer" className="wk-card" style={{ "--pf-accent": project.accent } as CSSProperties} aria-label={`${project.name}: ${project.urlLabel ?? "open the live website"} (opens in a new tab)`}>
           <span className="wk-media">
             <PortfolioImage image={project.cover} width={600} sizes="(max-width: 760px) 33vw, 25vw" label={project.name} accent={project.accent} />
             <span className={`wk-status wk-status--${project.status}`}>{statusLabel[project.status]}</span>
           </span>
           <strong className="wk-name">{project.name}</strong>
           <span className="wk-cat">{project.category}</span>
-        </Link>
+          <span className="wk-live">{project.status === "playable" ? "Play now" : "View live"} ↗</span>
+        </a>
       </li>)}
     </ul>
   </>;

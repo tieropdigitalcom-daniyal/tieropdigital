@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PortfolioShowcase } from "@/components/portfolio-showcase";
+import { WorkCta } from "@/components/work-cta";
 
 export const metadata: Metadata = {
   title: "Our Work | Portfolio",
@@ -16,5 +17,6 @@ export default function WorkPage() {
     <section className="shell ob-section" aria-label="All projects">
       <PortfolioShowcase />
     </section>
+    <WorkCta />
   </main>;
 }

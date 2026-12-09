@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { getProject, statusLabel, type PortfolioImage as Photo, type PortfolioProject } from "@/lib/portfolio";
 import { PortfolioImage } from "./portfolio-image";
 import { WorkStack } from "./work-stack";
+import { WorkCta } from "./work-cta";
 import { Arrow } from "./icons";
 
 
@@ -25,7 +26,7 @@ export function HomeWorkRail() {
     </div>
     <WorkStack>
       {items.map(({ project, photo }, index) => <article key={project.slug} className="ws-card" style={{ "--i": index, "--pf-accent": project.accent } as CSSProperties}>
-        <Link prefetch={false} href={`/work/${project.slug}`} className="ws-link" aria-label={`${project.name}: view case study`}>
+        <a href={project.url ?? `/work/${project.slug}`} target="_blank" rel="noopener noreferrer" className="ws-link" aria-label={`${project.name}: ${project.urlLabel ?? "open the live website"} (opens in a new tab)`}>
           <span className="ws-media"><PortfolioImage image={photo ?? project.cover} width={1800} sizes="(max-width: 760px) 100vw, 1240px" label={project.name} accent={project.accent} /></span>
           <span className="ws-shade" aria-hidden="true" />
           <span className="ws-top"><span className={`pf-status pf-status--${project.status}`}>{statusLabel[project.status]}</span><span className="ws-count mono">{String(index + 1).padStart(2, "0")} / {total}</span></span>
@@ -34,12 +35,12 @@ export function HomeWorkRail() {
             <span className="ws-meta mono">{project.category.toUpperCase()} · {project.industry.toUpperCase()}</span>
             <strong className="ws-title">{project.name}</strong>
             <span className="ws-tagline">{project.tagline}</span>
-            <span className="ws-cta">View case study <Arrow /></span>
+            <span className="ws-cta">{project.urlLabel ?? "View live website"} <Arrow /></span>
           </span>
           <span className="ws-dim" aria-hidden="true" />
-        </Link>
+        </a>
       </article>)}
     </WorkStack>
-    <div className="ws-end shell"><Link prefetch={false} href="/work" className="button button-primary">See every project <Arrow /></Link></div>
+    <WorkCta />
   </section>;
 }
