@@ -296,3 +296,11 @@ a.wa-icon > svg, a.wa-icon > svg:first-child { display: block; width: 28px; heig
 
 /* "Prices" in the menus and footer: same as the other links, a little bolder. */
 .desktop-nav a.nav-strong, .mobile-menu a.nav-strong, .footer-explore a.footer-prices-link { font-weight: 800; }
+
+/* No cyan blocks when someone clicks around: headings, buttons, links, cards and pictures
+   are not selectable or draggable. Paragraph text can still be copied, with a softer highlight. */
+.hero h1, .hero-title, a, button, img, svg, .ws-card, .wk-card, .ob-card, .pf-status, .eyebrow, .mono { -webkit-user-select: none; user-select: none; }
+img, a { -webkit-user-drag: none; }
+::selection { background: #00e5d040; color: inherit; }
+a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; }
