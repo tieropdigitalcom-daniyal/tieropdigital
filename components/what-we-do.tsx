@@ -63,7 +63,6 @@ export function WhatWeDo() {
 
   return <section ref={root} className="wd" id="expertise" aria-labelledby="wd-title" style={{ "--wd-words": statement.length } as CSSProperties}>
     <div className="wd-inner shell">
-      <span className="eyebrow wd-kicker">01 / WHAT WE DO</span>
       <h2 id="wd-title" className="wd-title">What we <em>do.</em></h2>
       <p ref={text} className="wd-statement" aria-label={statement.map(([w]) => w).join(" ")}>
         {statement.map(([word, accent], i) => <span key={i} aria-hidden="true" className={accent ? "is-accent" : undefined} style={{ "--i": i } as CSSProperties}>{word} </span>)}

@@ -19,7 +19,7 @@ export function HomeWorkRail() {
   const items = picks.map(pick => ({ project: getProject(pick.slug), photo: pick.photo })).filter((item): item is { project: PortfolioProject; photo: Photo | undefined } => !!item.project);
   return <section className="ws" id="selected-work" aria-labelledby="ws-title">
     <div className="home-rail-head ws-head shell">
-      <div><span className="eyebrow">02 / SELECTED WORK</span><h2 id="ws-title">Selected <em>work.</em></h2></div>
+      <div><h2 id="ws-title">Selected <em>work.</em></h2></div>
       <Link prefetch={false} href="/work" className="text-link">View all work <Arrow /></Link>
     </div>
     <WorkStack>
