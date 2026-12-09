@@ -21,5 +21,5 @@ test('all service page contact links can be recognized by the inquiry form', () 
   assert.deepEqual([...serviceNames].sort(), servicePages.map(service=>service.title).sort());
 });
 test('team mail links belong to the correct leaders', () => {
-  assert.deepEqual(team.map(({name,email})=>[name,email]), [['M Qasim Hassan','qasim@tieropdigital.com'],['Daniyal','daniyal@tieropdigital.com'],['Mudassir','mudassir@tieropdigital.com']]);
+  assert.deepEqual(team.map(({name,email})=>[name,email]), [['M Qasim Hassan','qasim@tieropdigital.com'],['M Daniyal Ameen','daniyal@tieropdigital.com'],['Mehar Mudassir Riaz','mudassir@tieropdigital.com']]);
 });
