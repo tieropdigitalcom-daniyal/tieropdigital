@@ -295,7 +295,6 @@ a.wa-icon > svg, a.wa-icon > svg:first-child { display: block; width: 28px; heig
 @media (max-width: 760px) { .idea-row--budget { grid-template-columns: 1fr 1fr; } .idea-row--budget > :last-child { grid-column: 1 / -1; } }
 
 /* "Prices" in the menus and footer: same as the other links, a little bolder. */
-.desktop-nav a.nav-strong, .mobile-menu a.nav-strong, .footer-explore a.footer-prices-link { font-weight: 800; }
 
 /* No cyan blocks when someone clicks around: headings, buttons, links, cards and pictures
    are not selectable or draggable. Paragraph text can still be copied, with a softer highlight. */
@@ -384,3 +383,8 @@ button.hero-rotator-slot, button.hero-rotator-slot:focus, button.hero-rotator-sl
 .intro-play .hero-actions { animation: hero-rise .9s cubic-bezier(.16,1,.3,1) 2.04s both; }
 .intro-play .hero-art { animation: hero-art-in 1.6s cubic-bezier(.16,1,.3,1) 1.45s both; }
 .intro-done :is(.hero-line, .hero-rotator, .hero-actions, .hero-art) { animation: none; }
+
+/* Footer: a big Tierop Digital logo. */
+.brand-footer { --logo-width: 300px; }
+.footer-brand { flex-wrap: wrap; align-items: center; gap: 18px 36px; }
+@media (max-width: 760px) { .brand-footer { --logo-width: 230px; } }

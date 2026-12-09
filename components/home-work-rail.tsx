@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import { getProject, statusLabel, type PortfolioImage as Photo, type PortfolioProject } from "@/lib/portfolio";
 import { PortfolioImage } from "./portfolio-image";
 import { WorkStack } from "./work-stack";
-import { WorkCta } from "./work-cta";
 import { Arrow } from "./icons";
 
 
@@ -18,7 +17,6 @@ const picks: { slug: string; photo?: Photo }[] = [
 /** Home portfolio: full-size project cards that stack on top of each other as you scroll. */
 export function HomeWorkRail() {
   const items = picks.map(pick => ({ project: getProject(pick.slug), photo: pick.photo })).filter((item): item is { project: PortfolioProject; photo: Photo | undefined } => !!item.project);
-  const total = String(items.length).padStart(2, "0");
   return <section className="ws" id="selected-work" aria-labelledby="ws-title">
     <div className="home-rail-head ws-head shell">
       <div><span className="eyebrow">02 / SELECTED WORK</span><h2 id="ws-title">Selected <em>work.</em></h2></div>
@@ -29,18 +27,16 @@ export function HomeWorkRail() {
         <a href={project.url ?? `/work/${project.slug}`} target="_blank" rel="noopener noreferrer" className="ws-link" aria-label={`${project.name}: ${project.urlLabel ?? "open the live website"} (opens in a new tab)`}>
           <span className="ws-media"><PortfolioImage image={photo ?? project.cover} width={1800} sizes="(max-width: 760px) 100vw, 1240px" label={project.name} accent={project.accent} /></span>
           <span className="ws-shade" aria-hidden="true" />
-          <span className="ws-top"><span className={`pf-status pf-status--${project.status}`}>{statusLabel[project.status]}</span><span className="ws-count mono">{String(index + 1).padStart(2, "0")} / {total}</span></span>
-          <span className="ws-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <span className="ws-top"><span className={`pf-status pf-status--${project.status}`}>{statusLabel[project.status]}</span></span>
           <span className="ws-body">
             <span className="ws-meta mono">{project.category.toUpperCase()} · {project.industry.toUpperCase()}</span>
             <strong className="ws-title">{project.name}</strong>
-            <span className="ws-tagline">{project.tagline}</span>
             <span className="ws-cta">{project.urlLabel ?? "View live website"} <Arrow /></span>
           </span>
           <span className="ws-dim" aria-hidden="true" />
         </a>
       </article>)}
     </WorkStack>
-    <WorkCta />
+    
   </section>;
 }
