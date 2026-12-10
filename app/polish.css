@@ -42,3 +42,27 @@
   .mobile-menu[open] .menu-bottom { animation:none; }
   .offers-button { transition:none; }
 }
+
+/* Say the name: "Tier op Digital" pronunciation button */
+.brand-say { display:flex; align-items:center; gap:2px; flex-shrink:0; }
+.say-name { display:inline-flex; align-items:center; justify-content:center; color:#c3c7c8; cursor:pointer; transition:color .25s, background .25s, border-color .25s, transform .2s; }
+.say-name:hover, .say-name:focus-visible, .say-name.is-playing { color:var(--cyan); }
+.say-name:active { transform:scale(.94); }
+.say-name-icon { position:relative; width:34px; height:34px; border-radius:50%; border:1px solid #3a4144; }
+.say-name-icon:hover, .say-name-icon.is-playing { border-color:var(--cyan); background:#00e5d014; }
+.say-name-tip { position:absolute; top:calc(100% + 8px); left:50%; transform:translate(-50%, -4px); white-space:nowrap; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#d9fbf7; background:#0f1416; border:1px solid #00e5d055; border-radius:20px; padding:5px 10px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+.say-name-icon:hover .say-name-tip, .say-name-icon:focus-visible .say-name-tip, .say-name-icon.is-playing .say-name-tip { opacity:1; transform:translate(-50%, 0); }
+.say-name-pill { gap:9px; margin-top:12px; padding:8px 14px; border:1px solid #3a4144; border-radius:30px; font-size:12px; letter-spacing:.04em; }
+.say-name-pill b { color:var(--cyan); font-weight:700; letter-spacing:.1em; }
+.say-name-pill:hover, .say-name-pill.is-playing { border-color:var(--cyan); }
+.say-wave { opacity:.35; transition:opacity .2s; }
+.say-wave.on { animation:sayWave .9s ease-in-out infinite; }
+.say-wave.on.late { animation-delay:.18s; }
+@keyframes sayWave { 0%,100% { opacity:.25; } 50% { opacity:1; } }
+.footer-brand .say-name-pill { display:flex; width:max-content; }
+@media(max-width:760px) {
+  .say-name-icon { width:30px; height:30px; }
+  .say-name-icon svg { width:14px; height:14px; }
+  .say-name-pill { font-size:10.5px; padding:7px 12px; }
+}
+@media(prefers-reduced-motion:reduce) { .say-wave.on { animation:none; opacity:1; } }

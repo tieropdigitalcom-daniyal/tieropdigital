@@ -4,6 +4,7 @@ import { useRef, useEffect, useState, type CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import { EMAIL } from "@/lib/content";
 import { Arrow } from "./icons";
+import { SayName } from "./say-name";
 import { offers } from "@/lib/offers";
 const links = [{ href: "/", label: "Home" }, { href: "/work", label: "Work" }, { href: "/products", label: "Products" }, { href: "/services", label: "Services" }, { href: "/about", label: "Studio" }, { href: "/prices", label: "Prices" }, { href: "/team", label: "Team" }];
 export function Logo({ footer = false }: { footer?: boolean }) {
@@ -24,7 +25,7 @@ export function Header() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header ref={header} className="site-header"><div className="header-inner shell">
-      <Logo />
+      <div className="brand-say"><Logo /><SayName /></div>
       <nav className="desktop-nav" aria-label="Main navigation">{links.map(link => <Link prefetch={false} key={link.href} href={link.href} aria-current={(link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)) ? "page" : undefined}>{link.label}<span className="nav-dot" /></Link>)}</nav>
       <Link prefetch={false} className="offers-button" href="/offers"><span aria-hidden="true">✦</span> Offers <span className="offers-count" aria-hidden="true">{String(offers.length).padStart(2, "0")}</span></Link>
       <Link prefetch={false} className="header-cta" href="/contact">Let’s talk <Arrow /></Link>
