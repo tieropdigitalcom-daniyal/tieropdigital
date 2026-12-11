@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
-import { ServiceIcon } from "./service-icon";
 
-type Item = { slug: string; title: string; category: string; icon: string };
+type Item = { slug: string; title: string; category: string; logos: { src: string; name: string }[] };
 const accents: Record<string, string> = { Development: "#00e5d0", "AI & automation": "#8b7bff", Creative: "#ff7a9c", Growth: "#ffc24a", Advisory: "#f0b90b" };
 
 /** Services as small cards (three to a row on phones), filtered by category like the Offers page. */
@@ -20,7 +19,7 @@ export function ServicesBrowser({ items, categories }: { items: Item[]; categori
     <ul className="ob-grid" aria-label="Services">
       {shown.map(item => <li key={item.slug}>
         <Link prefetch={false} href={`/services/${item.slug}`} className="ob-card" style={{ "--offer-accent": accents[item.category] ?? "#00e5d0" } as CSSProperties}>
-          <span className="ob-logo ob-logo--icon"><ServiceIcon name={item.icon} /></span>
+          <span className={`ob-logo ${item.logos.length > 1 ? "ob-logo--multi" : ""}`}>{item.logos.map((logo, i) => <img key={logo.src} src={logo.src} alt={i === 0 ? `${logo.name} logo` : ""} width="40" height="40" loading="lazy" decoding="async" />)}</span>
           <strong className="ob-name">{item.title}</strong>
           <span className="ob-unit">{item.category}</span>
         </Link>

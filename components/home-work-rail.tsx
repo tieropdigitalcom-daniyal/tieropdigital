@@ -24,14 +24,14 @@ export function HomeWorkRail() {
     </div>
     <WorkStack>
       {items.map(({ project, photo }, index) => <article key={project.slug} className="ws-card" style={{ "--i": index, "--pf-accent": project.accent } as CSSProperties}>
-        <a href={project.url ?? `/work/${project.slug}`} target="_blank" rel="noopener noreferrer" className="ws-link" aria-label={`${project.name}: ${project.urlLabel ?? "open the live website"} (opens in a new tab)`}>
+        <a href={`/work/${project.slug}`} className="ws-link" aria-label={`${project.name}: case study`}>
           <span className="ws-media"><PortfolioImage image={photo ?? project.cover} width={1800} sizes="(max-width: 760px) 100vw, 1240px" label={project.name} accent={project.accent} /></span>
           <span className="ws-shade" aria-hidden="true" />
           <span className="ws-top"><span className={`pf-status pf-status--${project.status}`}>{statusLabel[project.status]}</span></span>
           <span className="ws-body">
             <span className="ws-meta mono">{project.category.toUpperCase()} · {project.industry.toUpperCase()}</span>
             <strong className="ws-title">{project.name}</strong>
-            <span className="ws-cta">{project.urlLabel ?? "View live website"} <Arrow /></span>
+            <span className="ws-cta">Case study <Arrow /></span>
           </span>
           <span className="ws-dim" aria-hidden="true" />
         </a>

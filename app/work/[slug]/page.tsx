@@ -65,10 +65,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     {concept && <p className="pf-case-note pf-case-note--top shell">Concept build: an in-house study by the Tierop Digital team showing how we would approach this kind of brief. It is not a client project.</p>}
 
     <section className="pf-case-story shell">
-      <div className="pf-case-lead"><span className="eyebrow">OVERVIEW</span><p>{project.summary}</p></div>
+      <div className="pf-case-lead"><span className="eyebrow">CASE STUDY</span><p>{project.summary}</p></div>
       <div className="pf-case-columns">
-        <div><span className="mono">{concept ? "01 / THE CONCEPT BRIEF" : "01 / THE BRIEF"}</span><h2>The challenge</h2><p>{project.challenge}</p></div>
-        <div><span className="mono">02 / OUR ANSWER</span><h2>The approach</h2><p>{project.approach}</p></div>
+        <div><span className="mono">01</span><h2>The problem</h2><p>{project.challenge}</p></div>
+        <div><span className="mono">02</span><h2>What we did</h2><p>{project.approach}</p></div>
       </div>
     </section>
 
@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     </section>}
 
     <section className="pf-case-highlights shell" aria-labelledby="pf-highlights-title">
-      <div><span className="eyebrow">WHAT WE DELIVERED</span><h2 id="pf-highlights-title">Inside the <em>build.</em></h2></div>
+      <div><span className="eyebrow">03</span><h2 id="pf-highlights-title">What we <em>built.</em></h2></div>
       <ol>{project.highlights.map((item, position) => <li key={item}><span className="mono">{String(position + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
       {project.stack.length > 0 && <ul className="pf-feature-tags">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>}
     </section>

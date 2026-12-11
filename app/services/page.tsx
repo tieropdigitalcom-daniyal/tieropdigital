@@ -5,7 +5,7 @@ import { servicePages } from "@/lib/service-pages";
 import { ServicesBrowser } from "@/components/services-browser";
 export const metadata = pageMetadata("Web, AI & Creative Services", "Explore website development, Shopify, AI automation, chatbots, LLM and RAG applications, design, video and digital growth services from Tierop Digital.", "/services");
 export default function ServicesPage() {
-  const items = servicePages.map(({ slug, title, category, icon }) => ({ slug, title, category, icon }));
+  const items = servicePages.map(({ slug, title, category, logos }) => ({ slug, title, category, logos }));
   return <main id="main" className="ob-page">
     <header className="ob-hero shell">
       <span className="eyebrow">TIEROP DIGITAL / SERVICES</span>
