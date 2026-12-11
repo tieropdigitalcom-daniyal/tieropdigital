@@ -5,6 +5,13 @@ import { createRequire } from "node:module";
 // require("minimatch") itself to be callable. Adapt only the CommonJS export;
 // leave the upstream matching algorithm, named helpers and ESM entry untouched.
 const require = createRequire(import.meta.url);
+// --soft (install and build hooks): this patch only matters for lint tools, so a
+// failure must never stop a deploy. Lint and tests run it strictly.
+const soft = process.argv.includes("--soft");
+if (soft) process.on("uncaughtException", error => {
+  console.warn(`minimatch compatibility skipped: ${error.message}`);
+  process.exit(0);
+});
 let manifest;
 try {
   manifest = require.resolve("minimatch/package.json");

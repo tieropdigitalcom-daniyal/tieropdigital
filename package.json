@@ -12,10 +12,10 @@
     "lint": "eslint . --ignore-pattern .next",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit",
-    "postinstall": "node scripts/patch-minimatch.mjs",
+    "postinstall": "node scripts/patch-minimatch.mjs --soft",
     "prelint": "node scripts/patch-minimatch.mjs",
     "pretest": "node scripts/patch-minimatch.mjs",
-    "prebuild": "node scripts/patch-minimatch.mjs"
+    "prebuild": "node scripts/patch-minimatch.mjs --soft"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
