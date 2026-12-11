@@ -22,8 +22,8 @@ test("every legacy lint consumer uses the callable patched matcher", () => {
     assert.equal(matcher("app/contact/page.tsx", "**/*.tsx"), true, name);
   }
   const estree = createRequire(require.resolve("@typescript-eslint/typescript-estree"));
-  assert.equal(estree("minimatch/package.json").version, "11.0.3");
-  assert.equal(require("minimatch/package.json").version, "11.0.3");
+  assert.equal(estree("minimatch/package.json").version, "11.0.8");
+  assert.equal(require("minimatch/package.json").version, "11.0.8");
   assert.equal(legacy.minimatch, legacy);
 });
 

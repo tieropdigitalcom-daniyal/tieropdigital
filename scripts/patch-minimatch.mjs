@@ -23,7 +23,7 @@ try {
 }
 
 const { version } = JSON.parse(readFileSync(manifest, "utf8"));
-if (version !== "11.0.3") {
+if (version !== "11.0.8") {
   throw new Error(`Review minimatch compatibility before changing the pinned version (found ${version}).`);
 }
 
