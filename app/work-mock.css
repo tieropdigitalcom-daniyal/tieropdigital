@@ -288,6 +288,12 @@ a.wa-icon > svg, a.wa-icon > svg:first-child { display: block; width: 28px; heig
 .rv-who { display: flex; flex-direction: column; gap: 3px; margin-top: auto; padding-top: 14px; border-top: 1px solid #ffffff17; }
 .rv-who strong { font-size: 15px; }
 .rv-who span { font-size: 12px; color: #8ea2a8; }
+.rv-collab { padding-top: 0; }
+.rv-head h2 { margin: 10px 0 0; font-family: var(--serif); font-size: clamp(32px, 4vw, 56px); line-height: 1; letter-spacing: -.02em; }
+.rv-head .eyebrow { color: var(--cyan); }
+.rv-logo { display: flex; align-items: center; justify-content: center; height: clamp(110px, 12vw, 150px); padding: 18px; overflow: hidden; border-radius: 16px; background: #0d171c; border: 1px solid #ffffff12; }
+.rv-logo img { display: block; width: auto; height: auto; max-width: 70%; max-height: clamp(60px, 7vw, 96px); object-fit: contain; }
+.rv-logo-light { background: #fff; }
 
 /* Prices page: the budget form. */
 .pr-form { max-width: 860px; }
