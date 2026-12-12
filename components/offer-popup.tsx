@@ -4,7 +4,7 @@ import { WHATSAPP_URL } from "@/lib/content";
 import { Arrow } from "./icons";
 
 const KEY = "tierop-chatgpt-offer-closed";
-const message = "Hello Tierop Digital, I want the ChatGPT crazy offer: PKR 400 for 1 month. Please confirm plan details and activation.";
+const message = "Hello Tierop Digital, I want the ChatGPT crazy offer: PKR 650 for 1 month. Please confirm plan details and activation.";
 
 /** A small offer message shown once per visit when the website opens, with a close (×) button. */
 export function OfferPopup() {
@@ -32,7 +32,7 @@ export function OfferPopup() {
     <img src="/assets/offers/chatgpt.svg" alt="" width="44" height="44" className="offer-pop-logo" />
     <div className="offer-pop-body">
       <span className="offer-pop-tag">CRAZY OFFER</span>
-      <strong id="offer-pop-title">ChatGPT for <span>Rs 400</span> only</strong>
+      <strong id="offer-pop-title">ChatGPT for <span>Rs 650</span> only</strong>
       <span className="offer-pop-was"><s>Rs 5,700</s> · 1 month · single user</span>
     </div>
     <a className="offer-pop-cta" href={`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" onClick={close}>Get it now <Arrow /></a>
